@@ -1,5 +1,7 @@
 import { mergeAutomatedCodes, automatedCheckedAt, automatedContentUpdatedAt } from "./codes-automation";
 import { update97 } from "./update-97";
+import { update98, korutoEndsAt } from "./update-98";
+export { update98, update98Sections } from "./update-98";
 export { update97 } from "./update-97";
 export type SourceTier = "Official" | "Community" | "Site";
 export type VerificationStatus = "Official" | "Community verified" | "Monitoring" | "Review required";
@@ -172,6 +174,7 @@ export interface AvailabilityEvent {
   updateNumber: number;
   status: AvailabilityStatus;
   endsAt?: string;
+  debut?: boolean;
   sourceTier: SourceTier;
   note: string;
 }
@@ -262,14 +265,14 @@ export const update96 = {
   lastVerified: "November 15, 2026",
   summary: "Riku’s REBOUND now needs charging and activates with Special. Update 96 also adds chat bubbles, extends the Twins’ return, and brings a 2× Lucky event and three new codes.",
 };
-export const latestGameUpdate = update97;
+export const latestGameUpdate = update98;
 export const update97Sections = [
   { title: "Yogan returns", items: ["Yogan returns for two weeks following the community vote. His announced return ends December 5, 2026 at 11:30 AM ET."] },
   { title: "Riku REBOUND buff", items: ["REBOUND now needs one fewer spike to charge. Use Special once charged to raise the hologram walls.", "Update 97 does not announce a Riku return."] },
   { title: "Thanksgiving Bundle", items: ["Includes the Turkey Stampede score effect, Thanksgiving Dinner collaborative emote for up to five players, and Roast Turkey player card."] },
   { title: "Two separate 2× Lucky events", items: [
     "Weekend: November 21, 2026 at 11:30 AM ET to November 23 at 11:30 AM ET.",
-    "Thanksgiving: November 26, 2026 at 12:00 AM ET – November 27 at 12:00 AM ET (24 hours).",
+    "Thanksgiving schedule updated November 26: November 26, 2026 at 7:00 AM ET – November 27 at 7:00 AM ET (24 hours). This replaces the original midnight ET schedule.",
     "During each event, Secret Style and Ability chances rise from 0.5% to 1%, and Secret pity drops from 200 to 100 spins. Normal rates apply between the two windows."
   ] },
   { title: "Update-day spin handout — ended", items: ["The November 21 handout ran from 10:30 AM to 12:30 PM ET, with Lucky Spins every 10 minutes and 13 Lucky Spins in total. This handout has ended."] },
@@ -414,14 +417,14 @@ export const update90Sections = [
 ];
 
 export const pageFreshness: PageFreshness = {
-  siteLastUpdated: update97.lastVerified,
-  siteLastUpdatedIso: "2026-11-22T02:13:26.287Z",
+  siteLastUpdated: update98.lastVerified,
+  siteLastUpdatedIso: "2026-11-28T16:48:37.797Z",
   officialDataLastSynced: currentGameState.officialActivity?.observedAt ?? currentGameState.lastVerified,
-  updateTrackerLastUpdated: update97.lastVerified,
+  updateTrackerLastUpdated: update98.lastVerified,
   codesLastChecked: automatedCheckedAt(update95.lastVerified),
   tierListLastUpdated: "July 27, 2026 community snapshot",
   tradingLastUpdated: "July 27, 2026 availability-history review",
-  pityLastUpdated: update97.lastVerified,
+  pityLastUpdated: update98.lastVerified,
 };
 
 // Codes-specific editorial dates, independent of game release dates and site-wide edits.
@@ -1229,6 +1232,7 @@ export const abilities: AbilityEntry[] = [
 ];
 
 export const availabilityEvents: AvailabilityEvent[] = [
+  { subjectType: "Style", subjectSlug: "koruto", label: "Koruto release window", window: "November 28 – December 12, 2026 (ends 11:30 AM ET)", updateNumber: 98, status: "Limited window", endsAt: korutoEndsAt, debut: true, sourceTier: "Official", note: "Koruto debuts as a Secret style in Update 98." },
   { subjectType: "Style", subjectSlug: "yogan", label: "Yogan return", window: "November 21 – December 5, 2026 (ends 11:30 AM ET)", updateNumber: 97, status: "Limited window", endsAt: "2026-12-05T11:30:00-05:00", sourceTier: "Official", note: "Yogan returns for two weeks following the community vote." },
   { subjectType: "Style", subjectSlug: "twins", label: "Twins return extended", window: "November 7–21, 2026 at 11:30 AM ET", updateNumber: 96, status: "Limited window", endsAt: "2026-11-21T11:30:00-05:00", sourceTier: "Official", note: "Update 96 extended the Twins’ return by one week." },
   { subjectType: "Style", subjectSlug: "twins", label: "Twins return", window: "November 7–14, 2026 at 11:30 AM ET", updateNumber: 95, status: "Not currently available", sourceTier: "Official", note: "Original return window; extended by Update 96 to November 21 at 11:30 AM ET." },
@@ -1326,6 +1330,13 @@ export function getLatestAvailability(subjectType: AvailabilityEvent["subjectTyp
 }
 
 export const updates: UpdateEntry[] = [
+  {
+    slug: "update-98", title: "Volleyball Legends Update 98: Koruto & 2× Lucky Event",
+    published: update98.releasedAt, lastChecked: update98.lastVerified, sourceTier: "Official",
+    summary: update98.summary, bodySummary: update98.summary,
+    highlights: ["Koruto loads rounds through ground defense, jump sets, spikes and serves, then uses Special in midair to DRAW.", "Koruto’s announced availability ends December 12 at 11:30 AM ET.", "A 48-hour 2× Lucky event runs November 28–30.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins in total."],
+    codes: ["UPDATE_98", "KORUTO", "HIGH_NOON"], focusStyles: [],
+  },
   {
     slug: "update-97", title: "Volleyball Legends Update 97: Yogan Return & Riku Buff",
     published: update97.releasedAt, lastChecked: update97.lastVerified, sourceTier: "Official",
@@ -1592,12 +1603,12 @@ export const updates: UpdateEntry[] = [
 ];
 
 export const homepageRecentlyUpdatedPages: HomepageRecentlyUpdatedPage[] = [
-  { title: "Update 97", href: "/updates/update-97", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "Yogan returns, Riku charges faster, and the Thanksgiving Bundle arrives." },
-  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 97 codes for 10 Lucky Style Spins and 5 Lucky Ability Spins." },
+  { title: "Update 98", href: "/updates/update-98", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Koruto debuts with DRAW and a 48-hour 2× Lucky event." },
+  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 98 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "Koruto", href: "/styles/koruto", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Load rounds, use DRAW in midair, and check the December 12 deadline." },
+  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Secret event rates for the November 28–30 window." },
+  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Koruto’s release window and Yogan’s announced return deadline." },
   { title: "Yogan", href: "/styles/yogan", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "Two-week return ending December 5 at 11:30 AM ET." },
-  { title: "Riku", href: "/styles/riku", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "REBOUND now needs one fewer spike to charge." },
-  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "Separate weekend and Thanksgiving Secret event windows." },
-  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "Yogan’s announced return and earlier return deadlines." },
 ];
 
 export const heroImages: HeroImage[] = [
@@ -1677,7 +1688,7 @@ export const homepageFaq = [
   },
   {
     question: "Are the odds and style stats on this site official?",
-    answer: "Update 97 announces a 1% Secret chance and 100-spin pity during two separate events: November 21–23 and November 26–27. Outside these windows, the announced baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates; check the values shown in-game before spending spins.",
+    answer: "Update 98 announces a 1% chance of any Secret Style or Ability and 100-spin pity from November 28 at 11:30 AM ET to November 30 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates; check the values shown in-game before spending spins.",
   },
   {
     question: "When will a limited style or ability return?",

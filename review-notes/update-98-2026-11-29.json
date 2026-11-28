@@ -1,0 +1,94 @@
+{
+  "source": {
+    "gameId": "volleyball-legends",
+    "method": "browser-ui",
+    "scope": "full-text",
+    "sourceUrl": "https://discord.com/channels/1328110081136398427/1328110082226913470/1576274628412969084",
+    "displayedDate": "2026-11-29",
+    "text": "UPDATE 98 IS NOW!\nNEW STYLE - KORUTO\n2x Lucky Event\nLucky Spin Handout\nCodes\n\nNEW STYLE - KORUTO\nKORUTO is the newest SECRET style in Volleyball Legends!\nGround defensive actions, jumpsets, spikes and serves load rounds into his revolver.\nLoad 3 rounds, and hit your Special midair to DRAW.\nA 3 round shot is slow. A full 6 fires faster than a normal spike.\nThe further you aim, the less accurate it gets.\n\nHe leaves on 2026年12月13日星期日 00:30. Get him while you can!\n\n2x Lucky Event\nANOTHER 2X Luck event incoming so y'all can get the styles & abilities you want\nFROM 2026年11月29日星期日 00:30 to 2026年12月1日星期二 00:30\nSECRET PITY IS HALVED: 200 -> 100\nSECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> 1%\nHurry, this event only lasts 48 hours!\n\nLUCKY STYLE/ABILITY SPIN HANDOUT\nLUCKY STYLE/ABILITY SPINS ARE BEING HANDED OUT from 2026年11月28日星期六 23:30 to 01:30\nEvery 10 mins!!!\n13 lucky spins total...\n\nNEW CODES\nUPDATE_98 = 5 Lucky Style Spins\nKORUTO = 5 Lucky Style Spins\nHIGH_NOON = 5 Lucky Ability Spins",
+    "attachmentReview": "2026-11-29: Read the entire announcement in refreshed Google Chrome reese Discord UI. Copied real message permalink through the message menu. Opened and visually read the full promotional graphic: LUCKY SPIN HANDOUT!, 2x LUCKY WEEKEND!, NEW SECRET STYLE, KORUTO. All code, reward, date and mechanic facts derive from explicit plaintext, not the graphic; no independent image extraction claimed. Reviewed Update97, the November26 Thanksgiving follow-up, and Update98 through the current end of announcements. The official codes channel independently repeats the same three new codes; omission of older codes is not an expiry statement."
+  },
+  "announcementTimestamp": "2026-11-28T16:32:37.180Z",
+  "reviewedAt": "2026-11-28T16:45:15.070Z",
+  "scope": "Official announcement and graphic, plus Update97 and November26 follow-up in Chrome reese. Not an in-game test or complete all-history audit.",
+  "displayTimezone": "America/New_York",
+  "facts": {
+    "korutoRarity": "Secret",
+    "korutoDeadline": "2026-12-12T11:30:00-05:00",
+    "eventStart": "2026-11-28T11:30:00-05:00",
+    "eventEnd": "2026-11-30T11:30:00-05:00",
+    "handoutStart": "2026-11-28T10:30:00-05:00",
+    "handoutEnd": "2026-11-28T12:30:00-05:00",
+    "handoutTotal": 13,
+    "secretBaseline": {
+      "rate": 0.005,
+      "pity": 200
+    },
+    "secretEvent": {
+      "rate": 0.01,
+      "pity": 100
+    }
+  },
+  "limits": [
+    "No numeric attributes, tier grade, Mastery, cooldown, per-action ammo amount or exact range announced.",
+    "3-round and full 6-round shot descriptions only; no invented 4-/5-round behavior.",
+    "Yogan deadline remains December5 11:30AM ET; no extension, new Riku return or older-code expiration inferred."
+  ],
+  "thanksgivingCorrection": {
+    "sourceUrl": "https://discord.com/channels/1328110081136398427/1328110082226913470/1575496224289849405",
+    "displayedDate": "2026-11-26",
+    "observedText": "THANKSGIVING DAY IS NOW LIVE!\n2x Lucky Event\nANOTHER 2X Luck event incoming today for Thanksgiving!\nFROM 2026年11月26日星期四 20:00 to 2026年11月27日星期五 20:00\n\nSECRET PITY IS HALVED: 200 -> 100\nSECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> 1%\n\nWe're also giving away 5 lucky style spins for the delay. Happy thanksgiving!!\n😁\nLUCKYTURKEY  = 5 LUCKY SPINS",
+    "revisedStart": "2026-11-26T07:00:00-05:00",
+    "revisedEnd": "2026-11-27T07:00:00-05:00",
+    "note": "Re-read in the refreshed official UI November29. Supersedes original midnight ET schedule. Event time is not code expiry."
+  },
+  "copyReview": {
+    "reviewer": "AGY CLI, two independent read-only plan-mode calls",
+    "firstReview": "Identified timezone-display consistency, overly broad touches wording, any-Secret probability clarity and handout wording. Linked-tool implementations required follow-up context.",
+    "decisions": [
+      "Use November28 ET display dates while preserving exact source capture timestamps and Beijing displayedDate in evidence.",
+      "Preserve Codes checked-at formatting from recorded source data, not a hardcoded editorial date.",
+      "List the four announced loading actions; label Any Secret rates and use Check reroll advice CTA.",
+      "Koruto is a debut, with availability-window copy and no assigned tier or numeric scores.",
+      "Current event panel shows Update98 only; historical corrected periods remain available to invalidate old plan/pity context."
+    ],
+    "followupReview": "Passed: no mandatory changes. Reviewed official mechanics and time conversion, any-Secret calculator/advice, null ratings and saved-plan reset logic. Coverage limited to provided code and source facts.",
+    "localTranscripts": [
+      "/tmp/volleyball-update98-agy-review/review.txt",
+      "/tmp/volleyball-update98-agy-review/followup-review.txt"
+    ]
+  },
+  "validation": {
+    "siteTests": {
+      "passed": 33,
+      "failed": 0
+    },
+    "automationTests": {
+      "passed": 26,
+      "failed": 0
+    },
+    "lint": "passed",
+    "productionBuild": "passed, 132 generated pages",
+    "codes": {
+      "activeRecords": 25,
+      "newCodes": [
+        "UPDATE_98",
+        "KORUTO",
+        "HIGH_NOON"
+      ],
+      "metadataTemplateAndH1": "unchanged"
+    },
+    "browserChecks": [
+      "Koruto desktop and 390px mobile layout, no horizontal overflow",
+      "Guide → comparison → Koruto reroll advice → spin budget keeps target, 37 spins, auto mode and Style pool",
+      "Any Secret result explicitly says pity does not guarantee Koruto",
+      "At announced event end, auto rates become 0.5%/200; entered pity is cleared and counter recheck message appears",
+      "Koruto availability switches to ended at December12 11:30AM ET; date override removed after test"
+    ],
+    "httpRoutesChecked": 18,
+    "limits": [
+      "Historical community balance snapshot was not reverified.",
+      "No game redemption test performed."
+    ]
+  }
+}

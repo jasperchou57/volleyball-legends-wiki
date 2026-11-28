@@ -14,8 +14,15 @@ export interface StyleReview {
 }
 
 const riku = additionalStyles.find(style => style.slug === "riku")!;
+const koruto = additionalStyles.find(style => style.slug === "koruto")!;
 
 export const styleReviews: Record<string, StyleReview> = {
+  koruto: {
+    status: "Reviewed", reviewedAt: "2026-11-28",
+    reason: koruto.mechanic, limitation: koruto.constraint,
+    basis: "Official Update 98 mechanics. Spiker is a role-fit description; no tier or numeric stats assigned.",
+    href: "/styles/koruto",
+  },
   riku: {
     status: "Reviewed", reviewedAt: "2026-11-22",
     reason: riku.mechanic, limitation: riku.constraint,
@@ -82,6 +89,10 @@ export interface TierStyle {
 }
 
 export const tierStyles: TierStyle[] = [
+  {
+    slug: "koruto", name: koruto.name, rarity: koruto.rarity, role: "Spiker", bestRoles: ["Spiker"],
+    tier: null, summary: koruto.mechanic, href: "/styles/koruto", review: styleReviews.koruto,
+  },
   {
     slug: "riku", name: riku.name, rarity: riku.rarity, role: "Spiker", bestRoles: ["Spiker"],
     tier: null, summary: riku.mechanic, href: "/styles/riku", review: styleReviews.riku,

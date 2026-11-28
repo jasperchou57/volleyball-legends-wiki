@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { latestGameUpdate } from "@/data/volleyball";
 
 import { LatestUpdateSummary } from "@/components/volleyball/LatestUpdateSummary";
 import { UpdateCountdown } from "@/components/volleyball/UpdateCountdown";
@@ -20,6 +21,6 @@ export default function NextUpdatePage() {
     </section>
     <div className="mt-6"><UpdateCountdown /></div>
     <div className="mt-8"><LatestUpdateSummary /></div>
-    <p className="mt-5 text-sm leading-6 text-muted">Update 97’s announcement covers the November 21 release. Upcoming styles and abilities are confirmed separately.</p>
+    <p className="mt-5 text-sm leading-6 text-muted">Update {latestGameUpdate.updateNumber}’s announcement covers the {latestGameUpdate.releasedAt} release. Upcoming styles and abilities are confirmed separately.</p>
   </div>;
 }

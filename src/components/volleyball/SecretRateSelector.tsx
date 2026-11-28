@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { getActiveSecretEvent, getNextSecretEvent, getSecretEventStatus, SECRET_EVENT_WINDOWS, SECRET_SPIN_RATES, usesSecretEventRates, type RateMode } from "@/lib/volleyball/secret-event";
+import { getActiveSecretEvent, getNextSecretEvent, getSecretEventStatus, LATEST_SECRET_EVENT_WINDOWS, SECRET_EVENT_UPDATE, SECRET_SPIN_RATES, usesSecretEventRates, type RateMode } from "@/lib/volleyball/secret-event";
 import { useCurrentTime } from "./useCurrentTime";
 
 const eventTimeFormat = new Intl.DateTimeFormat("en-US", {
@@ -27,7 +27,7 @@ export function SecretRateSelector({ mode, setMode, now }: {
   const boosted = now !== null && usesSecretEventRates(mode, now);
   const { rate, pity } = SECRET_SPIN_RATES[boosted ? "event" : "baseline"];
   return <div className="rounded-2xl border border-white/10 bg-background/65 p-4 text-sm">
-    <label htmlFor={id} className="font-semibold text-white">Secret spin rates</label>
+    <label htmlFor={id} className="font-semibold text-white">Any Secret spin rates</label>
     <select id={id} value={mode} onChange={e => setMode(e.target.value as RateMode)} className="mt-2 w-full rounded-xl border border-white/15 bg-background px-3 py-3 text-white">
       <option value="auto">Automatic — event dates</option>
       <option value="baseline">Normal-rate comparison</option>
@@ -38,15 +38,15 @@ export function SecretRateSelector({ mode, setMode, now }: {
       <span className="font-semibold">Announced schedule: </span>
       {active ? `${active.label} · Scheduled to end ${formatEventTime(active.endsAt)}.`
         : next ? `${status === "between" ? "Normal rates between events. " : ""}Next: ${next.label}, ${formatEventTime(next.startsAt)}.`
-          : status === "ended" ? "Both announced Update 97 event windows have ended."
-            : "Update 97 announces two separate 2× Lucky events."}
+          : status === "ended" ? "All announced event windows have ended."
+            : "See the announced 2× Lucky dates below."}
     </p>
-    <ul className="mt-3 space-y-2 text-xs leading-5 text-muted" aria-label="Update 97 event dates">
-      {SECRET_EVENT_WINDOWS.map(event => <li key={event.id}>
+    <ul className="mt-3 space-y-2 text-xs leading-5 text-muted" aria-label={`Update ${SECRET_EVENT_UPDATE} event dates`}>
+      {LATEST_SECRET_EVENT_WINDOWS.map(event => <li key={event.id}>
         <span className="font-semibold text-slate-200">{event.label}: </span>
         <time dateTime={event.startsAt}>{formatEventTime(event.startsAt)}</time>{" – "}
         <time dateTime={event.endsAt}>{formatEventTime(event.endsAt)}</time>
-        {event.id === "update-97-thanksgiving" && " (24 hours)"}
+        {` (${(Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3600000} hours)`}
       </li>)}
     </ul>
     <p className="mt-2 text-xs leading-5 text-muted">{mode === "auto" ? "Check rates in-game before rolling." : "Comparison only. Automatic follows the schedule."}</p>

@@ -13,7 +13,7 @@ type DirectoryStyle = {
   href: string | null;
   olderNotes: boolean;
   aliases: string[];
-  returnWindow: { window: string; update: number } | null;
+  returnWindow: { window: string; update: number; debut?: boolean } | null;
 };
 
 const roles = ["Spiker", "Setter", "Blocker", "Libero", "Server", "All-Rounder"];
@@ -82,9 +82,9 @@ export function StyleDirectory({ styles }: { styles: DirectoryStyle[] }) {
             <p className="mt-2">Based on July 2026 information; later changes may apply.</p>
           </details>}
           {style.returnWindow && <div className="mt-4 rounded-xl border border-white/10 bg-background/50 p-3 text-xs leading-6">
-            <p className="font-semibold text-slate-200">Return history · Update {style.returnWindow.update}</p>
+            <p className="font-semibold text-slate-200">{style.returnWindow.debut ? "Release window" : "Return history"} · Update {style.returnWindow.update}</p>
             <p className="text-muted">{style.returnWindow.window}</p>
-            <Link href="/style-return-dates" className="text-accent-teal underline underline-offset-4">Return details</Link>
+            <Link href="/style-return-dates" className="text-accent-teal underline underline-offset-4">{style.returnWindow.debut ? "Availability details" : "Return details"}</Link>
           </div>}
           <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
             {style.href && <Link href={style.href} aria-label={style.slug === "roketto" ? "Read Roketto update notes" : `View ${style.name} guide`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-teal hover:text-white">{style.slug === "roketto" ? "Update notes" : "View guide"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}

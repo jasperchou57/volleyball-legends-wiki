@@ -16,6 +16,7 @@ export function getReturnWindowStatus(
   endsAt: string,
   now: number | null,
   recordedEnded: boolean,
+  debut = false,
 ): ReturnWindowStatus | undefined {
   const end = Date.parse(endsAt);
   if (!Number.isFinite(end)) return undefined;
@@ -26,7 +27,8 @@ export function getReturnWindowStatus(
   }
 
   const ended = now === null || now >= end;
+  const windowLabel = debut ? "availability window" : "return window";
   return ended
-    ? { kind: "window-ended", text: `Announced return window ended ${deadline}.` }
-    : { kind: "return-window", text: `Announced return window ends ${deadline}.` };
+    ? { kind: "window-ended", text: `Announced ${windowLabel} ended ${deadline}.` }
+    : { kind: "return-window", text: `Announced ${windowLabel} ends ${deadline}.` };
 }

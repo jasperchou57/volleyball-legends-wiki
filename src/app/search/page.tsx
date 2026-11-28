@@ -31,6 +31,7 @@ type SearchResult = {
 };
 
 const staticResults: SearchResult[] = [
+  { title: "Koruto", href: "/styles/koruto", type: "Style", source: "Official", summary: "Ground defense, jump sets, spikes and serves load rounds. Use Special in midair to DRAW after loading 3. Three rounds fire slowly; a full six fire faster than a normal spike.", keywords: ["koruto", "draw", "rounds", "special", "update 98", "high noon"] },
   {
     title: "Riku",
     href: "/styles/riku",
@@ -70,7 +71,7 @@ const staticResults: SearchResult[] = [
     href: "/guides/pity-system",
     type: "Guide",
     source: "Community",
-    summary: "Secret pity thresholds, baseline chances, and the two separate Update 97 event windows.",
+    summary: "Secret pity thresholds, baseline chances, and the Update 98 event dates.",
     keywords: ["pity", "spin", "lucky", "secret", "evo", "drop rate"],
   },
 ];

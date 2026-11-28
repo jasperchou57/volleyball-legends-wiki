@@ -30,7 +30,7 @@ test('saved comparisons migrate old names and reject invalid or duplicate record
 });
 
 test('additional directory styles compare without fabricated ratings, scores or guide URLs', () => {
-  assert.equal(comparisonStyles.length, 45);
+  assert.equal(comparisonStyles.length, 46);
   const added = comparisonStyles.filter(s => !tierStyles.some(t => t.slug === s.slug));
   assert.equal(added.length, 15);
   for (const style of added) {

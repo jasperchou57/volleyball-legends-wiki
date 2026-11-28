@@ -63,6 +63,13 @@ export default function ControlsGuidePage() {
         <Link href="/updates/update-91" className="mt-4 inline-block text-accent-teal underline">Read about replays and match highlights</Link>
       </section>
 
+      <section id="koruto-special" className="mt-8 scroll-mt-44 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Koruto’s Special</h2>
+        <p className="mt-3 text-sm leading-7 text-slate-100">Ground defensive actions, jump sets, spikes and serves load rounds. Load <strong>3 rounds</strong>, then use <strong>Special in midair</strong> to DRAW.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">Check the Special input for your device in-game. A 3-round shot is slow; a full 6 fires faster than a normal spike. Aiming farther reduces accuracy.</p>
+        <Link href="/styles/koruto#draw" className="mt-4 inline-block text-accent-teal underline">Read the Koruto DRAW guide</Link>
+      </section>
+
       <section id="riku-special" className="mt-8 scroll-mt-44 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
         <h2 className="text-2xl font-heading font-bold text-white">Riku’s Special</h2>
         <p className="mt-3 text-sm leading-7 text-slate-100">

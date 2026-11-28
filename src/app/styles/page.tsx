@@ -30,6 +30,7 @@ export default function StylesPage() {
           ? `Started ${latestReturn.window}`
           : latestReturn.window.replace(/^Began /, "Started "),
         update: latestReturn.updateNumber,
+        debut: latestReturn.debut,
       } : null,
     };
   }).sort((a, b) => a.name.localeCompare(b.name));

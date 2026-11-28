@@ -1,6 +1,6 @@
 "use client";
 
-import { getSecretWindowStatus, SECRET_EVENT_WINDOWS } from "@/lib/volleyball/secret-event";
+import { getSecretWindowStatus, LATEST_SECRET_EVENT_WINDOWS, SECRET_EVENT_UPDATE } from "@/lib/volleyball/secret-event";
 import { useCurrentTime } from "./useCurrentTime";
 
 const eventTimeFormat = new Intl.DateTimeFormat("en-US", {
@@ -12,9 +12,9 @@ const statusLabels = { upcoming: "Upcoming", active: "Scheduled now", ended: "En
 export function SecretEventSchedule() {
   const now = useCurrentTime();
   return <div>
-    <p className="text-sm font-semibold text-white">Update 97 event dates (ET)</p>
+    <p className="text-sm font-semibold text-white">Update {SECRET_EVENT_UPDATE} event dates (ET)</p>
     <ul className="mt-3 space-y-4 text-sm leading-6 text-slate-200">
-      {SECRET_EVENT_WINDOWS.map(event => {
+      {LATEST_SECRET_EVENT_WINDOWS.map(event => {
         const status = now === null ? null : getSecretWindowStatus(event, now);
         return <li key={event.id}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

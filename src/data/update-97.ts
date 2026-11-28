@@ -9,7 +9,8 @@ export const update97 = {
 
 export const update97SecretEvents = [
   { id: "update-97-weekend", label: "2× Lucky Weekend", startsAt: "2026-11-21T11:30:00-05:00", endsAt: "2026-11-23T11:30:00-05:00" },
-  { id: "update-97-thanksgiving", label: "2× Lucky Thanksgiving", startsAt: "2026-11-26T00:00:00-05:00", endsAt: "2026-11-27T00:00:00-05:00" },
+  // The November 26 follow-up supersedes the original midnight ET schedule.
+  { id: "update-97-thanksgiving-delayed", label: "2× Lucky Thanksgiving", startsAt: "2026-11-26T07:00:00-05:00", endsAt: "2026-11-27T07:00:00-05:00" },
 ];
 
 export const rikuChargeChange = "Update 97 reduces REBOUND’s charge requirement by one spike.";

@@ -222,7 +222,7 @@ export function RerollAdvisor() {
         <div className="mt-6">
           {target === "Ultra" ? (
             <p className="rounded-2xl border border-white/10 bg-background/65 p-4 text-sm leading-6 text-slate-200">
-              Check your Ultra odds in-game. Update 97’s luck boost applies to Secret rolls.
+              Check your Ultra odds in-game. The announced luck boost applies to Secret rolls.
             </p>
           ) : (
             <SecretRateSelector {...rates} />

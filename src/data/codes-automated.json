@@ -190,6 +190,36 @@
       "eventTime": "2026-11-26T12:59:31.175Z",
       "sourceId": "1328110081136398427/1328110082226913470/1575496224289849405",
       "evidenceHash": "7315c66b7b2724a255fd3b8a1e6b27d2d7b02d7b39601583e87ba3976e4728e1"
+    },
+    {
+      "code": "UPDATE_98",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-11-28",
+      "sourceCheckedAt": "2026-11-28",
+      "eventTime": "2026-11-28T16:32:37.180Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1576274628412969084",
+      "evidenceHash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
+    },
+    {
+      "code": "KORUTO",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-11-28",
+      "sourceCheckedAt": "2026-11-28",
+      "eventTime": "2026-11-28T16:32:37.180Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1576274628412969084",
+      "evidenceHash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
+    },
+    {
+      "code": "HIGH_NOON",
+      "reward": "5 Lucky Ability Spins",
+      "status": "active",
+      "addedAt": "2026-11-28",
+      "sourceCheckedAt": "2026-11-28",
+      "eventTime": "2026-11-28T16:32:37.180Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1576274628412969084",
+      "evidenceHash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
     }
   ],
   "announcements": [
@@ -542,15 +572,61 @@
       ],
       "update": null,
       "hash": "7315c66b7b2724a255fd3b8a1e6b27d2d7b02d7b39601583e87ba3976e4728e1"
+    },
+    {
+      "gameId": "volleyball-legends",
+      "guildId": "1328110081136398427",
+      "channelId": "1328110082226913470",
+      "messageId": "1576274628412969084",
+      "receivedChannelId": "1328110082226913470",
+      "receivedMessageId": "1576274628412969084",
+      "timestamp": "2026-11-28T16:32:37.180Z",
+      "editedTimestamp": null,
+      "capturedAt": "2026-11-28T16:45:15.070Z",
+      "segments": [
+        {
+          "id": "browser-text",
+          "text": "UPDATE 98 IS NOW!\nNEW STYLE - KORUTO\n2x Lucky Event\nLucky Spin Handout\nCodes\n\nNEW STYLE - KORUTO\nKORUTO is the newest SECRET style in Volleyball Legends!\nGround defensive actions, jumpsets, spikes and serves load rounds into his revolver.\nLoad 3 rounds, and hit your Special midair to DRAW.\nA 3 round shot is slow. A full 6 fires faster than a normal spike.\nThe further you aim, the less accurate it gets.\n\nHe leaves on 2026年12月13日星期日 00:30. Get him while you can!\n\n2x Lucky Event\nANOTHER 2X Luck event incoming so y'all can get the styles & abilities you want\nFROM 2026年11月29日星期日 00:30 to 2026年12月1日星期二 00:30\nSECRET PITY IS HALVED: 200 -> 100\nSECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> 1%\nHurry, this event only lasts 48 hours!\n\nLUCKY STYLE/ABILITY SPIN HANDOUT\nLUCKY STYLE/ABILITY SPINS ARE BEING HANDED OUT from 2026年11月28日星期六 23:30 to 01:30\nEvery 10 mins!!!\n13 lucky spins total...\n\nNEW CODES\nUPDATE_98 = 5 Lucky Style Spins\nKORUTO = 5 Lucky Style Spins\nHIGH_NOON = 5 Lucky Ability Spins"
+        }
+      ],
+      "observations": [
+        {
+          "code": "UPDATE_98",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "browser-text",
+          "quote": "UPDATE_98 = 5 Lucky Style Spins"
+        },
+        {
+          "code": "KORUTO",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "browser-text",
+          "quote": "KORUTO = 5 Lucky Style Spins"
+        },
+        {
+          "code": "HIGH_NOON",
+          "status": "active",
+          "reward": "5 Lucky Ability Spins",
+          "segment": "browser-text",
+          "quote": "HIGH_NOON = 5 Lucky Ability Spins"
+        }
+      ],
+      "update": {
+        "number": 98,
+        "segment": "browser-text",
+        "quote": "UPDATE 98 IS NOW!"
+      },
+      "hash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
     }
   ],
   "update": {
-    "number": 97,
+    "number": 98,
     "segment": "browser-text",
-    "quote": "UPDATE 97 IS NOW!",
-    "announcedAt": "2026-11-21",
-    "checkedAt": "2026-11-23"
+    "quote": "UPDATE 98 IS NOW!",
+    "announcedAt": "2026-11-28",
+    "checkedAt": "2026-11-28"
   },
-  "contentUpdatedAt": "2026-11-28T08:25:19.192Z",
-  "revision": "786c73a55c7a9c4a8cd2e32bdd9ae32cdb89075d7f1e53dd785d8a676c77b387"
+  "contentUpdatedAt": "2026-11-28T16:45:53.683Z",
+  "revision": "fd8ea3d86b9cced82cb3ad8e999e7783984d522ea0c1eb6b2f2715ab708d90ef"
 }

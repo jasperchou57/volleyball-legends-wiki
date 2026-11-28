@@ -5,7 +5,7 @@ import { loadSiteModule } from '../lib/load-site-module.mjs';
 const rates = loadSiteModule('src/lib/volleyball/secret-event.ts');
 const site = loadSiteModule('src/data/volleyball.ts');
 const { getStyleRollStatus, rerollStyles } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
-const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
+const { codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
 
 test('each announced window changes its status at the exact start and end', () => {
   for (const window of rates.SECRET_EVENT_WINDOWS) {
@@ -21,7 +21,7 @@ test('each announced window changes its status at the exact start and end', () =
 test('both Update 97 windows use the announced timezones and exclude their end instants', () => {
   const expected = [
     ['2026-11-21T16:30:00Z', '2026-11-23T16:30:00Z', 48],
-    ['2026-11-26T05:00:00Z', '2026-11-27T05:00:00Z', 24],
+    ['2026-11-26T12:00:00Z', '2026-11-27T12:00:00Z', 24],
   ];
   expected.forEach(([start, end, hours], index) => {
     const window = rates.SECRET_EVENT_WINDOWS[index];
@@ -36,7 +36,7 @@ test('both Update 97 windows use the announced timezones and exclude their end i
   });
   assert.equal(rates.getSecretEventStatus(Date.parse('2026-11-21T16:29:59Z')), 'upcoming');
   assert.equal(rates.getSecretEventStatus(Date.parse('2026-11-25T12:00:00Z')), 'between');
-  assert.equal(rates.getSecretEventStatus(Date.parse('2026-11-27T05:00:00Z')), 'ended');
+  assert.equal(rates.getSecretEventStatus(Date.parse('2026-11-27T12:00:00Z')), 'between');
 });
 
 test('pity counters and saved plans can distinguish two boosted periods and the normal gap', () => {
@@ -46,12 +46,10 @@ test('pity counters and saved plans can distinguish two boosted periods and the 
 });
 
 test('Update 97 codes retain official rewards and do not expire older omitted codes', () => {
-  assert.equal(site.latestGameUpdate.updateNumber, 97);
-  assert.equal(site.updates[0].slug, 'update-97');
-  const batch = newestCodeBatch(site.activeCodes);
+  const historical = site.updates.find(update => update.slug === 'update-97');
+  const batch = site.activeCodes.filter(code => historical.codes.includes(code.code));
   assert.deepEqual(batch.map(code => code.code).sort(), ['UPDATE_97', 'YOGAN_RETURNS', 'TURKEY_STAMPEDE'].sort());
   assert.deepEqual(codeRewardTotals(batch), { styleSpins: 10, abilitySpins: 5 });
-  assert.equal(site.activeCodes.length, 21);
   assert.ok(site.activeCodes.some(code => code.code === 'UPDATE_96'));
   assert.equal(new Set(site.activeCodes.map(code => code.code)).size, site.activeCodes.length);
 });

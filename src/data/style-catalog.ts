@@ -5,9 +5,11 @@ export type CatalogEntry = {
   mechanic: string; constraint: string; aliases?: string[];
 };
 import { rikuChargeChange, rikuRotationNotice } from "./update-97";
+import { korutoMechanic, korutoConstraint } from "./update-98";
 export const rikuReboundMechanic = `Spike to charge REBOUND, then press Special to raise the hologram walls. ${rikuChargeChange} Either team’s ball can bounce off them. The walls break after one bounce.`;
 
 export const additionalStyles: CatalogEntry[] = [
+  { slug: "koruto", name: "Koruto", rarity: "Secret", roles: ["Spiker"], mechanic: korutoMechanic, constraint: korutoConstraint },
   { slug: "hakka", name: "Hakka", rarity: "Ultra", roles: ["Setter"], mechanic: "Use a clone to make a follow-up touch after setting.", constraint: "Plan where the clone will meet the ball after your set." },
   { slug: "timeskip-hinto", name: "Timeskip Hinto", rarity: "Secret", roles: ["Spiker"], aliases: ["Timeskip Hinoto"], mechanic: "Movement charges Super Spike for a stronger attack.", constraint: "Build the charge before jumping to meet the set." },
   { slug: "kazana", name: "Kazana", rarity: "Secret", roles: ["Spiker"], mechanic: "Hold jump to charge Super Jump, then release to reach higher.", constraint: "Allow time to charge before committing to an attack." },

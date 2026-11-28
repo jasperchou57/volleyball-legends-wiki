@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { SecretEventSchedule } from "@/components/volleyball/SecretEventSchedule";
 import { PityProbabilityChart } from "@/components/volleyball/PityProbabilityChart";
 
 
@@ -39,26 +40,23 @@ export default function PitySystemGuidePage() {
 
       <section className="mt-6 rounded-[2rem] border border-border bg-surface/80 p-6 md:p-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-orange">
-          Secret pity · Update 97
+          Secret pity · Update 98
         </div>
         <h1 className="mt-4 text-4xl font-heading font-black text-white md:text-5xl">
           Volleyball Legends Pity System
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Secret pity is 200 Lucky Spins at baseline. Each announced Update 97 event lowers it to 100 and raises the Secret Style/Ability chance from 0.5% to 1%.
+          Secret pity is 200 Lucky Spins at baseline. The announced Update 98 event lowers it to 100 and raises the Secret Style/Ability chance from 0.5% to 1%.
         </p>
 
       </section>
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
-        <h2 className="text-2xl font-heading font-bold text-white">Secret pity: baseline vs. Update 97</h2>
+        <h2 className="text-2xl font-heading font-bold text-white">Secret pity: baseline vs. Update 98</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Two separate 2× Lucky events are announced. Normal rates apply between them. During each window, Secret pity is 100 and the Secret Style/Ability chance is 1%.
+          The Update 98 event lasts 48 hours. During this window, Secret pity is 100 and the Secret Style/Ability chance is 1%. Outside announced events, normal rates apply.
         </p>
-        <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-200">
-          <li>Weekend: November 21, 2026 at 11:30 AM ET to November 23 at 11:30 AM ET.</li>
-          <li>Thanksgiving: November 26, 2026 at 12:00 AM ET – November 27 at 12:00 AM ET (24 hours).</li>
-        </ul>
+        <div className="mt-4"><SecretEventSchedule /></div>
         <div className="mt-5 overflow-x-auto rounded-3xl border border-white/10">
           <table className="min-w-full divide-y divide-white/10 text-left text-sm">
             <thead className="bg-background/70">
@@ -145,7 +143,7 @@ export default function PitySystemGuidePage() {
           Enter your budget in the <Link href="/tools/spin-budget" className="text-accent-teal underline">Spin Budget Calculator</Link> to estimate your Secret chance, or use the <Link href="/tools/reroll-advisor" className="text-accent-teal underline">Reroll Advisor</Link> to compare saving and rerolling.
         </p>
         <p className="mt-3 text-sm leading-6 text-muted">
-          Find free spins on the <Link href="/codes" className="text-accent-teal underline">active codes page</Link>. Check the <Link href="/updates/update-97" className="text-accent-teal underline">Update 97 event details</Link> for the weekend and Thanksgiving windows.
+          Find free spins on the <Link href="/codes" className="text-accent-teal underline">active codes page</Link>. Check the <Link href="/updates/update-98" className="text-accent-teal underline">Update 98 event details</Link> for the announced dates.
         </p>
       </section>
     </div>

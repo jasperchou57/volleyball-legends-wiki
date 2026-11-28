@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, CircleAlert } from "lucide-react";
 import { availabilityEvents, latestGameUpdate, featuredStyles, getLatestAvailability } from "@/data/volleyball";
-import { getStyleRollStatus } from "@/lib/volleyball/style-roll-status";
+import { getStyleRollStatus, rerollStyles } from "@/lib/volleyball/style-roll-status";
 import { StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ function subjectLink(subjectType: "Style" | "Ability", slug: string) {
 }
 
 function subjectName(subjectType: "Style" | "Ability", slug: string) {
-  if (subjectType === "Style") return featuredStyles.find((style) => style.slug === slug)?.name ?? slug;
+  if (subjectType === "Style") return featuredStyles.find((style) => style.slug === slug)?.name ?? rerollStyles.find(style => style.slug === slug)?.name ?? slug;
   return slug === "lead-feet" ? "Lead Feet" : slug;
 }
 
@@ -55,11 +55,11 @@ export default function StyleReturnDatesPage() {
       <section className="mt-6 rounded-[2rem] border border-border bg-surface/80 p-6 md:p-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-orange">
           <CalendarDays className="h-4 w-4" />
-          Limited returns
+          Limited styles
         </div>
         <h1 className="mt-4 text-4xl font-heading font-black text-white md:text-5xl">Volleyball Legends Return Dates</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Check the announced return windows and past dates. Confirm the current Style pool in-game before spending spins.
+          Check announced release and return windows. Confirm the current Style pool in-game before spending spins.
         </p>
         <p className="mt-3 text-sm text-muted">Last updated: {latestGameUpdate.lastVerified}</p>
       </section>
@@ -68,7 +68,7 @@ export default function StyleReturnDatesPage() {
         <div className="flex items-start gap-3">
           <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-accent-teal" />
           <div>
-            <h2 className="text-2xl font-heading font-bold text-white">Latest return status</h2>
+            <h2 className="text-2xl font-heading font-bold text-white">Latest availability</h2>
             {latestReports.length ? latestReports.map((event) => (
               <p key={`${event.subjectType}-${event.subjectSlug}`} className="mt-2 text-sm leading-6 text-slate-100">
                 <Link href={subjectLink(event.subjectType, event.subjectSlug)} className="font-semibold underline decoration-accent-teal/50 underline-offset-4">
@@ -78,6 +78,7 @@ export default function StyleReturnDatesPage() {
                 {event.endsAt ? (
                   <StyleReturnStatus
                     endsAt={event.endsAt}
+                    debut={event.debut}
                     recordedEnded={event.status === "Not currently available"}
                     fallback={event.window + "."}
                   />
@@ -118,7 +119,9 @@ export default function StyleReturnDatesPage() {
       </section>
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
-        <h2 className="text-2xl font-heading font-bold text-white">When does Yogan’s return end?</h2>
+        <h2 className="text-2xl font-heading font-bold text-white">When does Koruto leave?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 98 sets Koruto’s announced deadline at December 12, 2026 at 11:30 AM ET. <Link href="/styles/koruto" className="text-accent-teal underline">Read the Koruto guide</Link> before rolling.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Yogan’s return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Update 97 announces Yogan’s return until December 5, 2026 at 11:30 AM ET. Check the current Style pool before rolling.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does the Twins’ return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Update 96 set the announced deadline for the Twins’ return at November 21, 2026 at 11:30 AM ET.</p>
