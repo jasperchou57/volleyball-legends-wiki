@@ -139,6 +139,7 @@ export async function publishVolleyball(checkout, events, site, persist, deps = 
       if (hosting.provider === 'cloudflare-pages') {
         const commit = await run('git', ['rev-parse', 'HEAD'], checkout);
         await (deps.verifyPagesDeployment ?? verifyPagesDeployment)(commit, site.revision);
+        site.commit = commit;
       }
       await (deps.verifyVolleyball ?? verifyVolleyball)(site.revision); site.phase = 'published'; await persist(); return;
     } catch { /* wait for this commit's deployment */ }

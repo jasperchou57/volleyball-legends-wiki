@@ -242,3 +242,24 @@ test('Pages waits for its new commit and visible codes without consulting obsole
     fetchMarker: async () => marker, verify: async () => { throw Error('visible-codes-stale'); },
   }), /not-verified/);
 });
+
+
+test('unchanged Pages retries retain the commit that was actually verified online', async () => {
+  const dir = await fixture(); const commit = 'a'.repeat(40);
+  try {
+    await writeVolleyball(dir, [event()]);
+    await writeFile(join(dir, 'hosting.json'), JSON.stringify({ provider: 'cloudflare-pages' }));
+    const site = { phase: 'awaiting-git-deployment', commit: 'b'.repeat(40) };
+    let persisted;
+    await publishVolleyball(dir, [event()], site, async () => { persisted = site.commit; }, {
+      mode: 'git-integration',
+      command: async (exe, args) => { assert.equal(exe, 'git'); assert.deepEqual(args, ['rev-parse', 'HEAD']); return commit; },
+      verifyPagesDeployment: async actual => assert.equal(actual, commit),
+      verifyVolleyball: async () => true,
+      waitGitPublication: async () => { throw Error('already-verified'); },
+    });
+    assert.equal(site.phase, 'published');
+    assert.equal(site.commit, commit);
+    assert.equal(persisted, commit);
+  } finally { await rm(dir, { recursive: true }); }
+});
