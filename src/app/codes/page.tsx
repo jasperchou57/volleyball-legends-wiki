@@ -96,9 +96,9 @@ export default function CodesPage() {
               Latest code announcement checked.
               {" "}Content updated: <time dateTime={contentUpdatedAt}>{formatCodesDate(contentUpdatedAt)}</time>.
             </p>
-            <p className="mt-4 text-lg font-semibold text-accent-teal">Update {latestCodeUpdateNumber(latestGameUpdate.updateNumber)} · {newestCodes.length} new codes</p>
+            <p className="mt-4 text-lg font-semibold text-accent-teal">Update {latestCodeUpdateNumber(latestGameUpdate.updateNumber)} · {newestCodes.length} new {newestCodes.length === 1 ? "code" : "codes"}</p>
             <p className="mt-2 text-sm leading-6 text-slate-200">New-code rewards — {totals.styleSpins} Lucky Style Spins &amp; {totals.abilitySpins} Lucky Ability Spins.</p>
-            <p className="mt-2 text-sm leading-6 text-muted">New codes: {newestCodes.map((entry) => entry.code).join(", ")}, offering free Lucky Style and Ability Spins.</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{newestCodes.length === 1 ? "New code" : "New codes"}: {newestCodes.map((entry) => entry.code).join(", ")}. Rewards are listed below.</p>
             <p className="mt-3 text-sm leading-6 text-muted">Copy a code below, then redeem it in-game at level 15.</p>
           </div>
         </div>
