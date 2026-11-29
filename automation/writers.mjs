@@ -119,7 +119,10 @@ export async function publishVolleyball(checkout, events, site, persist, deps = 
       await run(process.execPath, ['scripts/check-codes.mjs'], checkout);
       await run(process.execPath, ['node_modules/eslint/bin/eslint.js', '.', '--ext', '.js,.jsx,.ts,.tsx', '--ignore-path', '.gitignore'], checkout);
       await run(process.execPath, ['node_modules/next/dist/bin/next', 'build'], checkout);
-      if (hosting.provider === 'cloudflare-pages') await run(process.execPath, ['scripts/prepare-pages.mjs'], checkout);
+      if (hosting.provider === 'cloudflare-pages') {
+        await run(process.execPath, ['scripts/prepare-pages.mjs'], checkout);
+        await run(process.execPath, ['scripts/check-pages.mjs'], checkout);
+      }
     } else {
       await run('npm', ['run', 'check:codes'], checkout);
       await run('npm', ['run', 'lint'], checkout);
