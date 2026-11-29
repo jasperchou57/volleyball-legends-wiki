@@ -4,6 +4,7 @@
 - Git source: `jasperchou57/volleyball-legends-wiki`, branch `main`
 - Build: `npm run build`; output: `out`; Node: `.node-version`
 - Canonical host: `https://www.volleyballlegends.wiki`
+- GitHub app: Cloudflare Workers and Pages, with this repository explicitly included under **Only select repositories**. Public read-only access alone does not enable repository push events.
 
 The site uses Next.js static export. Search and the spin-budget query reader run in the browser. Comparison and saved-plan storage retain their existing behavior and localStorage keys.
 

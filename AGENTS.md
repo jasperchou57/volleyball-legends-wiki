@@ -12,3 +12,5 @@
 ## 排球站托管
 
 排球站迁移使用 Cloudflare Pages 免费静态部署。继续从采集器的独立 clone 发布；以仓库 `hosting.json` 为准，main 触发 Pages 的 `npm run build` → `out`。用正式域名 `/deployment.json` 的提交号及 codes revision、`/api/code-status` 与 `/codes` 实际内容核对后才标记 published。不要再要求 Vercel 状态成功。保留现有 URL、Codes Title/Description/H1、原 localStorage key；不把本机登录凭据或 Cloudflare Token 上传 GitHub。
+
+Cloudflare GitHub App 本次仅获准新增 `jasperchou57/volleyball-legends-wiki`；保持 Only select repositories 与原有其他仓库授权，不扩大到 All repositories。
