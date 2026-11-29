@@ -26,7 +26,7 @@
 | 公告采集 | Discord 官方公告转发频道 | 本地 .env 的 DISCORD_BOT_TOKEN |
 | 公告理解 | 当前 Codex 会话 | 当前 ChatGPT 登录；无 OPENAI_API_KEY |
 | Brixumi | 已上线 `/api/automation/codes` → Sites D1 → 页面读取 | 本地 BRIXUMI_UPDATE_TOKEN；已与 Sites CODES_UPDATE_TOKEN 对齐 |
-| 排球独立站 | 独立 clone → 校验/构建 → 本地 Git 推送 main → 现有 Vercel Git 集成 → 部署状态与网页核对 | 现有 Git 凭据；此路径无 VERCEL_TOKEN 必填项 |
+| 排球独立站 | 独立 clone → 校验/构建 → 本地 Git 推送 main → Cloudflare Pages Git 集成 → 提交版本与网页核对 | 现有 Git 凭据；此路径无 VERCEL_TOKEN 必填项 |
 
 排球生产仓库为 `jasperchou57/volleyball-legends-wiki`，分支 main，线上 `https://www.volleyballlegends.wiki/codes`。本地 `automation.local.json` 指定已验证的依赖来源 checkout 与 Git 作者。每次有待发布排球数据时，程序在 `.publish/session-*` 建立独立 clone，仅当 package-lock 完全相同才复用依赖；依赖变化时由 Codex 在该独立 checkout 安装匹配版本，不能改全局 npm/shell 设置。固定写入范围仅 `src/data/codes-automated.json`。
 
@@ -49,7 +49,7 @@ Bot 无官方权限且转发不完整时，使用用户指定的 Chrome `reese` 
 - 读取全部新增分页；回查旧公告的编辑。不能仅读最近 20 条。
 - 新公告省略旧码、公告删除均不代表失效；只处理明确声明，冲突条目独立挂起。
 - 各网站/游戏分别保存批次和完成状态。失败后再次说“检查游戏更新”即可恢复。先前已经成功的记录按 hash 去重。
-- 只将真实通过上线核对的站点记为 published。Vercel 构建失败、权限失败或超时均保留重试状态；禁止强推或绕过保护。
+- 只将真实通过上线核对的站点记为 published。Cloudflare Pages 构建失败、权限失败或超时均保留重试状态；禁止强推或绕过保护。
 - 解析问题可用 `node automation/cli.mjs retry-extraction MESSAGE_ID` 显式重试。解析内容的 hash 允许纠正事实，但不会假造新的来源核对日期。
 - 不更改排球页已冻结的 Title、Description、H1，不制造新鲜度或游戏内兑换测试。
 
@@ -60,3 +60,12 @@ Bot 无官方权限且转发不完整时，使用用户指定的 Chrome `reese` 
 `node --test automation/test/*.test.mjs` 运行隔离测试。`test/live-local.mjs` 只允许 loopback，测试码不能送往生产。GitHub Actions 的手动验证只采集、测试和保存报告，不需要模型 key，也不会发布。
 
 没有后台任务需要暂停；不发触发语就不会执行主流程。暂停进行中的工作时保留状态，恢复后从原状态重试。源代码与认证资料：[Codex 登录](https://learn.chatgpt.com/docs/auth)、[非交互模式](https://learn.chatgpt.com/docs/non-interactive-mode)。
+
+
+## 排球站 Cloudflare Pages 发布（2026-11-29）
+
+排球仓库的 `hosting.json` 选择 `cloudflare-pages`，Pages 项目为 `volleyball-legends-wiki`，正式地址仍为 `https://www.volleyballlegends.wiki`。Git 集成跟随 main，构建命令 `npm run build`，输出目录 `out`，Node 版本由 `.node-version` 固定为 24。浏览器端工具仍在客户端计算，已保存计划继续使用同一域名下的原 localStorage key。
+
+`postbuild` 运行 `scripts/prepare-pages.mjs` 和 `scripts/check-pages.mjs`：从 Next 路由元数据生成 HTTP 重定向，保留真实 404、JSON/图片类型、预览域名 noindex，并生成仅含公开提交号和数据版本的 `deployment.json`。本地采集器在独立 clone 内验证 Next 构建和 Pages 输出，再推送 main；Cloudflare 自行构建，不向 GitHub 上传任何本机登录凭据或 Cloudflare Token。
+
+核对上线必须同时满足：正式域名的 `/deployment.json` 对应这次 main 提交、Pages 项目和 codes revision；`/api/code-status` 及 `/codes` 的实际码和奖励一致。仅 Pages 构建成功或 Git 推送成功不能推进回执。仍未生效或失败时保留 `awaiting-git-deployment` 重试；不要用已停用的 Vercel 账号状态判断 Pages 的发布结果。Brixumi 暂停规则不变。

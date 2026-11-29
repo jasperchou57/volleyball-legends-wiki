@@ -1,5 +1,10 @@
 import { permanentRedirect, notFound } from "next/navigation";
-import { getStyle } from "@/data/volleyball";
+import { featuredStyles, getStyle } from "@/data/volleyball";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [...featuredStyles.map((style) => ({ slug: style.slug })), { slug: "kosumi" }];
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>;

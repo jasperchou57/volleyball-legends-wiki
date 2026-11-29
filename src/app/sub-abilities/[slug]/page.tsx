@@ -1,5 +1,10 @@
 import { permanentRedirect, notFound } from "next/navigation";
-import { getAbility } from "@/data/volleyball";
+import { abilities, getAbility } from "@/data/volleyball";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return abilities.map((ability) => ({ slug: ability.slug }));
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>;

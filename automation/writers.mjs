@@ -95,7 +95,12 @@ export async function waitVercel(id, env = process.env) {
 }
 export async function publishVolleyball(checkout, events, site, persist, deps = {}) {
   const run = deps.command ?? command;
-  const mode = deps.mode ?? process.env.VOLLEYBALL_DEPLOYMENT ?? 'api';
+  let hosting = { provider: 'vercel' };
+  try { hosting = JSON.parse(await readFile(join(checkout, 'hosting.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (!['vercel', 'cloudflare-pages'].includes(hosting.provider)) throw Error('invalid-publication-provider');
+  const mode = deps.mode ?? process.env.VOLLEYBALL_DEPLOYMENT ?? (hosting.provider === 'cloudflare-pages' ? 'git-integration' : 'api');
+  if (hosting.provider === 'cloudflare-pages' && mode !== 'git-integration') throw Error('cloudflare-requires-git-integration');
   if (!['api', 'git-integration'].includes(mode)) throw Error('invalid-deployment-mode');
   if (mode === 'api' && site.deploymentId && site.phase === 'deploying') {
     try { await (deps.waitVercel ?? waitVercel)(site.deploymentId); } catch (error) {
@@ -114,6 +119,7 @@ export async function publishVolleyball(checkout, events, site, persist, deps = 
       await run(process.execPath, ['scripts/check-codes.mjs'], checkout);
       await run(process.execPath, ['node_modules/eslint/bin/eslint.js', '.', '--ext', '.js,.jsx,.ts,.tsx', '--ignore-path', '.gitignore'], checkout);
       await run(process.execPath, ['node_modules/next/dist/bin/next', 'build'], checkout);
+      if (hosting.provider === 'cloudflare-pages') await run(process.execPath, ['scripts/prepare-pages.mjs'], checkout);
     } else {
       await run('npm', ['run', 'check:codes'], checkout);
       await run('npm', ['run', 'lint'], checkout);
@@ -126,13 +132,19 @@ export async function publishVolleyball(checkout, events, site, persist, deps = 
   }
   if (!result.changed && site.phase !== 'committed') {
     // Retry can arrive after a crash between push and state persistence.
-    try { await (deps.verifyVolleyball ?? verifyVolleyball)(site.revision); site.phase = 'published'; await persist(); return; } catch { /* explicitly redeploy this commit */ }
+    try {
+      if (hosting.provider === 'cloudflare-pages') {
+        const commit = await run('git', ['rev-parse', 'HEAD'], checkout);
+        await (deps.verifyPagesDeployment ?? verifyPagesDeployment)(commit, site.revision);
+      }
+      await (deps.verifyVolleyball ?? verifyVolleyball)(site.revision); site.phase = 'published'; await persist(); return;
+    } catch { /* wait for this commit's deployment */ }
     site.commit = await run('git', ['rev-parse', 'HEAD'], checkout);
   }
   site.commit = await run('git', ['rev-parse', 'HEAD'], checkout);
   if (mode === 'git-integration') {
     site.phase = 'awaiting-git-deployment'; await persist();
-    await (deps.waitGitPublication ?? waitGitPublication)(site.commit, site.revision);
+    await (deps.waitGitPublication ?? waitGitPublication)(site.commit, site.revision, { provider: hosting.provider });
     site.phase = 'published'; await persist(); return;
   }
   const deployment = await (deps.triggerVercel ?? triggerVercel)(site.commit);
@@ -142,19 +154,37 @@ export async function publishVolleyball(checkout, events, site, persist, deps = 
   site.phase = 'published'; await persist();
 }
 
-// A personal Git push uses the already connected Vercel Git integration.
-// This path never calls Vercel's deployment API and never needs a VERCEL_TOKEN.
+// Public readback ties a Pages deployment to both the Git commit and codes revision.
+export async function verifyPagesDeployment(commit, revision, fetchJson = jsonFetch) {
+  const marker = await fetchJson(`https://www.volleyballlegends.wiki/deployment.json?verify=${commit}`);
+  if (marker.provider !== 'cloudflare-pages' || marker.project !== 'volleyball-legends-wiki') throw Error('cloudflare-project-mismatch');
+  if (marker.commit !== commit) throw Error('cloudflare-commit-mismatch');
+  if (marker.codeDataRevision !== revision) throw Error('cloudflare-code-revision-mismatch');
+  return true;
+}
+
+// Git integration deploys without forwarding any hosting credential to GitHub.
 export async function waitGitPublication(commit, revision, deps = {}) {
   if (!/^[a-f0-9]{40}$/.test(commit)) throw Error('invalid-publication-commit');
+  const provider = deps.provider ?? 'vercel';
+  if (!['vercel', 'cloudflare-pages'].includes(provider)) throw Error('invalid-publication-provider');
   const fetchStatus = deps.fetchStatus ?? jsonFetch;
   const verify = deps.verify ?? verifyVolleyball;
   const sleep = deps.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
   for (let attempt = 0; attempt < (deps.attempts ?? 30); attempt++) {
-    const result = await fetchStatus(`https://api.github.com/repos/jasperchou57/volleyball-legends-wiki/commits/${commit}/status`);
-    const vercel = result.statuses?.find(s => s.context === 'Vercel');
-    if (vercel?.state === 'error' || vercel?.state === 'failure') throw Error('vercel-git-deployment-failed');
-    if (vercel?.state === 'success') {
-      try { await verify(revision); return; } catch { /* allow alias/CDN propagation */ }
+    if (provider === 'cloudflare-pages') {
+      try {
+        await verifyPagesDeployment(commit, revision, deps.fetchMarker ?? jsonFetch);
+        await verify(revision);
+        return;
+      } catch { /* allow the Pages build and custom-domain/CDN propagation */ }
+    } else {
+      const result = await fetchStatus(`https://api.github.com/repos/jasperchou57/volleyball-legends-wiki/commits/${commit}/status`);
+      const vercel = result.statuses?.find(s => s.context === 'Vercel');
+      if (vercel?.state === 'error' || vercel?.state === 'failure') throw Error('vercel-git-deployment-failed');
+      if (vercel?.state === 'success') {
+        try { await verify(revision); return; } catch { /* allow alias/CDN propagation */ }
+      }
     }
     if (attempt + 1 < (deps.attempts ?? 30)) await sleep(15000);
   }

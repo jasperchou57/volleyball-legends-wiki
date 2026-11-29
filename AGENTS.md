@@ -7,3 +7,8 @@
 只操作采集器及已关联的两个站。保留来源校验、去重、失败重试、独立发布 checkout 和现有冻结字段。不开启定时器，不上传 ChatGPT 登录凭据。详细边界与真实生产入口以 README 为准。
 
 转发频道没有公告不等于官方没有更新。必须看 sourceCoverage；官方源尚未核实时，用已登录浏览器继续核对，否则报告核对未完成，不能报告“没有新官方公告”。
+
+
+## 排球站托管
+
+排球站迁移使用 Cloudflare Pages 免费静态部署。继续从采集器的独立 clone 发布；以仓库 `hosting.json` 为准，main 触发 Pages 的 `npm run build` → `out`。用正式域名 `/deployment.json` 的提交号及 codes revision、`/api/code-status` 与 `/codes` 实际内容核对后才标记 published。不要再要求 Vercel 状态成功。保留现有 URL、Codes Title/Description/H1、原 localStorage key；不把本机登录凭据或 Cloudflare Token 上传 GitHub。

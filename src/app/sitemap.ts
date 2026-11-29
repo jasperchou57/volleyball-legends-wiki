@@ -1,4 +1,6 @@
 import { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
 import { abilities, codesPageFreshness, featuredStyles, pageFreshness, siteConfig, updates } from "@/data/volleyball";
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { collect, initialState, normalizeMessage, hash, saveJson, loadState, verifySourceCoverage } from '../collector.mjs';
 import { applyAnnouncement, emptyData, validateObservation, assertEnvelope } from '../shared/contract.ts';
 import { acceptExtraction, chatgptEnvironment } from '../extract.mjs';
-import { writeVolleyball, publishVolleyball, publishBrixumi, waitGitPublication } from '../writers.mjs';
+import { writeVolleyball, publishVolleyball, publishBrixumi, waitGitPublication, verifyPagesDeployment } from '../writers.mjs';
 
 const channel = { gameId: 'volleyball-legends', channelId: '1560933912740495442', trustedSource: { guildId: '1328110081136398427', channelId: '1328110082226913470' } };
 function raw(id = '1560951689320857671') { return { id, channel_id: channel.channelId, type: 0, flags: 2, timestamp: '2026-10-17T12:00:00Z', content: 'New code TEST_ONLY_ALPHA: 5 Lucky Style Spins', message_reference: { guild_id: channel.trustedSource.guildId, channel_id: channel.trustedSource.channelId, message_id: '1560951689320857600' }, embeds: [], attachments: [] }; }
@@ -217,4 +217,28 @@ test('content timestamp advances for substantive writes, not retries or source-o
     assert.equal(corrected.codes[0].reward,'10 Lucky Style Spins');
     assert.ok(Date.parse(corrected.contentUpdatedAt)>Date.parse(old));
   } finally { await rm(dir,{recursive:true}); }
+});
+
+
+test('Pages publication requires the expected project, exact commit and codes revision', async () => {
+  const commit = 'a'.repeat(40);
+  const valid = { provider: 'cloudflare-pages', project: 'volleyball-legends-wiki', commit, codeDataRevision: 'revision' };
+  await verifyPagesDeployment(commit, 'revision', async () => valid);
+  for (const wrong of [{ project: 'another-site' }, { provider: 'vercel' }, { commit: 'b'.repeat(40) }, { codeDataRevision: 'stale' }]) {
+    await assert.rejects(verifyPagesDeployment(commit, 'revision', async () => ({ ...valid, ...wrong })), /mismatch/);
+  }
+});
+
+test('Pages waits for its new commit and visible codes without consulting obsolete Vercel status', async () => {
+  const commit = 'a'.repeat(40); let polls = 0, verified = 0;
+  const marker = { provider: 'cloudflare-pages', project: 'volleyball-legends-wiki', commit, codeDataRevision: 'revision' };
+  await waitGitPublication(commit, 'revision', { provider: 'cloudflare-pages', attempts: 2, sleep: async () => {},
+    fetchStatus: async () => { throw Error('must-not-consult-vercel'); },
+    fetchMarker: async () => ++polls === 1 ? { ...marker, commit: 'b'.repeat(40) } : marker,
+    verify: async () => { verified++; },
+  });
+  assert.equal(polls, 2); assert.equal(verified, 1);
+  await assert.rejects(waitGitPublication(commit, 'revision', { provider: 'cloudflare-pages', attempts: 1,
+    fetchMarker: async () => marker, verify: async () => { throw Error('visible-codes-stale'); },
+  }), /not-verified/);
 });
