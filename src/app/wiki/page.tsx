@@ -5,7 +5,7 @@ import { abilities, featuredStyles, guideCards, toolCards, updates } from "@/dat
 export const metadata: Metadata = {
   title: "Volleyball Legends Wiki",
   description:
-    "Volleyball Legends Wiki hub linking to codes, styles, abilities, guides, updates, and tools in one crawl-friendly landing page.",
+    "Find Volleyball Legends styles, abilities, current updates, return dates, player guides, and tools for planning your next roll.",
   alternates: { canonical: "/wiki" },
 };
 
@@ -15,7 +15,7 @@ export default function WikiPage() {
       <section className="rounded-[2rem] border border-border bg-surface/80 p-6 md:p-8">
         <h1 className="text-4xl font-heading font-black text-white md:text-5xl">Volleyball Legends Wiki</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          This page exists to catch the <strong>volleyball legends wiki</strong> query and route players into the same high-intent sections the homepage prioritizes.
+          Compare styles, check updates and return dates, and plan your Lucky Spins with the guides and tools below.
         </p>
       </section>
 
@@ -29,6 +29,7 @@ export default function WikiPage() {
               </Link>
             ))}
           </div>
+          <Link href="/styles" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">Browse all styles</Link>
         </div>
 
         <div className="rounded-[2rem] border border-border bg-surface/80 p-6">

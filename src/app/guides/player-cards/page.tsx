@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { season21Rewards, update99SourceUrl } from "@/data/update-99";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Player Cards Guide",
   description:
-    "Explore Volleyball Legends Season 20 player cards, the Easy Money Bundle’s Outlaw card, Jinko Mastery rewards, and past tournament cards.",
+    "Find Volleyball Legends Season 21 player cards, the Snowday Bundle’s Buried card, Wintery Eve profile art, and earlier card rewards.",
   alternates: { canonical: "/guides/player-cards" },
 };
 
@@ -41,11 +42,34 @@ export default function PlayerCardsGuidePage() {
           Volleyball Legends Player Cards
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Find the Roast Turkey card from Update 97, Season 20 cards, Jinko Mastery rewards, and cards from past limited events.
+          Find Season 21 player cards, new bundle rewards, and earlier card announcements.
         </p>
       </section>
 
-      <div className="mt-8 space-y-4">
+      <section id="season-21" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 99 · Christmas season</p>
+        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Season 21 player cards</h2>
+        <ul className="mt-4 list-inside list-disc space-y-2 text-sm leading-7 text-muted">{season21Rewards.playerCards.map(card => <li key={card}>{card}</li>)}</ul>
+        <p className="mt-4 text-sm leading-7 text-muted">Check the in-game reward menu for how to unlock each card.</p>
+      </section>
+
+      <section id="buried" className="mt-5 scroll-mt-40 rounded-[2rem] border border-border bg-surface/80 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Buried player card</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Included in the {season21Rewards.snowday.name} with the {season21Rewards.snowday.scoreEffect} score effect. Check the current shop listing before buying.</p>
+      </section>
+
+      <section id="wintery-eve" className="mt-5 scroll-mt-40 rounded-[2rem] border border-border bg-surface/80 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Wintery Eve profile art</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">The {season21Rewards.winter.name} includes {season21Rewards.winter.profileArt} profile art, the {season21Rewards.winter.scoreEffect} score effect, {season21Rewards.winter.ball} ball and {season21Rewards.winter.emote} collaborative emote.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">The announcement listed {season21Rewards.winter.announcedStock.toLocaleString("en-US")} bundles at launch. Check the shop for the price and remaining stock.</p>
+        <p className="mt-3 text-xs leading-6 text-muted">Wintery Eve is profile art; Buried is a player card.</p>
+      </section>
+      <a href={update99SourceUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 99 announcement</a>
+
+      <section className="mt-10">
+        <h2 className="text-2xl font-heading font-bold text-white">Earlier card announcements</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Past announcements do not confirm current shop availability.</p>
+      <div className="mt-5 space-y-4">
         {cardNotes.map((note) => (
           <section key={note.title} className="rounded-[2rem] border border-border bg-surface/80 p-6">
             <h2 className="text-2xl font-heading font-bold text-white">{note.title}</h2>
@@ -53,8 +77,13 @@ export default function PlayerCardsGuidePage() {
           </section>
         ))}
       </div>
+      </section>
 
       <section className="mt-8 grid gap-4 md:grid-cols-2">
+        <Link href="/updates/update-99#season-21" className="rounded-[2rem] border border-border bg-surface/80 p-6 transition hover:border-white/20">
+          <h2 className="text-2xl font-heading font-bold text-white">Season 21 rewards</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">See the Christmas cosmetics, Advent Calendar announcement and new maps.</p>
+        </Link>
         <Link href="/updates/update-97" className="rounded-[2rem] border border-border bg-surface/80 p-6 transition hover:border-white/20">
           <h2 className="text-2xl font-heading font-bold text-white">Thanksgiving Bundle</h2>
           <p className="mt-3 text-sm leading-6 text-muted">See the Roast Turkey card, collaborative emote, and score effect.</p>

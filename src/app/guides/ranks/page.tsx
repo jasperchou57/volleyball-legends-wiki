@@ -56,6 +56,11 @@ export default function RanksGuidePage() {
       <p className="mt-8 text-xs leading-5 text-muted">
         Source note: ranked terminology and unlock guidance here follow community-maintained pages and player guides. Exact queue structure and rewards can change with patches.
       </p>
+      <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Season 21 Dynamic Ranked Card</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 99 announces a Season 21 Dynamic Ranked Card. Check the in-game reward requirements before planning around a rank or milestone.</p>
+        <Link href="/guides/player-cards#season-21" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">View Season 21 player cards</Link>
+      </section>
     </div>
   );
 }

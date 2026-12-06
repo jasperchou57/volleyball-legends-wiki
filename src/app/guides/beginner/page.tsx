@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SecretEventSchedule } from "@/components/volleyball/SecretEventSchedule";
+import { season21Rewards } from "@/data/update-99";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Beginner Guide",
@@ -48,6 +49,17 @@ export default function BeginnerGuidePage() {
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
           Start with the basics: what to practice, when to save spins, and which mistakes to work on before ranked.
         </p>
+      </section>
+
+      <section className="mt-8 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Season 21: where to start</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Christmas rewards and an Advent Calendar are announced in Update 99. Open the in-game calendar for its current rewards and claim instructions.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">The {season21Rewards.afkBall.name} is listed for {season21Rewards.afkBall.mode} at {season21Rewards.afkBall.chance}. This is separate from Lucky Spin chances.</p>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+          <Link href="/guides/player-cards#season-21" className="text-accent-teal underline underline-offset-4">Find Season 21 cards</Link>
+          <Link href="/updates/update-99#season-21" className="text-accent-teal underline underline-offset-4">See all Update 99 rewards</Link>
+          <Link href="/styles/feiko#availability" className="text-accent-teal underline underline-offset-4">Check Feiko’s return</Link>
+        </div>
       </section>
 
       <div className="mt-8 space-y-4">

@@ -8,6 +8,8 @@ const { getStyleRollStatus } = loadSiteModule('src/lib/volleyball/style-roll-sta
 const { readSpinBudgetParams, spinBudgetHref } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
 const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
+const { buildSearchIndex } = loadSiteModule('src/data/search-index.ts');
+const { comparisonStyles } = loadSiteModule('src/data/style-comparison.ts');
 
 test('Update 99 exposes the exact new rewards while retaining earlier announcement records', () => {
   assert.equal(site.latestGameUpdate.updateNumber, 99);
@@ -66,4 +68,30 @@ test('Feiko survives budget handoff and saved-plan resume without carrying old c
     keep: true, spins: 37, rarity: 'Secret', styleSlug: 'feiko',
     slots: 'unsure', available: 'unsure', mode: 'auto',
   });
+});
+
+test('search covers every directory style and its aliases without duplicate page titles', () => {
+  const index = buildSearchIndex();
+  for (const style of comparisonStyles) assert.ok(index.some(result => result.type === 'Style' && result.title === style.name), style.slug);
+  assert.equal(new Set(index.map(result => result.href+'\0'+result.title)).size, index.length);
+  assert.ok(index.find(result => result.title === 'Timeskip Okazu').keywords.includes('TSO'));
+  assert.ok(index.find(result => result.title === 'Hakka').href.includes('a=hakka'));
+  assert.ok(!index.find(result => result.title === 'Feiko').summary.includes('Tier A'));
+  for (const style of site.featuredStyles) {
+    const entry = index.find(result => result.title === style.name);
+    if (entry) for (const term of style.searchTerms) assert.ok(entry.keywords.includes(term), style.slug+': '+term);
+  }
+});
+
+test('Season 21 search sends card, profile-art and AFK queries to their own reward context', () => {
+  const index = buildSearchIndex();
+  const cards = index.find(result => result.title === 'Season 21 player cards');
+  assert.equal(cards.href, '/guides/player-cards#season-21');
+  for (const card of ['Little Helper','Knitted Scarf','Season 21 Dynamic Ranked Card']) assert.ok(cards.keywords.includes(card));
+  const winter = index.find(result => result.title === 'Winter Is Coming Bundle');
+  assert.equal(winter.href, '/guides/player-cards#wintery-eve');
+  assert.ok(winter.summary.includes('profile art'));
+  const afk = index.find(result => result.title === 'Moon Cloud Ball');
+  assert.ok(afk.summary.includes('AFK Mode at 0.08%'));
+  assert.ok(afk.summary.includes('separate from Lucky Spin'));
 });

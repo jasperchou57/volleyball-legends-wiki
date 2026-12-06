@@ -11,6 +11,17 @@ export const update99 = {
 export const update99SourceUrl = "https://discord.com/channels/1328110081136398427/1328110082226913470/1578810769443782656";
 export const feikoEndsAt = "2026-12-19T11:30:00-05:00";
 
+export const season21Rewards = {
+  playerCards: ["Little Helper", "Knitted Scarf", "Season 21 Dynamic Ranked Card"],
+  afkBall: { name: "Moon Cloud Ball", chance: "0.08%", mode: "AFK Mode" },
+  snowday: { name: "Snowday Bundle", scoreEffect: "Snow Meteors", playerCard: "Buried" },
+  winter: {
+    name: "Winter Is Coming Bundle", scoreEffect: "Winter Is Coming", ball: "Pine Cone",
+    profileArt: "Wintery Eve", emote: "Build a Snowman", announcedStock: 5000,
+  },
+};
+export const update99SectionIds = ["season-21", "bundles", "feiko-return", "lucky-event", "spin-handout", "new-codes"];
+
 export const update99SecretEvents = [
   { id: "update-99-weekend", label: "2× Lucky Weekend", startsAt: "2026-12-05T11:30:00-05:00", endsAt: "2026-12-07T11:30:00-05:00" },
 ];
@@ -19,12 +30,12 @@ export const update99Sections = [
   { title: "Season 21: Christmas", items: [
     "Season 21 introduces Christmas cosmetics and an Advent Calendar, with Winter Forest and Arctic Shipwreck maps.",
     "Score effects: Midnight, Ice Sculpture, Snowman Build and Season 21 Pro. Emotes: Gifting Collaborative Emote and Snowman Camo.",
-    "Balls: Ice Cube, Knitted Ball, and Copper, Silver, Gold and Diamond Sleigh Bells. The Moon Cloud Ball is listed for AFK Mode at 0.08%.",
-    "Player cards: Little Helper, Knitted Scarf and Season 21 Dynamic Ranked Card. Jersey: Santa’s Little Helper.",
+    `Balls: Ice Cube, Knitted Ball, and Copper, Silver, Gold and Diamond Sleigh Bells. The ${season21Rewards.afkBall.name} is listed for ${season21Rewards.afkBall.mode} at ${season21Rewards.afkBall.chance}.`,
+    `Player cards: ${season21Rewards.playerCards.join(", ")}. Jersey: Santa’s Little Helper.`,
   ] },
   { title: "Two new bundles", items: [
-    "Snowday Bundle: Snow Meteors score effect and Buried player card.",
-    "Winter Is Coming Bundle: Winter Is Coming score effect, Pine Cone ball, Wintery Eve profile art and Build a Snowman collaborative emote. The announcement lists a stock of 5,000 bundles.",
+    `${season21Rewards.snowday.name}: ${season21Rewards.snowday.scoreEffect} score effect and ${season21Rewards.snowday.playerCard} player card.`,
+    `${season21Rewards.winter.name}: ${season21Rewards.winter.scoreEffect} score effect, ${season21Rewards.winter.ball} ball, ${season21Rewards.winter.profileArt} profile art and ${season21Rewards.winter.emote} collaborative emote. The announcement lists a stock of ${season21Rewards.winter.announcedStock.toLocaleString("en-US")} bundles.`,
   ] },
   { title: "Feiko returns", items: [
     "Feiko returns following the community vote. The announced return ends December 19, 2026 at 11:30 AM ET.",

@@ -1711,7 +1711,16 @@ export const homepageFaq = [
 ];
 
 export const guideCards = [
-  { title: "Cursed Tournament", href: "/guides/cursed-tournament", description: "The tournament and its shop have ended. Review placement rewards and past Challenger Token prices." },
+  {
+    title: "Beginner Guide",
+    href: "/guides/beginner",
+    description: "New to Volleyball Legends? Start here — leveling, early spins, role selection, and what to practice first.",
+  },
+  {
+    title: "Player Cards",
+    href: "/guides/player-cards",
+    description: "Find Season 21 player cards, the Buried bundle card, Wintery Eve profile art, and earlier rewards.",
+  },
   {
     title: "Style & Ability Slots",
     href: "/guides/style-ability-slots",
@@ -1748,16 +1757,6 @@ export const guideCards = [
     description: "Official Discord links — where code and update signals usually surface first.",
   },
   {
-    title: "Player Cards",
-    href: "/guides/player-cards",
-    description: "Explore Season 20 player cards, the Outlaw bundle card, Jinko Mastery rewards, and past tournament cards.",
-  },
-  {
-    title: "Beginner Guide",
-    href: "/guides/beginner",
-    description: "New to Volleyball Legends? Start here — leveling, early spins, role selection, and what to practice first.",
-  },
-  {
     title: "Tutorial",
     href: "/guides/tutorial",
     description: "General tutorial hub for players who do not know which exact guide they need yet.",
@@ -1792,6 +1791,7 @@ export const guideCards = [
     href: "/guides/fps-settings",
     description: "How performance affects timing and what to tweak before you blame your style or ability.",
   },
+  { title: "Cursed Tournament", href: "/guides/cursed-tournament", description: "The tournament and its shop have ended. Review placement rewards and past Challenger Token prices." },
 ];
 
 export const toolCards = [
