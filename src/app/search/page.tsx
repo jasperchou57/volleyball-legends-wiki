@@ -58,7 +58,7 @@ const staticResults: SearchResult[] = [
     href: "/guides/pity-system",
     type: "Guide",
     source: "Community",
-    summary: "Secret pity thresholds, baseline chances, and the Update 98 event dates.",
+    summary: "Secret pity thresholds, baseline chances, and the Update 99 event dates.",
     keywords: ["pity", "spin", "lucky", "secret", "evo", "drop rate"],
   },
 ];

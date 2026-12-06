@@ -8,12 +8,11 @@ const { comparisonStyles } = loadSiteModule('src/data/style-comparison.ts');
 const { getStyleRollStatus, rerollStyles } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
 const { spinBudgetHref, readSpinBudgetParams } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
-const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
+const { codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
 
 test('Update 98 retains official code rewards and older codes without inventing expirations', () => {
-  assert.equal(site.latestGameUpdate.updateNumber, 98);
-  assert.equal(site.updates[0].slug, 'update-98');
-  const batch = newestCodeBatch(site.activeCodes);
+  assert.ok(site.updates.some(update => update.slug === 'update-98'));
+  const batch = site.activeCodes.filter(code => ['UPDATE_98', 'KORUTO', 'HIGH_NOON'].includes(code.code));
   assert.deepEqual(batch.map(code => code.code).sort(), ['UPDATE_98', 'KORUTO', 'HIGH_NOON'].sort());
   assert.deepEqual(codeRewardTotals(batch), { styleSpins: 10, abilitySpins: 5 });
   for (const code of ['UPDATE_97', 'LUCKYTURKEY']) assert.ok(site.activeCodes.some(entry => entry.code === code));

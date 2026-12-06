@@ -101,3 +101,12 @@ test("WebPage records content modification and source review independently", () 
   assert.deepEqual(JSON.parse(JSON.stringify(schema)), schema);
   assert.equal("datePublished" in schema, false);
 });
+
+test("UTC review dates and content dates stay consistent across Eastern midnight", () => {
+  const contentUpdatedAt = "2026-12-06T02:59:10.521Z";
+  assert.equal(formatCodesDate("2026-12-06", false, "UTC"), "December 6, 2026");
+  assert.equal(formatCodesDate(contentUpdatedAt, false, "UTC"), "December 6, 2026");
+  assert.equal(formatCodesDate(contentUpdatedAt), "December 5, 2026");
+  assert.equal(buildCodesMetadata(99, [], contentUpdatedAt).title.absolute,
+    "Volleyball Legends Codes (December 2026) - [Update 99] Working Spins");
+});

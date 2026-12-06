@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getStyle, jinkoMasteryRewards } from "@/data/volleyball";
+import { feikoEndsAt } from "@/data/update-99";
+import { StyleReturnStatus } from "./StyleReturnStatus";
 
 const guides = {
   feiko: {
@@ -19,7 +21,7 @@ const guides = {
     faqs: [
       ["What is the difference between Stop Set and Dump Set?", "Stop Set slows the ball at the setting point for a teammate. Dump Set directs it downward toward the area you tilt toward."],
       ["Who should use Feiko?", "Feiko suits players who enjoy setting and want the option to attack with a dump. Practice both set types so your choice fits the rally."],
-      ["Can I get Feiko now?", "Check that Feiko appears in the current in-game style selection before spending spins. The May 2026 return listed here is a historical event."],
+      ["Can I get Feiko now?", "Update 99 announces Feiko’s return until December 19, 2026 at 11:30 AM ET. See the return status above and check the in-game Style pool before rolling. Secret pity does not guarantee Feiko."],
     ],
   },
   jinko: {
@@ -87,9 +89,15 @@ export function FocusedStyleGuide({ slug }: { slug: keyof typeof guides }) {
     </section>
 
     {slug === "feiko" && <section id="availability" className={panel}>
-      <h2 className="text-2xl font-heading font-bold text-white">Getting Feiko and past returns</h2>
-      <p className="mt-4 leading-7 text-muted">Feiko is a limited style. Check that it appears in the current in-game style selection before spending spins.</p>
-      <div className="mt-5 rounded-2xl border border-border bg-background/60 p-5"><h3 className="font-semibold text-white">Update 72 return</h3><p className="mt-2 text-sm leading-7 text-muted">Feiko returned on May 30, 2026. Check the in-game style selection for current availability.</p></div>
+      <h2 className="text-2xl font-heading font-bold text-white">Feiko’s Update 99 return</h2>
+      <p className="mt-4 font-semibold text-accent-teal"><StyleReturnStatus endsAt={feikoEndsAt} recordedEnded={false} fallback="Announced return ends December 19, 2026 at 11:30 AM ET." /></p>
+      <p className="mt-3 leading-7 text-muted">Check the current Style pool before using Lucky Style Spins. Secret pity guarantees the rarity, not Feiko.</p>
+      <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+        <Link href="/tools/style-compare?a=feiko" className="text-accent-teal underline underline-offset-4">Compare Feiko</Link>
+        <Link href="/tools/reroll-advisor?target=feiko" className="text-accent-teal underline underline-offset-4">Plan Feiko spins</Link>
+        <Link href="/updates/update-99" className="text-accent-teal underline underline-offset-4">Read Update 99</Link>
+      </div>
+      <div className="mt-5 rounded-2xl border border-border bg-background/60 p-5"><h3 className="font-semibold text-white">Past return: Update 72</h3><p className="mt-2 text-sm leading-7 text-muted">Feiko previously returned on May 30, 2026.</p></div>
       <Link href="/style-return-dates" className="mt-5 inline-block font-semibold text-accent-teal underline">View style return history</Link>
     </section>}
 

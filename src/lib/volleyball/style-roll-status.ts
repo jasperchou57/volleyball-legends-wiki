@@ -3,6 +3,7 @@ import { rikuRotationNotice } from "../../data/update-97";
 import { getReturnWindowStatus, type ReturnWindowStatus } from "./return-window";
 
 export const rerollStyles = [
+  { slug: "feiko", name: "Feiko" },
   { slug: "koruto", name: "Koruto" },
   { slug: "yogan", name: "Yogan" },
   { slug: "riku", name: "Riku" },

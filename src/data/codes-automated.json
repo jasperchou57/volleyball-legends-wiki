@@ -220,6 +220,36 @@
       "eventTime": "2026-11-28T16:32:37.180Z",
       "sourceId": "1328110081136398427/1328110082226913470/1576274628412969084",
       "evidenceHash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
+    },
+    {
+      "code": "UPDATE_99",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-05",
+      "sourceCheckedAt": "2026-12-06",
+      "eventTime": "2026-12-05T22:22:32.728000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1578810769443782656",
+      "evidenceHash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
+    },
+    {
+      "code": "SEASON_21",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-05",
+      "sourceCheckedAt": "2026-12-06",
+      "eventTime": "2026-12-05T22:22:32.728000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1578810769443782656",
+      "evidenceHash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
+    },
+    {
+      "code": "LET_IT_SNOW",
+      "reward": "5 Lucky Ability Spins",
+      "status": "active",
+      "addedAt": "2026-12-05",
+      "sourceCheckedAt": "2026-12-06",
+      "eventTime": "2026-12-05T22:22:32.728000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1578810769443782656",
+      "evidenceHash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
     }
   ],
   "announcements": [
@@ -618,15 +648,65 @@
         "quote": "UPDATE 98 IS NOW!"
       },
       "hash": "ee765186c6c2baa0496805a96dfee411a29f788a7f3c24834e6db54f161e6954"
+    },
+    {
+      "gameId": "volleyball-legends",
+      "guildId": "1328110081136398427",
+      "channelId": "1328110082226913470",
+      "messageId": "1578810769443782656",
+      "receivedChannelId": "1560933912740495442",
+      "receivedMessageId": "1578899405182869584",
+      "timestamp": "2026-12-05T22:22:32.728000+00:00",
+      "editedTimestamp": null,
+      "capturedAt": "2026-12-06T01:52:13.896Z",
+      "segments": [
+        {
+          "id": "body",
+          "text": "# **UPDATE 99 IS NOW!** @everyone\n\n**SEASON 21**\n**ADVENT CALENDAR**\n**2** NEW BUNDLES\n**NEW** MAPS\n**FEIKO** RETURNS\n2x Lucky Event\nLucky Spin Handout\nCodes\n\n# SEASON 21\n**Season 21** has arrived to Volleyball Legends - this season's theme is **CHRISTMAS** 🎄❄️\n**Score Effects**: Midnight, Ice Sculpture, Snowman Build, Season 21 Pro\n**Emotes**: Gifting Collaborative Emote, Snowman Camo\n**Balls:** Ice Cube, Knitted Ball, Copper, Silver, Gold and Diamond Sleigh Bells, Moon Cloud Ball (AFK Mode, 0.08%)\n**Player Cards:** Little Helper, Knitted Scarf, Season 21 Dynamic Ranked Card\n**Jerseys:** Santa's Little Helper\n\n# 2 NEW BUNDLES\n**Snowday Bundle:** Snow Meteors score effect and Buried player card\n**Winter Is Coming Bundle:** Winter Is Coming score effect, Pine Cone ball, Wintery Eve profile art and Build a Snowman collaborative emote. **Only 5k in stock!**\n\n# FEIKO RETURNS\nThe results of the poll are in! **FEIKO** is back until **<t:1797697800:F>**. Get him while you can!\n\n# 2x Lucky Event\nANOTHER 2X Luck event incoming so y'all can get the styles & abilities you want\n\nFROM <t:1796488200:F> to <t:1796661000:F>\n\nSECRET PITY IS HALVED: 200 -> **100** +  SECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> **1%**\n\nHurry, this event only lasts **48 hours!**\n\n# LUCKY STYLE/ABILITY SPIN HANDOUT\nLUCKY STYLE/ABILITY SPINS ARE BEING HANDED OUT from **<t:1796484600:F>** to **<t:1796491800:t>** every 10 mins!\n13 lucky spins total... ❤️\n\n# NEW CODES\nUPDATE_99 = 5 Lucky Style Spins\nSEASON_21 = 5 Lucky Style Spins\nLET_IT_SNOW = 5 Lucky Ability Spins"
+        },
+        {
+          "id": "image:1578810769141661858",
+          "text": "FEIKO\nLUCKY SPIN HANDOUT!\n2x LUCKY WEEKEND!\n6\nreturns\nSEASON 21\nCHRISTMAS\nPRO\nSeason 21\nADVENT CALENDAR!\nBUNDLES:\nWINTER IS COMING\nSNOWDAY\nNEW MAPS:\nWINTER FOREST\nARCTIC SHIPWRECK"
+        }
+      ],
+      "observations": [
+        {
+          "code": "UPDATE_99",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "body",
+          "quote": "UPDATE_99 = 5 Lucky Style Spins"
+        },
+        {
+          "code": "SEASON_21",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "body",
+          "quote": "SEASON_21 = 5 Lucky Style Spins"
+        },
+        {
+          "code": "LET_IT_SNOW",
+          "status": "active",
+          "reward": "5 Lucky Ability Spins",
+          "segment": "body",
+          "quote": "LET_IT_SNOW = 5 Lucky Ability Spins"
+        }
+      ],
+      "update": {
+        "number": 99,
+        "segment": "body",
+        "quote": "UPDATE 99 IS NOW!"
+      },
+      "hash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
     }
   ],
   "update": {
-    "number": 98,
-    "segment": "browser-text",
-    "quote": "UPDATE 98 IS NOW!",
-    "announcedAt": "2026-11-28",
-    "checkedAt": "2026-11-28"
+    "number": 99,
+    "segment": "body",
+    "quote": "UPDATE 99 IS NOW!",
+    "announcedAt": "2026-12-05",
+    "checkedAt": "2026-12-06"
   },
-  "contentUpdatedAt": "2026-11-28T16:45:53.683Z",
-  "revision": "fd8ea3d86b9cced82cb3ad8e999e7783984d522ea0c1eb6b2f2715ab708d90ef"
+  "contentUpdatedAt": "2026-12-06T02:59:10.521Z",
+  "revision": "f2f4991262448a7d403d955ba582d2367d9f48271af7a87fb11ecd247d9722d6"
 }

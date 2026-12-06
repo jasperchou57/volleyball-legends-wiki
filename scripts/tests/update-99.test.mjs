@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadSiteModule } from '../lib/load-site-module.mjs';
+
+const site = loadSiteModule('src/data/volleyball.ts');
+const rates = loadSiteModule('src/lib/volleyball/secret-event.ts');
+const { getStyleRollStatus } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
+const { readSpinBudgetParams, spinBudgetHref } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
+const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
+const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
+
+test('Update 99 exposes the exact new rewards while retaining earlier announcement records', () => {
+  assert.equal(site.latestGameUpdate.updateNumber, 99);
+  assert.equal(site.updates[0].slug, 'update-99');
+  const batch = newestCodeBatch(site.activeCodes);
+  assert.deepEqual(batch.map(row => [row.code, row.reward]).sort(), [
+    ['UPDATE_99', '5 Lucky Style Spins'],
+    ['SEASON_21', '5 Lucky Style Spins'],
+    ['LET_IT_SNOW', '5 Lucky Ability Spins'],
+  ].sort());
+  assert.deepEqual(codeRewardTotals(batch), { styleSpins: 10, abilitySpins: 5 });
+  for (const code of ['UPDATE_98', 'KORUTO', 'HIGH_NOON', 'LUCKYTURKEY']) {
+    assert.ok(site.activeCodes.some(row => row.code === code), code);
+  }
+});
+
+test('automatic rates change at the official Update 99 boundaries and comparison modes remain independent', () => {
+  for (const [time, boosted] of [
+    ['2026-12-05T16:29:59Z', false],
+    ['2026-12-05T16:30:00Z', true],
+    ['2026-12-07T16:29:59Z', true],
+    ['2026-12-07T16:30:00Z', false],
+  ]) assert.equal(rates.usesSecretEventRates('auto', Date.parse(time)), boosted, time);
+  assert.equal(rates.SECRET_EVENT_UPDATE, 99);
+  assert.equal(rates.usesSecretEventRates('baseline', Date.parse('2026-12-06T00:00:00Z')), false);
+  assert.equal(rates.usesSecretEventRates('event', Date.parse('2026-12-08T00:00:00Z')), true);
+  assert.notEqual(
+    rates.getSecretRatePeriod(Date.parse('2026-11-29T00:00:00Z')),
+    rates.getSecretRatePeriod(Date.parse('2026-12-06T00:00:00Z')),
+  );
+});
+
+test('Feiko has its own official deadline without extending earlier style windows', () => {
+  const end = Date.parse('2026-12-19T16:30:00Z');
+  assert.equal(getStyleRollStatus('feiko', end - 1).kind, 'return-window');
+  assert.equal(getStyleRollStatus('feiko', end).kind, 'window-ended');
+  assert.equal(getStyleRollStatus('yogan', Date.parse('2026-12-06T00:00:00Z')).kind, 'window-ended');
+  assert.equal(getStyleRollStatus('koruto', Date.parse('2026-12-06T00:00:00Z')).kind, 'return-window');
+  assert.equal(getStyleRollStatus('koruto', Date.parse('2026-12-12T16:30:00Z')).kind, 'window-ended');
+  assert.equal(getStyleRollStatus('riku', Date.parse('2026-12-06T00:00:00Z')).kind, 'out-of-rotation');
+});
+
+test('Feiko survives budget handoff and saved-plan resume without carrying old confirmations', () => {
+  const href = spinBudgetHref(37, 'auto', 'feiko');
+  const query = Object.fromEntries(new URL(href, 'https://example.com').searchParams);
+  assert.deepEqual(readSpinBudgetParams(query), {
+    spins: 37, mode: 'auto', pool: 'style', style: { slug: 'feiko', name: 'Feiko' },
+  });
+  const oldPlan = {
+    id: '1795885000000', keep: true, slots: 'yes', available: 'yes', spins: 37,
+    target: 'Secret', event: true, styleSlug: 'koruto', ratePeriod: 'update-98-weekend',
+  };
+  const feikoPlan = { ...oldPlan, id: '1796500000000', styleSlug: 'feiko', ratePeriod: 'update-99-weekend' };
+  assert.deepEqual(readSavedRerollPlans([feikoPlan, oldPlan]), [feikoPlan, oldPlan]);
+  assert.deepEqual(resumeRerollPlan(feikoPlan), {
+    keep: true, spins: 37, rarity: 'Secret', styleSlug: 'feiko',
+    slots: 'unsure', available: 'unsure', mode: 'auto',
+  });
+});

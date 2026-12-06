@@ -14,12 +14,12 @@ export function normalizeCodesDate(value: string): string {
   return timestamp ? parsed.toISOString() : parsed.toISOString().slice(0, 10);
 }
 
-export function formatCodesDate(value: string, monthOnly = false): string {
+export function formatCodesDate(value: string, monthOnly = false, timeZone = "America/New_York"): string {
   const iso = normalizeCodesDate(value);
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "long", ...(monthOnly ? {} : { day: "numeric" as const }),
     // A calendar date has no clock or timezone; keep that date intact.
-    timeZone: iso.length === 10 ? "UTC" : "America/New_York",
+    timeZone: iso.length === 10 ? "UTC" : timeZone,
   }).format(new Date(iso));
 }
 

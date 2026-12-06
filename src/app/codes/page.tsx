@@ -90,11 +90,11 @@ export default function CodesPage() {
               Volleyball Legends Codes
             </h1>
             <p className="mt-3 text-base font-semibold text-accent-teal">
-              Last verified: <time dateTime={verifiedAt}>{formatCodesDate(verifiedAt)}</time>
+              Last verified: <time dateTime={verifiedAt}>{formatCodesDate(verifiedAt, false, "UTC")}</time> (UTC)
             </p>
             <p className="mt-1 text-xs leading-5 text-muted">
               Latest code announcement checked.
-              {" "}Content updated: <time dateTime={contentUpdatedAt}>{formatCodesDate(contentUpdatedAt)}</time>.
+              {" "}Content updated: <time dateTime={contentUpdatedAt}>{formatCodesDate(contentUpdatedAt, false, "UTC")}</time> (UTC).
             </p>
             <p className="mt-4 text-lg font-semibold text-accent-teal">Update {latestCodeUpdateNumber(latestGameUpdate.updateNumber)} · {newestCodes.length} new {newestCodes.length === 1 ? "code" : "codes"}</p>
             <p className="mt-2 text-sm leading-6 text-slate-200">New-code rewards — {totals.styleSpins} Lucky Style Spins &amp; {totals.abilitySpins} Lucky Ability Spins.</p>

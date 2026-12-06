@@ -1,6 +1,8 @@
 import { mergeAutomatedCodes, automatedCheckedAt, automatedContentUpdatedAt } from "./codes-automation";
 import { update97 } from "./update-97";
 import { update98, korutoEndsAt } from "./update-98";
+import { update99, feikoEndsAt } from "./update-99";
+export { update99, update99Sections } from "./update-99";
 export { update98, update98Sections } from "./update-98";
 export { update97 } from "./update-97";
 export type SourceTier = "Official" | "Community" | "Site";
@@ -265,7 +267,7 @@ export const update96 = {
   lastVerified: "November 15, 2026",
   summary: "Riku’s REBOUND now needs charging and activates with Special. Update 96 also adds chat bubbles, extends the Twins’ return, and brings a 2× Lucky event and three new codes.",
 };
-export const latestGameUpdate = update98;
+export const latestGameUpdate = update99;
 export const update97Sections = [
   { title: "Yogan returns", items: ["Yogan returns for two weeks following the community vote. His announced return ends December 5, 2026 at 11:30 AM ET."] },
   { title: "Riku REBOUND buff", items: ["REBOUND now needs one fewer spike to charge. Use Special once charged to raise the hologram walls.", "Update 97 does not announce a Riku return."] },
@@ -417,14 +419,14 @@ export const update90Sections = [
 ];
 
 export const pageFreshness: PageFreshness = {
-  siteLastUpdated: update98.lastVerified,
-  siteLastUpdatedIso: "2026-11-28T16:48:37.797Z",
+  siteLastUpdated: update99.lastVerified,
+  siteLastUpdatedIso: "2026-12-06T03:01:28.423Z",
   officialDataLastSynced: currentGameState.officialActivity?.observedAt ?? currentGameState.lastVerified,
-  updateTrackerLastUpdated: update98.lastVerified,
+  updateTrackerLastUpdated: update99.lastVerified,
   codesLastChecked: automatedCheckedAt(update95.lastVerified),
   tierListLastUpdated: "July 27, 2026 community snapshot",
   tradingLastUpdated: "July 27, 2026 availability-history review",
-  pityLastUpdated: update98.lastVerified,
+  pityLastUpdated: update99.lastVerified,
 };
 
 // Codes-specific editorial dates, independent of game release dates and site-wide edits.
@@ -744,7 +746,7 @@ export const featuredStyles: StyleEntry[] = [
     summary: "Aggressive setter that turns dump plays into a real scoring threat instead of pure support.",
     signature: "Swap between normal jump sets and fast, high-gravity dump sets that fall sharply into open space.",
     whyPlayersSearch: "Feiko lets a setter alternate between setting for teammates and attacking open space with dump sets.",
-    availability: "Limited Secret. Feiko most recently returned in Update 72 (May 30, 2026). No next return date is announced.",
+    availability: "Limited Secret. Update 99 announces Feiko’s return until December 19, 2026 at 11:30 AM ET. Check the current Style pool before rolling.",
     sourceTier: "Community",
     bestAbilities: ["zero-gravity-set", "lead-feet", "magnetic-pull"],
     bestRoles: ["Setter", "All-Rounder"],
@@ -1232,6 +1234,7 @@ export const abilities: AbilityEntry[] = [
 ];
 
 export const availabilityEvents: AvailabilityEvent[] = [
+  { subjectType: "Style", subjectSlug: "feiko", label: "Feiko return", window: "December 5–19, 2026 (ends 11:30 AM ET)", updateNumber: 99, status: "Limited window", endsAt: feikoEndsAt, sourceTier: "Official", note: "Feiko returns in Update 99 following the community vote." },
   { subjectType: "Style", subjectSlug: "koruto", label: "Koruto release window", window: "November 28 – December 12, 2026 (ends 11:30 AM ET)", updateNumber: 98, status: "Limited window", endsAt: korutoEndsAt, debut: true, sourceTier: "Official", note: "Koruto debuts as a Secret style in Update 98." },
   { subjectType: "Style", subjectSlug: "yogan", label: "Yogan return", window: "November 21 – December 5, 2026 (ends 11:30 AM ET)", updateNumber: 97, status: "Limited window", endsAt: "2026-12-05T11:30:00-05:00", sourceTier: "Official", note: "Yogan returns for two weeks following the community vote." },
   { subjectType: "Style", subjectSlug: "twins", label: "Twins return extended", window: "November 7–21, 2026 at 11:30 AM ET", updateNumber: 96, status: "Limited window", endsAt: "2026-11-21T11:30:00-05:00", sourceTier: "Official", note: "Update 96 extended the Twins’ return by one week." },
@@ -1330,6 +1333,13 @@ export function getLatestAvailability(subjectType: AvailabilityEvent["subjectTyp
 }
 
 export const updates: UpdateEntry[] = [
+  {
+    slug: "update-99", title: "Volleyball Legends Update 99: Season 21 & Feiko Return",
+    published: update99.releasedAt, lastChecked: update99.lastVerified, sourceTier: "Official",
+    summary: update99.summary, bodySummary: update99.summary,
+    highlights: ["Season 21 introduces Christmas cosmetics, an Advent Calendar and two new maps.", "Feiko’s announced return ends December 19 at 11:30 AM ET.", "A 48-hour 2× Lucky event runs December 5–7.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins."],
+    codes: ["UPDATE_99", "SEASON_21", "LET_IT_SNOW"], focusStyles: ["feiko"],
+  },
   {
     slug: "update-98", title: "Volleyball Legends Update 98: Koruto & 2× Lucky Event",
     published: update98.releasedAt, lastChecked: update98.lastVerified, sourceTier: "Official",
@@ -1603,12 +1613,12 @@ export const updates: UpdateEntry[] = [
 ];
 
 export const homepageRecentlyUpdatedPages: HomepageRecentlyUpdatedPage[] = [
-  { title: "Update 98", href: "/updates/update-98", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Koruto debuts with DRAW and a 48-hour 2× Lucky event." },
-  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 98 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "Update 99", href: "/updates/update-99", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Season 21 Christmas, Feiko’s return and a 48-hour 2× Lucky event." },
+  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 99 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "Feiko", href: "/styles/feiko", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Announced return ending December 19 at 11:30 AM ET. Compare styles and plan spins." },
+  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Secret event rates for the December 5–7 window." },
+  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Feiko’s new return window alongside earlier availability records." },
   { title: "Koruto", href: "/styles/koruto", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Load rounds, use DRAW in midair, and check the December 12 deadline." },
-  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Secret event rates for the November 28–30 window." },
-  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Koruto’s release window and Yogan’s announced return deadline." },
-  { title: "Yogan", href: "/styles/yogan", sourceLabel: "Official", updatedAt: update97.lastVerified, reason: "Two-week return ending December 5 at 11:30 AM ET." },
 ];
 
 export const heroImages: HeroImage[] = [
@@ -1688,7 +1698,7 @@ export const homepageFaq = [
   },
   {
     question: "Are the odds and style stats on this site official?",
-    answer: "Update 98 announces a 1% chance of any Secret Style or Ability and 100-spin pity from November 28 at 11:30 AM ET to November 30 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates; check the values shown in-game before spending spins.",
+    answer: "Update 99 announces a 1% chance of any Secret Style or Ability and 100-spin pity from December 5 at 11:30 AM ET to December 7, 2026 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates. Secret pity guarantees the rarity, not a specific style or ability. Check the values shown in-game before spending spins.",
   },
   {
     question: "When will a limited style or ability return?",
