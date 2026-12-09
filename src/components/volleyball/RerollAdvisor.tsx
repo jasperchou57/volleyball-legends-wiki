@@ -6,7 +6,7 @@ import { getRerollAdvice, type SlotStatus, type ChaseTarget } from "@/lib/volley
 import { getStyleRollStatus, rerollStyles, type StyleRollStatus } from "@/lib/volleyball/style-roll-status";
 import { getSecretRatePeriod, usesSecretEventRates } from "@/lib/volleyball/secret-event";
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
-import { MAX_SPIN_BUDGET, spinBudgetHref } from "@/lib/volleyball/spin-budget-params";
+import { MAX_SPIN_BUDGET, readRerollAdvisorParams, spinBudgetHref, type SpinBudgetQuery } from "@/lib/volleyball/spin-budget-params";
 import { readSavedRerollPlans, resumeRerollPlan, REROLL_PLANS_STORAGE_KEY, REROLL_SLOT_CHOICES, REROLL_TARGET_RARITIES, type SavedRerollPlan } from "@/lib/volleyball/reroll-plans";
 
 type PoolCheck = { answer: SlotStatus; status?: StyleRollStatus["kind"] };
@@ -43,6 +43,7 @@ export function RerollAdvisor() {
   const targetSelectRef = useRef<HTMLSelectElement>(null);
   const savedHeadingRef = useRef<HTMLHeadingElement>(null);
   const rates = useSecretRates();
+  const { setMode } = rates;
   const announcedEventRates = rates.now === null ? null : usesSecretEventRates("auto", rates.now);
 
   const style = rerollStyles.find(entry => entry.slug === styleSlug);
@@ -60,8 +61,17 @@ export function RerollAdvisor() {
     : advice.href;
 
   useEffect(() => {
-    const targetSlug = new URLSearchParams(window.location.search).get("target");
-    if (targetSlug && rerollStyles.some(entry => entry.slug === targetSlug)) setStyleSlug(targetSlug);
+    const params = new URLSearchParams(window.location.search);
+    const query: SpinBudgetQuery = {};
+    for (const key of ["spins", "mode", "pool", "target"]) {
+      const values = params.getAll(key);
+      query[key] = values.length > 1 ? values : values[0];
+    }
+    const plan = readRerollAdvisorParams(query);
+    setStyleSlug(plan.style?.slug ?? "");
+    setSpins(plan.spins);
+    setMode(plan.mode);
+    if (plan.pool === "style") setRarity("Secret");
 
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
@@ -76,7 +86,7 @@ export function RerollAdvisor() {
     }
     window.addEventListener("storage", syncPlans);
     return () => window.removeEventListener("storage", syncPlans);
-  }, []);
+  }, [setMode]);
 
   function updateTargetUrl(slug: string) {
     const url = new URL(window.location.href);

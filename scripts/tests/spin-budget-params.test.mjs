@@ -2,9 +2,46 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSiteModule } from '../lib/load-site-module.mjs';
 
-const { readSpinBudgetParams, spinBudgetHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
+const { readSpinBudgetParams, readRerollAdvisorParams, spinBudgetHref, rerollAdvisorHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { usesSecretEventRates } = loadSiteModule('src/lib/volleyball/secret-event.ts');
 const readLink = href => readSpinBudgetParams(Object.fromEntries(new URL(href, 'https://example.com').searchParams));
+
+test('budget-to-advisor handoff preserves supported choices without transferring safety confirmations or pity', () => {
+  for (const mode of ['auto', 'baseline', 'event']) {
+    for (const spins of [0, 37, 1001, MAX_SPIN_BUDGET]) {
+      const url = new URL(rerollAdvisorHref(spins, mode, 'feiko'), 'https://example.com');
+      assert.equal(url.pathname, '/tools/reroll-advisor');
+      assert.deepEqual(readRerollAdvisorParams(Object.fromEntries(url.searchParams)), {
+        spins, mode, pool: 'style', style: { slug: 'feiko', name: 'Feiko' },
+      });
+      assert.deepEqual([...url.searchParams.keys()].sort(), ['mode', 'pool', 'spins', 'target']);
+    }
+  }
+  assert.deepEqual(readRerollAdvisorParams(Object.fromEntries(new URL(rerollAdvisorHref(0, 'auto'), 'https://example.com').searchParams)), {
+    spins: 0, mode: 'auto', pool: 'style',
+  });
+});
+
+test('advisor query validation retains its own defaults and rejects ambiguous or invalid inputs', () => {
+  assert.deepEqual(readRerollAdvisorParams({}), { spins: 80, mode: 'auto' });
+  assert.equal(readRerollAdvisorParams({ target: 'feiko' }).spins, 80);
+  for (const spins of ['', '-1', '1.5', 'Infinity', '1e3', '100001', ['37', '80']]) {
+    assert.equal(readRerollAdvisorParams({ spins }).spins, 80);
+  }
+  for (const mode of ['unknown', ['event', 'baseline']]) assert.equal(readRerollAdvisorParams({ mode }).mode, 'auto');
+  for (const target of ['unknown', ['feiko', 'riku']]) {
+    assert.deepEqual(readRerollAdvisorParams({ target, pity: '30', available: 'yes', slots: 'yes' }), { spins: 80, mode: 'auto' });
+  }
+});
+
+test('automatic round trips recalculate rates after the announced Update 99 event ends', () => {
+  const url = new URL(rerollAdvisorHref(37, 'auto', 'feiko'), 'https://example.com');
+  const plan = readRerollAdvisorParams(Object.fromEntries(url.searchParams));
+  const returned = readLink(spinBudgetHref(plan.spins, plan.mode, plan.style?.slug));
+  assert.deepEqual(returned, { spins: 37, mode: 'auto', pool: 'style', style: { slug: 'feiko', name: 'Feiko' } });
+  assert.equal(usesSecretEventRates(returned.mode, Date.parse('2026-12-06T00:00:00Z')), true);
+  assert.equal(usesSecretEventRates(returned.mode, Date.parse('2026-12-10T00:00:00Z')), false);
+});
 
 test('reroll links preserve the budget, mode and selected style without transferring pity or pool confirmation', () => {
   for (const mode of ['auto', 'baseline', 'event']) {

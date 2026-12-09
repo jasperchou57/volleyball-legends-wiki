@@ -62,9 +62,6 @@ export default function SpinBudgetPage() {
           <Link href="/guides/pity-system" className="rounded-full bg-gradient-to-r from-accent-orange to-accent-teal px-5 py-3 text-sm font-semibold text-white">
             Read the full pity guide
           </Link>
-          <Link href="/tools/reroll-advisor" className="rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">
-            Run reroll advisor
-          </Link>
         </div>
       </section>
     </div>

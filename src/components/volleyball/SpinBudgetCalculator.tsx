@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { getSecretRatePeriod, SECRET_SPIN_RATES } from "@/lib/volleyball/secret-event";
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
-import { MAX_SPIN_BUDGET, type SpinBudgetPlan } from "@/lib/volleyball/spin-budget-params";
+import { MAX_SPIN_BUDGET, rerollAdvisorHref, type SpinBudgetPlan } from "@/lib/volleyball/spin-budget-params";
 import { getStyleRollStatus } from "@/lib/volleyball/style-roll-status";
 
 type Target = "Secret" | "Evo";
@@ -201,6 +202,14 @@ export function SpinBudgetCalculator({ initialPlan }: { initialPlan: SpinBudgetP
             </>
           )}
         </div>
+      </div>
+      <div className="mt-6 border-t border-white/10 pt-5">
+        <Link
+          href={stylePool ? rerollAdvisorHref(budget, mode, plannedStyle?.slug) : "/tools/reroll-advisor"}
+          className="inline-flex rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white"
+        >
+          {stylePool ? "Continue in Reroll Advisor" : "Plan a Style reroll"}
+        </Link>
       </div>
     </div>
   );
