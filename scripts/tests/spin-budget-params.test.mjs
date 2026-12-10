@@ -2,9 +2,50 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSiteModule } from '../lib/load-site-module.mjs';
 
-const { readSpinBudgetParams, readRerollAdvisorParams, spinBudgetHref, rerollAdvisorHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
+const { readSpinBudgetParams, readRerollAdvisorParams, readToolPlanQuery, spinBudgetPlanHref, spinBudgetHref, rerollAdvisorHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { usesSecretEventRates } = loadSiteModule('src/lib/volleyball/secret-event.ts');
 const readLink = href => readSpinBudgetParams(Object.fromEntries(new URL(href, 'https://example.com').searchParams));
+
+test('shareable budgets preserve the selected rarity and pool without adding game confirmations', () => {
+  for (const plan of [
+    { spins: 0, mode: 'auto' },
+    { spins: MAX_SPIN_BUDGET, mode: 'event', pool: 'style' },
+    { spins: 63, mode: 'baseline', pool: 'style', style: { slug: 'feiko', name: 'Feiko' } },
+    { spins: 41, mode: 'event', rarity: 'Evo' },
+  ]) {
+    const href = spinBudgetPlanHref({ ...plan, pity: 30, available: 'yes', slots: 'yes' });
+    assert.deepEqual(readLink(href), plan);
+    const query = new URL(href, 'https://example.com').searchParams;
+    for (const key of ['pity', 'available', 'slots', 'keep']) assert.equal(query.has(key), false);
+  }
+  const evo = spinBudgetPlanHref({ spins: 41, mode: 'auto', rarity: 'Evo', pool: 'style', style: { slug: 'feiko', name: 'Feiko' } });
+  assert.deepEqual(readLink(evo), { spins: 41, mode: 'auto', rarity: 'Evo' });
+  assert.equal(new URL(evo, 'https://example.com').searchParams.has('target'), false);
+});
+
+test('advisor share links retain keep/replace preferences and rarity choices without sharing safety checks', () => {
+  for (const rarity of ['Secret', 'Limited Secret', 'Ultra']) {
+    for (const keep of [true, false]) {
+      const href = rerollAdvisorHref(63, 'event', undefined, { rarity, keep });
+      const query = readToolPlanQuery(new URL(href, 'https://example.com').searchParams);
+      assert.deepEqual(readRerollAdvisorParams(query), { spins: 63, mode: 'event', pool: 'style', rarity, keep });
+      assert.deepEqual(Object.keys(query).filter(key => query[key] !== undefined).sort(), ['keep', 'mode', 'pool', 'rarity', 'spins']);
+    }
+  }
+  const href = rerollAdvisorHref(0, 'auto', 'feiko', { rarity: 'Ultra', keep: false });
+  assert.deepEqual(readRerollAdvisorParams(readToolPlanQuery(new URL(href, 'https://example.com').searchParams)), {
+    spins: 0, mode: 'auto', pool: 'style', style: { slug: 'feiko', name: 'Feiko' }, keep: false,
+  });
+});
+
+test('repeated share parameters cannot silently select a different plan', () => {
+  const query = readToolPlanQuery(new URLSearchParams('spins=63&spins=0&mode=event&mode=baseline&target=feiko&target=riku&rarity=Ultra&rarity=Secret&keep=no&keep=yes&pity=30&slots=yes'));
+  assert.deepEqual(readSpinBudgetParams(query), { spins: 50, mode: 'auto' });
+  assert.deepEqual(readRerollAdvisorParams(query), { spins: 80, mode: 'auto' });
+  assert.equal('pity' in query, false);
+  assert.equal('slots' in query, false);
+  for (const rarity of ['unknown', ['evo', 'Secret']]) assert.deepEqual(readSpinBudgetParams({ rarity }), { spins: 50, mode: 'auto' });
+});
 
 test('budget-to-advisor handoff preserves supported choices without transferring safety confirmations or pity', () => {
   for (const mode of ['auto', 'baseline', 'event']) {

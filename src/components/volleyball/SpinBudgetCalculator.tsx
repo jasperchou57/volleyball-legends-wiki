@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { getSecretRatePeriod, SECRET_SPIN_RATES } from "@/lib/volleyball/secret-event";
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
-import { MAX_SPIN_BUDGET, rerollAdvisorHref, type SpinBudgetPlan } from "@/lib/volleyball/spin-budget-params";
+import { MAX_SPIN_BUDGET, rerollAdvisorHref, spinBudgetPlanHref, type SpinBudgetPlan } from "@/lib/volleyball/spin-budget-params";
 import { getStyleRollStatus } from "@/lib/volleyball/style-roll-status";
+import { CopyPlanLink, usePlanUrl } from "./PlanLinkControls";
 
 type Target = "Secret" | "Evo";
 type PityEntry = { remaining: string; period: string };
@@ -21,14 +22,22 @@ function spinsFor(probability: number, rate: number, spinsToPity: number) {
   return Math.min(spins, spinsToPity);
 }
 
-export function SpinBudgetCalculator({ initialPlan }: { initialPlan: SpinBudgetPlan }) {
-  const [target, setTarget] = useState<Target>("Secret");
+export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
+  initialPlan: SpinBudgetPlan;
+  onUrlChange?: (query: string) => void;
+}) {
+  const [target, setTarget] = useState<Target>(initialPlan.rarity ?? "Secret");
   const [budget, setBudget] = useState(initialPlan.spins);
   const [sliderMax, setSliderMax] = useState(Math.max(1000, initialPlan.spins));
   const [pityEntry, setPityEntry] = useState<PityEntry | null>(null);
   const rates = useSecretRates(initialPlan.mode);
   const { now, mode, eventActive } = rates;
   const isSecret = target === "Secret";
+  const planHref = spinBudgetPlanHref({
+    spins: budget, mode,
+    ...(isSecret ? { pool: initialPlan.pool, style: initialPlan.style } : { rarity: "Evo" as const }),
+  });
+  usePlanUrl(planHref, { enabled: !!onUrlChange, onWrite: onUrlChange });
   const stylePool = isSecret && initialPlan.pool === "style";
   const plannedStyle = stylePool ? initialPlan.style : undefined;
   const rollStatus = plannedStyle ? getStyleRollStatus(plannedStyle.slug, now) : undefined;
@@ -134,6 +143,7 @@ export function SpinBudgetCalculator({ initialPlan }: { initialPlan: SpinBudgetP
               />
               <p id="secret-pity-help" className="mt-2 text-xs leading-5 text-muted">
                 If your in-game counter shows {pity - 30}/{pity}, enter 30. Blank estimates from zero pity.
+                <span className="mt-1 block">Re-enter your pity counter after refreshing or opening a shared link.</span>
               </p>
               {invalidPity && (
                 <p id="secret-pity-error" className="mt-2 text-sm text-accent-orange">Enter a whole number from 1 to {pity}.</p>
@@ -204,12 +214,14 @@ export function SpinBudgetCalculator({ initialPlan }: { initialPlan: SpinBudgetP
         </div>
       </div>
       <div className="mt-6 border-t border-white/10 pt-5">
-        <Link
-          href={stylePool ? rerollAdvisorHref(budget, mode, plannedStyle?.slug) : "/tools/reroll-advisor"}
-          className="inline-flex rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white"
-        >
-          {stylePool ? "Continue in Reroll Advisor" : "Plan a Style reroll"}
-        </Link>
+        <CopyPlanLink href={planHref} hint="Shares your target, spin budget, and rate mode." disabled={!onUrlChange}>
+          <Link
+            href={stylePool ? rerollAdvisorHref(budget, mode, plannedStyle?.slug) : "/tools/reroll-advisor"}
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-accent-teal/30 bg-accent-teal/10 px-4 py-2 text-sm font-semibold text-accent-teal transition-colors hover:border-accent-teal/60 hover:bg-accent-teal/15"
+          >
+            {stylePool ? "Continue in Reroll Advisor" : "Plan a Style reroll"}
+          </Link>
+        </CopyPlanLink>
       </div>
     </div>
   );

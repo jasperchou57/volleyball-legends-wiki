@@ -6,7 +6,8 @@ import { getRerollAdvice, type SlotStatus, type ChaseTarget } from "@/lib/volley
 import { getStyleRollStatus, rerollStyles, type StyleRollStatus } from "@/lib/volleyball/style-roll-status";
 import { getSecretRatePeriod, usesSecretEventRates } from "@/lib/volleyball/secret-event";
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
-import { MAX_SPIN_BUDGET, readRerollAdvisorParams, spinBudgetHref, type SpinBudgetQuery } from "@/lib/volleyball/spin-budget-params";
+import { MAX_SPIN_BUDGET, readRerollAdvisorParams, readToolPlanQuery, rerollAdvisorHref, spinBudgetHref } from "@/lib/volleyball/spin-budget-params";
+import { CopyPlanLink, usePlanUrl } from "./PlanLinkControls";
 import { readSavedRerollPlans, resumeRerollPlan, REROLL_PLANS_STORAGE_KEY, REROLL_SLOT_CHOICES, REROLL_TARGET_RARITIES, type SavedRerollPlan } from "@/lib/volleyball/reroll-plans";
 
 type PoolCheck = { answer: SlotStatus; status?: StyleRollStatus["kind"] };
@@ -40,6 +41,7 @@ export function RerollAdvisor() {
   const [resumeMessage, setResumeMessage] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
   const [deletedPlans, setDeletedPlans] = useState<SavedRerollPlan[] | null>(null);
+  const [planReady, setPlanReady] = useState(false);
   const targetSelectRef = useRef<HTMLSelectElement>(null);
   const savedHeadingRef = useRef<HTMLHeadingElement>(null);
   const rates = useSecretRates();
@@ -59,19 +61,24 @@ export function RerollAdvisor() {
   const adviceHref = advice.href === "/tools/spin-budget"
     ? spinBudgetHref(spins, rates.mode, style?.slug)
     : advice.href;
+  const planHref = rerollAdvisorHref(spins, rates.mode, style?.slug, { rarity, keep });
+  usePlanUrl(planHref, { enabled: planReady });
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const query: SpinBudgetQuery = {};
-    for (const key of ["spins", "mode", "pool", "target"]) {
-      const values = params.getAll(key);
-      query[key] = values.length > 1 ? values : values[0];
+    function readUrl() {
+      const plan = readRerollAdvisorParams(readToolPlanQuery(new URLSearchParams(window.location.search)));
+      setStyleSlug(plan.style?.slug ?? "");
+      setSpins(plan.spins);
+      setMode(plan.mode);
+      setRarity(plan.rarity ?? (plan.pool === "style" ? "Secret" : "Limited Secret"));
+      setKeep(plan.keep ?? true);
+      setSlots("unsure");
+      setPoolCheck({ answer: "unsure" });
+      setSaveMessage("");
+      setResumeMessage("");
+      setPlanReady(true);
     }
-    const plan = readRerollAdvisorParams(query);
-    setStyleSlug(plan.style?.slug ?? "");
-    setSpins(plan.spins);
-    setMode(plan.mode);
-    if (plan.pool === "style") setRarity("Secret");
+    readUrl();
 
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
@@ -85,22 +92,18 @@ export function RerollAdvisor() {
       setSavedMessage("");
     }
     window.addEventListener("storage", syncPlans);
-    return () => window.removeEventListener("storage", syncPlans);
+    window.addEventListener("popstate", readUrl);
+    return () => {
+      window.removeEventListener("storage", syncPlans);
+      window.removeEventListener("popstate", readUrl);
+    };
   }, [setMode]);
-
-  function updateTargetUrl(slug: string) {
-    const url = new URL(window.location.href);
-    if (slug) url.searchParams.set("target", slug);
-    else url.searchParams.delete("target");
-    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-  }
 
   function changeStyle(slug: string) {
     setStyleSlug(slug);
     setPoolCheck({ answer: "unsure" });
     setSaveMessage("");
     setResumeMessage("");
-    updateTargetUrl(slug);
   }
 
   function continuePlan(plan: SavedRerollPlan) {
@@ -114,7 +117,6 @@ export function RerollAdvisor() {
     rates.setMode(next.mode);
     setSaveMessage("");
     setResumeMessage("Plan loaded. Recheck the Style pool, slots, and current rates.");
-    updateTargetUrl(next.styleSlug);
     targetSelectRef.current?.focus();
   }
 
@@ -243,12 +245,14 @@ export function RerollAdvisor() {
       <div className="mt-6 rounded-2xl border border-accent-teal/25 bg-accent-teal/5 p-5" aria-live="polite">
         <h3 className="text-xl font-bold text-white">{advice.headline}</h3>
         <p className="mt-3 text-sm leading-7 text-muted">{advice.body}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
-          <Link href={adviceHref} className="font-semibold text-accent-teal underline">{advice.action}</Link>
-          <button type="button" disabled={rates.now === null} onClick={savePlan}
-            className="rounded-full border border-white/20 px-4 py-2 text-sm text-white disabled:opacity-50">
-            Save new plan
-          </button>
+        <div className="mt-5">
+          <CopyPlanLink href={planHref} hint="Recheck the Style pool and slots when reopening this plan." disabled={!planReady}>
+            <Link href={adviceHref} className="inline-flex min-h-11 items-center justify-center rounded-full border border-accent-teal/30 bg-accent-teal/10 px-4 py-2 text-sm font-semibold text-accent-teal transition-colors hover:border-accent-teal/60 hover:bg-accent-teal/15">{advice.action}</Link>
+            <button type="button" disabled={rates.now === null} onClick={savePlan}
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5 disabled:opacity-50">
+              Save new plan
+            </button>
+          </CopyPlanLink>
         </div>
         <p role="status" className="mt-2 text-xs text-muted">{saveMessage}</p>
       </div>
