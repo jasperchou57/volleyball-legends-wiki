@@ -74,7 +74,7 @@ export function StyleDirectory({ styles }: { styles: DirectoryStyle[] }) {
         return <article key={style.slug} className={`flex min-w-0 flex-col rounded-3xl border bg-surface/80 p-5 md:p-6 ${chosen ? "border-accent-teal" : "border-border"}`}>
           <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">{style.rarity}</p>
           <h2 className="mt-3 text-2xl font-heading font-bold text-white">{style.name}</h2>
-          {style.aliases.length > 0 && <p className="mt-1 text-xs text-muted">{style.slug === "timeskip-okazu" ? "Also known as" : "Formerly"} {style.aliases.join(", ")}</p>}
+          {style.aliases.length > 0 && <p className="mt-1 text-xs text-muted">Also known as {style.aliases.join(", ")}</p>}
           <p className="mt-3 text-sm font-medium text-slate-200">{style.roles.join(" · ")}</p>
           <p className="mt-4 text-sm leading-7 text-slate-300">{style.mechanic}</p>
           {style.olderNotes && <details className="mt-2 text-xs leading-6 text-muted">

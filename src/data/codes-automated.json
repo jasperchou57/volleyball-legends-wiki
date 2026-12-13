@@ -250,6 +250,36 @@
       "eventTime": "2026-12-05T22:22:32.728000+00:00",
       "sourceId": "1328110081136398427/1328110082226913470/1578810769443782656",
       "evidenceHash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
+    },
+    {
+      "code": "UPDATE_100",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-12",
+      "sourceCheckedAt": "2026-12-13",
+      "eventTime": "2026-12-12T22:47:38.261000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1581347730272428112",
+      "evidenceHash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
+    },
+    {
+      "code": "TSH_IS_BACK",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-12",
+      "sourceCheckedAt": "2026-12-13",
+      "eventTime": "2026-12-12T22:47:38.261000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1581347730272428112",
+      "evidenceHash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
+    },
+    {
+      "code": "CLANS",
+      "reward": "5 Lucky Ability Spins",
+      "status": "active",
+      "addedAt": "2026-12-12",
+      "sourceCheckedAt": "2026-12-13",
+      "eventTime": "2026-12-12T22:47:38.261000+00:00",
+      "sourceId": "1328110081136398427/1328110082226913470/1581347730272428112",
+      "evidenceHash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
     }
   ],
   "announcements": [
@@ -698,15 +728,61 @@
         "quote": "UPDATE 99 IS NOW!"
       },
       "hash": "8d9f4b8fcaf447f750b30106c518d18cd83122528dedfcc30012880428299cb1"
+    },
+    {
+      "gameId": "volleyball-legends",
+      "guildId": "1328110081136398427",
+      "channelId": "1328110082226913470",
+      "messageId": "1581347730272428112",
+      "receivedChannelId": "1560933912740495442",
+      "receivedMessageId": "1581442434905149519",
+      "timestamp": "2026-12-12T22:47:38.261000+00:00",
+      "editedTimestamp": null,
+      "capturedAt": "2026-12-13T07:56:03.320Z",
+      "segments": [
+        {
+          "id": "body",
+          "text": "# **UPDATE 100 IS NOW!** @everyone\n\n**CLANS**\n**TIMESKIP HINTO** RETURNS + MASTERIES\n**AFK SPIN WHEEL**\n**3** NEW BUNDLES\n2x Lucky Event\nLucky Spin Handout\nCodes\n\n# CLANS\n**CLANS** have arrived to Volleyball Legends!\nCreate a clan or join one at **level 30**. Clans start with **12** members and can grow to **24**.\nGive your clan its own **tag** and **emblem**, shown next to your name and on your profile.\nEarn **Clan Points** in ranked to unlock rewards on the **Clan Track**.\nThe **Top 1000** clans win rewards when the first clan season ends on **March 6th**!\n\n**+ MUCH MORE TO COME!**\n\n# TIMESKIP HINTO RETURNS + MASTERIES\n**TIMESKIP HINTO** is back until **<t:1797697800:F>** . Get him while you can!\nThis time he comes with his own look and **MASTERIES** for extra rewards!\n\n# AFK SPIN WHEEL\n\nThe AFK Place now has a 10 minute spin wheel** WITH LUCKY SPINS**\n\n# 3 NEW BUNDLES\n**Smores Bundle:** Burning Marshmallow ball and Making Smores player card\n**Campfire Bundle:** Campfire score effect, Firewood ball and Campfire player card\n**A Snowy Mess Bundle:** Snow Tsunami score effect, Panic Snowball ball and Snow Plow emote. **Only 5k in stock!**\n\n# 2X Lucky Event\nThe **2X Lucky event** is here for **48 hours** so y'all can get the styles & abilities you want!\n\nFROM <t:1797093000:F> to <t:1797265800:F>\n\nSECRET PITY IS HALVED: 200 -> **100** +  SECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> **1%**\n\n# LUCKY STYLE/ABILITY SPIN HANDOUT\nLUCKY STYLE/ABILITY SPINS ARE BEING HANDED OUT from **<t:1797089400:F>** to **<t:1797096600:t>** every 10 mins!\n13 lucky spins total... ❤️\n\n# NEW CODES\nUPDATE_100 = 5 Lucky Style Spins\nTSH_IS_BACK = 5 Lucky Style Spins\nCLANS = 5 Lucky Ability Spins\n\n*... There's a secret in the lobby*"
+        }
+      ],
+      "observations": [
+        {
+          "code": "UPDATE_100",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "body",
+          "quote": "UPDATE_100 = 5 Lucky Style Spins"
+        },
+        {
+          "code": "TSH_IS_BACK",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "body",
+          "quote": "TSH_IS_BACK = 5 Lucky Style Spins"
+        },
+        {
+          "code": "CLANS",
+          "status": "active",
+          "reward": "5 Lucky Ability Spins",
+          "segment": "body",
+          "quote": "CLANS = 5 Lucky Ability Spins"
+        }
+      ],
+      "update": {
+        "number": 100,
+        "segment": "body",
+        "quote": "UPDATE 100 IS NOW!"
+      },
+      "hash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
     }
   ],
   "update": {
-    "number": 99,
+    "number": 100,
     "segment": "body",
-    "quote": "UPDATE 99 IS NOW!",
-    "announcedAt": "2026-12-05",
-    "checkedAt": "2026-12-06"
+    "quote": "UPDATE 100 IS NOW!",
+    "announcedAt": "2026-12-12",
+    "checkedAt": "2026-12-13"
   },
-  "contentUpdatedAt": "2026-12-06T02:59:10.521Z",
-  "revision": "f2f4991262448a7d403d955ba582d2367d9f48271af7a87fb11ecd247d9722d6"
+  "contentUpdatedAt": "2026-12-13T08:13:56.433Z",
+  "revision": "957e7f294826dd1af08a35d54a3a7e03a9a274445e7c69f9a2fc3d390d4097c9"
 }

@@ -11,7 +11,7 @@ export const rikuReboundMechanic = `Spike to charge REBOUND, then press Special 
 export const additionalStyles: CatalogEntry[] = [
   { slug: "koruto", name: "Koruto", rarity: "Secret", roles: ["Spiker"], mechanic: korutoMechanic, constraint: korutoConstraint },
   { slug: "hakka", name: "Hakka", rarity: "Ultra", roles: ["Setter"], mechanic: "Use a clone to make a follow-up touch after setting.", constraint: "Plan where the clone will meet the ball after your set." },
-  { slug: "timeskip-hinto", name: "Timeskip Hinto", rarity: "Secret", roles: ["Spiker"], aliases: ["Timeskip Hinoto"], mechanic: "Movement charges Super Spike for a stronger attack.", constraint: "Build the charge before jumping to meet the set." },
+  { slug: "timeskip-hinto", name: "Timeskip Hinto", rarity: "Secret", roles: ["Spiker"], aliases: ["Timeskip Hinoto", "TSH"], mechanic: "Movement charges Super Spike for a stronger attack.", constraint: "Build the charge before jumping to meet the set." },
   { slug: "kazana", name: "Kazana", rarity: "Secret", roles: ["Spiker"], mechanic: "Hold jump to charge Super Jump, then release to reach higher.", constraint: "Allow time to charge before committing to an attack." },
   { slug: "ibara", name: "Ibara", rarity: "Secret", roles: ["Blocker", "Spiker"], mechanic: "Vine Walls can block and redirect the ball at the net.", constraint: "Position the wall to cover the incoming attack." },
   { slug: "kumo", name: "Kumo", rarity: "Secret", roles: ["Libero", "Setter"], mechanic: "Moonball Bump lifts the receive, while Boost helps teammates reach the ball.", constraint: "Coordinate the follow-up touch with your teammate." },

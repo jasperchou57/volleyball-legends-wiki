@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 function subjectLink(subjectType: "Style" | "Ability", slug: string) {
+  if (subjectType === "Style" && slug === "timeskip-hinto") return "/tools/style-compare?a=timeskip-hinto";
   return `/${subjectType === "Style" ? "styles" : "abilities"}/${slug}`;
 }
 
@@ -119,12 +120,14 @@ export default function StyleReturnDatesPage() {
       </section>
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
-        <h2 className="text-2xl font-heading font-bold text-white">When does Feiko’s return end?</h2>
+        <h2 className="text-2xl font-heading font-bold text-white">When does Timeskip Hinto’s return end?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 100 sets TSH’s return deadline at December 19, 2026 at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline">Plan Lucky Spins</Link> after checking the in-game Style pool.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Feiko’s return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Update 99 announces Feiko’s return until December 19, 2026 at 11:30 AM ET. <Link href="/styles/feiko" className="text-accent-teal underline">Read the Feiko guide</Link> and check the current Style pool before rolling.</p>
-        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Koruto leave?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 98 sets Koruto’s announced deadline at December 12, 2026 at 11:30 AM ET. <Link href="/styles/koruto" className="text-accent-teal underline">Read the Koruto guide</Link> before rolling.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Koruto’s announced window end?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Koruto’s announced Update 98 window ended December 12, 2026 at 11:30 AM ET. <Link href="/styles/koruto" className="text-accent-teal underline">Read the Koruto guide</Link> for his DRAW mechanics.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Yogan’s return end?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 97 announces Yogan’s return until December 5, 2026 at 11:30 AM ET. Check the current Style pool before rolling.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">Yogan’s announced Update 97 return window ended December 5, 2026 at 11:30 AM ET.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does the Twins’ return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Update 96 set the announced deadline for the Twins’ return at November 21, 2026 at 11:30 AM ET.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Timeskip Okazu’s return end?</h2>

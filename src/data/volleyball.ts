@@ -2,6 +2,8 @@ import { mergeAutomatedCodes, automatedCheckedAt, automatedContentUpdatedAt } fr
 import { update97 } from "./update-97";
 import { update98, korutoEndsAt } from "./update-98";
 import { update99, feikoEndsAt } from "./update-99";
+import { update100, timeskipHintoEndsAt } from "./update-100";
+export { update100, update100Sections } from "./update-100";
 export { update99, update99Sections } from "./update-99";
 export { update98, update98Sections } from "./update-98";
 export { update97 } from "./update-97";
@@ -267,7 +269,7 @@ export const update96 = {
   lastVerified: "November 15, 2026",
   summary: "Riku’s REBOUND now needs charging and activates with Special. Update 96 also adds chat bubbles, extends the Twins’ return, and brings a 2× Lucky event and three new codes.",
 };
-export const latestGameUpdate = update99;
+export const latestGameUpdate = update100;
 export const update97Sections = [
   { title: "Yogan returns", items: ["Yogan returns for two weeks following the community vote. His announced return ends December 5, 2026 at 11:30 AM ET."] },
   { title: "Riku REBOUND buff", items: ["REBOUND now needs one fewer spike to charge. Use Special once charged to raise the hologram walls.", "Update 97 does not announce a Riku return."] },
@@ -422,11 +424,11 @@ export const pageFreshness: PageFreshness = {
   siteLastUpdated: update99.lastVerified,
   siteLastUpdatedIso: "2026-12-06T03:01:28.423Z",
   officialDataLastSynced: currentGameState.officialActivity?.observedAt ?? currentGameState.lastVerified,
-  updateTrackerLastUpdated: update99.lastVerified,
+  updateTrackerLastUpdated: update100.lastVerified,
   codesLastChecked: automatedCheckedAt(update95.lastVerified),
   tierListLastUpdated: "July 27, 2026 community snapshot",
   tradingLastUpdated: "July 27, 2026 availability-history review",
-  pityLastUpdated: update99.lastVerified,
+  pityLastUpdated: update100.lastVerified,
 };
 
 // Codes-specific editorial dates, independent of game release dates and site-wide edits.
@@ -1234,6 +1236,7 @@ export const abilities: AbilityEntry[] = [
 ];
 
 export const availabilityEvents: AvailabilityEvent[] = [
+  { subjectType: "Style", subjectSlug: "timeskip-hinto", label: "Timeskip Hinto return", window: "December 12–19, 2026 (ends 11:30 AM ET)", updateNumber: 100, status: "Limited window", endsAt: timeskipHintoEndsAt, sourceTier: "Official", note: "Timeskip Hinto returns in Update 100 with his own look and Masteries for extra rewards." },
   { subjectType: "Style", subjectSlug: "feiko", label: "Feiko return", window: "December 5–19, 2026 (ends 11:30 AM ET)", updateNumber: 99, status: "Limited window", endsAt: feikoEndsAt, sourceTier: "Official", note: "Feiko returns in Update 99 following the community vote." },
   { subjectType: "Style", subjectSlug: "koruto", label: "Koruto release window", window: "November 28 – December 12, 2026 (ends 11:30 AM ET)", updateNumber: 98, status: "Limited window", endsAt: korutoEndsAt, debut: true, sourceTier: "Official", note: "Koruto debuts as a Secret style in Update 98." },
   { subjectType: "Style", subjectSlug: "yogan", label: "Yogan return", window: "November 21 – December 5, 2026 (ends 11:30 AM ET)", updateNumber: 97, status: "Limited window", endsAt: "2026-12-05T11:30:00-05:00", sourceTier: "Official", note: "Yogan returns for two weeks following the community vote." },
@@ -1333,6 +1336,13 @@ export function getLatestAvailability(subjectType: AvailabilityEvent["subjectTyp
 }
 
 export const updates: UpdateEntry[] = [
+  {
+    slug: "update-100", title: "Volleyball Legends Update 100: Clans & Timeskip Hinto Return",
+    published: update100.releasedAt, lastChecked: update100.lastVerified, sourceTier: "Official",
+    summary: update100.summary, bodySummary: update100.summary,
+    highlights: ["Create or join Clans at level 30 and earn Clan Points in ranked.", "Timeskip Hinto returns with Masteries until December 19 at 11:30 AM ET.", "The AFK Place adds a 10-minute spin wheel with Lucky Spin rewards.", "A 48-hour 2× Lucky event runs December 12–14.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins."],
+    codes: ["UPDATE_100", "TSH_IS_BACK", "CLANS"], focusStyles: ["timeskip-hinto"],
+  },
   {
     slug: "update-99", title: "Volleyball Legends Update 99: Season 21 & Feiko Return",
     published: update99.releasedAt, lastChecked: update99.lastVerified, sourceTier: "Official",
@@ -1613,12 +1623,12 @@ export const updates: UpdateEntry[] = [
 ];
 
 export const homepageRecentlyUpdatedPages: HomepageRecentlyUpdatedPage[] = [
-  { title: "Update 99", href: "/updates/update-99", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Season 21 Christmas, Feiko’s return and a 48-hour 2× Lucky event." },
-  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 99 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "Update 100", href: "/updates/update-100", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Clans, Timeskip Hinto’s return, an AFK spin wheel and three new bundles." },
+  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 100 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "Compare Timeskip Hinto", href: "/tools/style-compare?a=timeskip-hinto", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Check the announced return window, compare styles and plan spins." },
+  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Secret event rates for the December 12–14 window." },
+  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Timeskip Hinto’s return and Feiko’s existing December 19 deadline." },
   { title: "Feiko", href: "/styles/feiko", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Announced return ending December 19 at 11:30 AM ET. Compare styles and plan spins." },
-  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Secret event rates for the December 5–7 window." },
-  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Feiko’s new return window alongside earlier availability records." },
-  { title: "Koruto", href: "/styles/koruto", sourceLabel: "Official", updatedAt: update98.lastVerified, reason: "Load rounds, use DRAW in midair, and check the December 12 deadline." },
 ];
 
 export const heroImages: HeroImage[] = [
@@ -1698,7 +1708,7 @@ export const homepageFaq = [
   },
   {
     question: "Are the odds and style stats on this site official?",
-    answer: "Update 99 announces a 1% chance of any Secret Style or Ability and 100-spin pity from December 5 at 11:30 AM ET to December 7, 2026 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates. Secret pity guarantees the rarity, not a specific style or ability. Check the values shown in-game before spending spins.",
+    answer: "Update 100 announces a 1% chance of any Secret Style or Ability and 100-spin pity from December 12 at 11:30 AM ET to December 14, 2026 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates. Secret pity guarantees the rarity, not a specific style or ability. Check the values shown in-game before spending spins.",
   },
   {
     question: "When will a limited style or ability return?",

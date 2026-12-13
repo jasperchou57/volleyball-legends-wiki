@@ -115,3 +115,22 @@ test('invalid, repeated and unsupported query values fall back safely', () => {
     assert.deepEqual(readSpinBudgetParams({ target, pity: '30', available: 'yes' }), { spins: 50, mode: 'auto' });
   }
 });
+
+
+test('TSH survives advisor, budget, share and saved-plan round trips while safety confirmations reset', () => {
+  const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
+  for (const mode of ['auto','baseline','event']) {
+    const shared = rerollAdvisorHref(37, mode, 'timeskip-hinto', {keep:true});
+    const advisor = readRerollAdvisorParams(readToolPlanQuery(new URL(shared, 'https://example.com').searchParams));
+    assert.equal(advisor.style.slug, 'timeskip-hinto');
+    assert.equal(advisor.keep, true);
+    const budget = readLink(spinBudgetHref(advisor.spins, advisor.mode, advisor.style.slug));
+    assert.deepEqual(budget, {spins:37,mode,pool:'style',style:{slug:'timeskip-hinto',name:'Timeskip Hinto'}});
+    assert.deepEqual(readLink(spinBudgetPlanHref(budget)), budget);
+    const returned = readRerollAdvisorParams(readToolPlanQuery(new URL(rerollAdvisorHref(budget.spins,budget.mode,budget.style.slug), 'https://example.com').searchParams));
+    assert.equal(returned.style.slug, 'timeskip-hinto');
+  }
+  const saved = {id:'1797148800000',keep:true,slots:'yes',available:'yes',spins:37,target:'Secret',event:true,styleSlug:'timeskip-hinto',ratePeriod:'update-100-weekend'};
+  assert.deepEqual(readSavedRerollPlans([saved]), [saved]);
+  assert.deepEqual(resumeRerollPlan(saved), {keep:true,spins:37,rarity:'Secret',styleSlug:'timeskip-hinto',slots:'unsure',available:'unsure',mode:'auto'});
+});

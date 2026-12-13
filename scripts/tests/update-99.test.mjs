@@ -12,9 +12,8 @@ const { buildSearchIndex } = loadSiteModule('src/data/search-index.ts');
 const { comparisonStyles } = loadSiteModule('src/data/style-comparison.ts');
 
 test('Update 99 exposes the exact new rewards while retaining earlier announcement records', () => {
-  assert.equal(site.latestGameUpdate.updateNumber, 99);
-  assert.equal(site.updates[0].slug, 'update-99');
-  const batch = newestCodeBatch(site.activeCodes);
+  assert.ok(site.updates.some(row => row.slug === 'update-99'));
+  const batch = site.activeCodes.filter(row => ['UPDATE_99','SEASON_21','LET_IT_SNOW'].includes(row.code));
   assert.deepEqual(batch.map(row => [row.code, row.reward]).sort(), [
     ['UPDATE_99', '5 Lucky Style Spins'],
     ['SEASON_21', '5 Lucky Style Spins'],
@@ -33,7 +32,7 @@ test('automatic rates change at the official Update 99 boundaries and comparison
     ['2026-12-07T16:29:59Z', true],
     ['2026-12-07T16:30:00Z', false],
   ]) assert.equal(rates.usesSecretEventRates('auto', Date.parse(time)), boosted, time);
-  assert.equal(rates.SECRET_EVENT_UPDATE, 99);
+  assert.ok(rates.SECRET_EVENT_WINDOWS.some(event => event.id === 'update-99-weekend'));
   assert.equal(rates.usesSecretEventRates('baseline', Date.parse('2026-12-06T00:00:00Z')), false);
   assert.equal(rates.usesSecretEventRates('event', Date.parse('2026-12-08T00:00:00Z')), true);
   assert.notEqual(
@@ -94,4 +93,42 @@ test('Season 21 search sends card, profile-art and AFK queries to their own rewa
   const afk = index.find(result => result.title === 'Moon Cloud Ball');
   assert.ok(afk.summary.includes('AFK Mode at 0.08%'));
   assert.ok(afk.summary.includes('separate from Lucky Spin'));
+});
+
+
+test('Update 100 exposes the official codes, current event and TSH alias without inventing a grade', () => {
+  assert.equal(site.latestGameUpdate.updateNumber, 100);
+  assert.equal(site.updates[0].slug, 'update-100');
+  const batch = newestCodeBatch(site.activeCodes);
+  assert.deepEqual(batch.map(row => [row.code, row.reward]).sort(), [
+    ['UPDATE_100', '5 Lucky Style Spins'], ['TSH_IS_BACK', '5 Lucky Style Spins'], ['CLANS', '5 Lucky Ability Spins'],
+  ].sort());
+  assert.deepEqual(codeRewardTotals(batch), { styleSpins: 10, abilitySpins: 5 });
+  assert.equal(rates.SECRET_EVENT_UPDATE, 100);
+  assert.deepEqual(rates.SECRET_SPIN_RATES, { baseline: { rate: 0.005, pity: 200 }, event: { rate: 0.01, pity: 100 } });
+  const style = comparisonStyles.find(row => row.slug === 'timeskip-hinto');
+  assert.equal(style.tier, null);
+  assert.equal(style.href, null);
+  assert.ok(buildSearchIndex().find(row => row.title === 'Timeskip Hinto').keywords.includes('TSH'));
+});
+
+test('Update 100 automatic rates change exactly at both boundaries without changing the prior gap', () => {
+  for (const [time, boosted] of [
+    ['2026-12-10T12:00:00Z', false], ['2026-12-12T16:29:59Z', false],
+    ['2026-12-12T16:30:00Z', true], ['2026-12-14T16:29:59Z', true],
+    ['2026-12-14T16:30:00Z', false],
+  ]) assert.equal(rates.usesSecretEventRates('auto', Date.parse(time)), boosted, time);
+  assert.equal(rates.usesSecretEventRates('baseline', Date.parse('2026-12-13T00:00:00Z')), false);
+  assert.equal(rates.usesSecretEventRates('event', Date.parse('2026-12-15T00:00:00Z')), true);
+  assert.notEqual(rates.getSecretRatePeriod(Date.parse('2026-12-06T00:00:00Z')), rates.getSecretRatePeriod(Date.parse('2026-12-13T00:00:00Z')));
+});
+
+test('TSH shares Feiko’s official closing instant while Koruto remains ended and Riku out of rotation', () => {
+  const end = Date.parse('2026-12-19T16:30:00Z');
+  for (const slug of ['timeskip-hinto', 'feiko']) {
+    assert.equal(getStyleRollStatus(slug, end - 1).kind, 'return-window');
+    assert.equal(getStyleRollStatus(slug, end).kind, 'window-ended');
+  }
+  assert.equal(getStyleRollStatus('koruto', Date.parse('2026-12-13T00:00:00Z')).kind, 'window-ended');
+  assert.equal(getStyleRollStatus('riku', Date.parse('2026-12-13T00:00:00Z')).kind, 'out-of-rotation');
 });
