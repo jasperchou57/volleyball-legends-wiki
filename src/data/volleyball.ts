@@ -1727,9 +1727,19 @@ export const guideCards = [
     description: "New to Volleyball Legends? Start here — leveling, early spins, role selection, and what to practice first.",
   },
   {
+    title: "Clans",
+    href: "/guides/clans",
+    description: "Check the level 30 requirement, Clan capacity, ranked Clan Points and Clan Track rewards.",
+  },
+  {
+    title: "AFK Mode",
+    href: "/guides/afk-mode",
+    description: "Find the 10-minute spin wheel and distinguish Lucky Spin rewards from the Moon Cloud Ball chance.",
+  },
+  {
     title: "Player Cards",
     href: "/guides/player-cards",
-    description: "Find Season 21 player cards, the Buried bundle card, Wintery Eve profile art, and earlier rewards.",
+    description: "Find Making Smores and Campfire bundle cards, Season 21 cards, and earlier rewards.",
   },
   {
     title: "Style & Ability Slots",

@@ -8,11 +8,11 @@ export function LatestUpdateSummary({ showCodeDetails = true }: { showCodeDetail
     <p className="mt-3 text-muted leading-7">{latestGameUpdate.summary}</p>
     <div className="mt-5 grid gap-3 sm:grid-cols-2">
       {[
-        ["Clans", "Create or join at level 30+. Earn Clan Points in ranked to unlock Clan Track rewards."],
-        ["Timeskip Hinto returns", "Return ends December 19, 2026 at 11:30 AM ET. Masteries offer extra rewards. Check the Style pool before rolling."],
-        ["48-hour 2× Lucky event", "Dec 12, 11:30 AM ET – Dec 14, 11:30 AM ET. Any Secret Style/Ability chance: 1%; Secret pity: 100 spins."],
-        ["AFK spin wheel", "The AFK Place adds a 10-minute spin wheel with Lucky Spin rewards."],
-      ].map(([title, text]) => <div key={title} className="rounded-2xl border border-white/10 bg-background/60 p-4"><p className="font-semibold text-white">{title}</p><p className="mt-2 text-sm leading-6 text-muted">{text}</p></div>)}
+        ["Clans", "Create or join at level 30+. Earn Clan Points in ranked to unlock Clan Track rewards.", "/guides/clans", "Clan requirements"],
+        ["Timeskip Hinto returns", "Return ends December 19, 2026 at 11:30 AM ET. Masteries offer extra rewards. Check the Style pool before rolling.", "/styles/timeskip-hinto", "TSH guide"],
+        ["48-hour 2× Lucky event", "Dec 12, 11:30 AM ET – Dec 14, 11:30 AM ET. Secret-rarity chance: 1%; Secret pity: 100 spins.", "/guides/pity-system", "Pity and event dates"],
+        ["AFK spin wheel", "The AFK Place adds a 10-minute spin wheel with Lucky Spin rewards.", "/guides/afk-mode", "AFK reward guide"],
+      ].map(([title, text, href, label]) => <div key={title} className="rounded-2xl border border-white/10 bg-background/60 p-4"><p className="font-semibold text-white">{title}</p><p className="mt-2 text-sm leading-6 text-muted">{text}</p><Link href={href} className="mt-3 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">{label}</Link></div>)}
     </div>
     {showCodeDetails && <p className="mt-4 text-sm leading-6 text-muted">New codes: UPDATE_100, TSH_IS_BACK and CLANS offer 10 Lucky Style Spins and 5 Lucky Ability Spins in total.</p>}
     <div className="mt-5 flex flex-wrap items-center gap-4">

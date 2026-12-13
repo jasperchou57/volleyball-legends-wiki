@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 };
 
 function subjectLink(subjectType: "Style" | "Ability", slug: string) {
-  if (subjectType === "Style" && slug === "timeskip-hinto") return "/tools/style-compare?a=timeskip-hinto";
   return `/${subjectType === "Style" ? "styles" : "abilities"}/${slug}`;
 }
 

@@ -30,6 +30,7 @@ export default function WikiPage() {
             ))}
           </div>
           <Link href="/styles" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">Browse all styles</Link>
+          <Link href="/styles/timeskip-hinto" className="mt-3 block text-sm font-semibold text-accent-teal underline underline-offset-4">TSH return and Masteries guide</Link>
         </div>
 
         <div className="rounded-[2rem] border border-border bg-surface/80 p-6">

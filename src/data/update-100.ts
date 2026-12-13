@@ -11,6 +11,26 @@ export const update100SourceUrl = "https://discord.com/channels/1328110081136398
 export const update100HandoutSourceUrl = "https://discord.com/channels/1328110081136398427/1358889836098093180/1581356429573361735";
 export const timeskipHintoEndsAt = "2026-12-19T11:30:00-05:00";
 
+export const update100Clans = {
+  minimumLevel: 30,
+  startingMembers: 12,
+  maximumMembers: 24,
+  rewardedClans: 1000,
+  firstSeasonEnd: "March 6",
+};
+
+export const update100CardBundles = [
+  { id: "making-smores", name: "Smores Bundle", playerCard: "Making Smores", extra: "Burning Marshmallow ball" },
+  { id: "campfire", name: "Campfire Bundle", playerCard: "Campfire", extra: "Campfire score effect and Firewood ball" },
+];
+
+export const update100GuideLinks: Record<string, { href: string; label: string }[]> = {
+  clans: [{ href: "/guides/clans", label: "Clan requirements and rewards" }],
+  "timeskip-hinto-return": [{ href: "/styles/timeskip-hinto", label: "TSH return and Masteries guide" }],
+  "afk-spin-wheel": [{ href: "/guides/afk-mode#spin-wheel", label: "AFK wheel and reward guide" }],
+  bundles: [{ href: "/guides/player-cards#update-100", label: "Making Smores and Campfire cards" }],
+};
+
 export const update100SecretEvents = [
   { id: "update-100-weekend", label: "2× Lucky Weekend", startsAt: "2026-12-12T11:30:00-05:00", endsAt: "2026-12-14T11:30:00-05:00" },
 ];
@@ -35,7 +55,7 @@ export const update100Sections = [
   ] },
   { title: "2× Lucky event: December 12–14", items: [
     "Runs from December 12 at 11:30 AM ET to December 14, 2026 at 11:30 AM ET (48 hours).",
-    "During this window, any Secret Style or Ability has a 1% chance instead of 0.5%, and Secret pity drops from 200 to 100 spins.",
+    "During this window, the chance of rolling a Secret Style or Ability rises from 0.5% to 1%, and Secret pity drops from 200 to 100 spins. These rates are for the rarity, not a particular Style or Ability.",
   ] },
   { title: "Update-day spin handout — ended", items: [
     "The December 12 handout has ended. It was extended by one hour after a Roblox outage.",

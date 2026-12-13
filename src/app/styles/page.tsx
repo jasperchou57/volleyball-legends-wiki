@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { availabilityEvents } from "@/data/volleyball";
 import { styleAliases } from "@/data/style-catalog";
-import { comparisonStyles } from "@/data/style-comparison";
+import { comparisonStyles, styleGuideHref } from "@/data/style-comparison";
 import { StyleDirectory } from "@/components/volleyball/StyleDirectory";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function StylesPage() {
       slug: style.slug, name: style.name, rarity: style.rarity,
       roles: style.bestRoles,
       mechanic: style.slug === "roketto" ? "Jetpack adds an aerial movement option." : style.mechanic,
-      href: style.href,
+      href: styleGuideHref(style),
       olderNotes: style.olderNotes,
       aliases: styleAliases[style.slug] ?? [],
       returnWindow: latestReturn ? {

@@ -9,7 +9,7 @@ const { readSpinBudgetParams, spinBudgetHref } = loadSiteModule('src/lib/volleyb
 const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
 const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
 const { buildSearchIndex } = loadSiteModule('src/data/search-index.ts');
-const { comparisonStyles } = loadSiteModule('src/data/style-comparison.ts');
+const { comparisonStyles, styleGuideHref } = loadSiteModule('src/data/style-comparison.ts');
 
 test('Update 99 exposes the exact new rewards while retaining earlier announcement records', () => {
   assert.ok(site.updates.some(row => row.slug === 'update-99'));
@@ -108,7 +108,8 @@ test('Update 100 exposes the official codes, current event and TSH alias without
   assert.deepEqual(rates.SECRET_SPIN_RATES, { baseline: { rate: 0.005, pity: 200 }, event: { rate: 0.01, pity: 100 } });
   const style = comparisonStyles.find(row => row.slug === 'timeskip-hinto');
   assert.equal(style.tier, null);
-  assert.equal(style.href, null);
+  assert.equal(styleGuideHref(style), '/styles/timeskip-hinto');
+  assert.equal(style.scores, null);
   assert.ok(buildSearchIndex().find(row => row.title === 'Timeskip Hinto').keywords.includes('TSH'));
 });
 

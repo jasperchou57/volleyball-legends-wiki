@@ -6,7 +6,7 @@ import { guideCards } from "@/data/volleyball";
 export const metadata: Metadata = {
   title: "Volleyball Legends Guides",
   description:
-    "Volleyball Legends guides for beginners, Season 21 player cards, controls, ranked play, Style and Ability slots, and the pity system.",
+    "Volleyball Legends guides for beginners, Clans, the AFK spin wheel, player cards, ranked play, Style and Ability slots, and the pity system.",
   alternates: { canonical: "/guides" },
 };
 
@@ -24,7 +24,7 @@ export default function GuidesPage() {
           Volleyball Legends Guides
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Learn the controls, plan your Lucky Spins, find Season 21 player cards, and prepare for ranked play.
+          Learn the controls, plan your Lucky Spins, explore Clans and AFK rewards, and find player cards.
         </p>
       </section>
 

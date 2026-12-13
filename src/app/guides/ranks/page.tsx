@@ -53,6 +53,12 @@ export default function RanksGuidePage() {
         </div>
       </section>
 
+      <section className="mt-8 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
+        <h2 className="text-2xl font-heading font-bold text-white">Clan Points in ranked</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 100 lets you create or join a Clan at level 30+. Earn Clan Points in ranked to unlock Clan Track rewards. The Clan level requirement is separate from ranked access.</p>
+        <Link href="/guides/clans" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">Check Clan requirements and rewards</Link>
+      </section>
+
       <p className="mt-8 text-xs leading-5 text-muted">
         Source note: ranked terminology and unlock guidance here follow community-maintained pages and player guides. Exact queue structure and rewards can change with patches.
       </p>

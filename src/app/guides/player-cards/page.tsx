@@ -2,11 +2,12 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { season21Rewards, update99SourceUrl } from "@/data/update-99";
+import { update100CardBundles, update100SourceUrl } from "@/data/update-100";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Player Cards Guide",
   description:
-    "Find Volleyball Legends Season 21 player cards, the Snowday Bundle’s Buried card, Wintery Eve profile art, and earlier card rewards.",
+    "Find the Making Smores and Campfire player cards from Update 100, Season 21 cards, the Buried bundle card and Wintery Eve profile art.",
   alternates: { canonical: "/guides/player-cards" },
 };
 
@@ -42,8 +43,21 @@ export default function PlayerCardsGuidePage() {
           Volleyball Legends Player Cards
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Find Season 21 player cards, new bundle rewards, and earlier card announcements.
+          Find the Making Smores and Campfire bundle cards, Season 21 rewards, and earlier card announcements.
         </p>
+      </section>
+
+      <section id="update-100" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 100</p>
+        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Making Smores and Campfire player cards</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {update100CardBundles.map(bundle => <div id={bundle.id} key={bundle.id} className="scroll-mt-40 rounded-2xl border border-white/10 bg-background/60 p-4">
+            <h3 className="text-lg font-heading font-bold text-white">{bundle.playerCard} player card</h3>
+            <p className="mt-3 text-sm leading-7 text-muted">Included in the {bundle.name} with the {bundle.extra}.</p>
+          </div>)}
+        </div>
+        <p className="mt-4 text-sm leading-7 text-muted">Check the current shop listing for each bundle’s price, contents and availability before buying.</p>
+        <a href={update100SourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 100 bundle announcement</a>
       </section>
 
       <section id="season-21" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">

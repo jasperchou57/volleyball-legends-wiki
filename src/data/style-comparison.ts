@@ -74,6 +74,14 @@ export const comparisonStyles: ComparisonStyle[] = [...tierStyles.map(style => {
   href: null, olderNotes: false, scores: null,
 }))];
 
+// Dedicated guides can exist without a reviewed tier-list entry or numeric stats.
+const additionalStyleGuideHrefs: Record<string, string> = {
+  "timeskip-hinto": "/styles/timeskip-hinto",
+};
+export function styleGuideHref(style: Pick<ComparisonStyle, "slug" | "href">): string | null {
+  return style.href ?? additionalStyleGuideHrefs[style.slug] ?? null;
+}
+
 export type ComparisonPair = { a: string; b: string };
 export const defaultComparison: ComparisonPair = { a: "mamori", b: "timeskip-okazu" };
 export function resolveComparisonSlug(value: unknown): string | undefined {
