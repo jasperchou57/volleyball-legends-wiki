@@ -24,6 +24,14 @@ export const update100CardBundles = [
   { id: "campfire", name: "Campfire Bundle", playerCard: "Campfire", extra: "Campfire score effect and Firewood ball" },
 ];
 
+export const update100SnowyMessBundle = {
+  name: "A Snowy Mess Bundle",
+  scoreEffect: "Snow Tsunami",
+  ball: "Panic Snowball",
+  emote: "Snow Plow",
+  announcedStock: 5000,
+};
+
 export const update100GuideLinks: Record<string, { href: string; label: string }[]> = {
   clans: [{ href: "/guides/clans", label: "Clan requirements and rewards" }],
   "timeskip-hinto-return": [{ href: "/styles/timeskip-hinto", label: "TSH return and Masteries guide" }],
@@ -51,7 +59,7 @@ export const update100Sections = [
   { title: "Three new bundles", items: [
     "Smores Bundle: Burning Marshmallow ball and Making Smores player card.",
     "Campfire Bundle: Campfire score effect, Firewood ball and Campfire player card.",
-    "A Snowy Mess Bundle: Snow Tsunami score effect, Panic Snowball ball and Snow Plow emote. The announced stock is 5,000 bundles; check the shop for remaining stock.",
+    `${update100SnowyMessBundle.name}: ${update100SnowyMessBundle.scoreEffect} score effect, ${update100SnowyMessBundle.ball} ball and ${update100SnowyMessBundle.emote} emote. The announced stock is ${update100SnowyMessBundle.announcedStock.toLocaleString("en-US")} bundles; check the shop for remaining stock.`,
   ] },
   { title: "2× Lucky event: December 12–14", items: [
     "Runs from December 12 at 11:30 AM ET to December 14, 2026 at 11:30 AM ET (48 hours).",

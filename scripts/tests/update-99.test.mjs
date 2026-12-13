@@ -4,12 +4,23 @@ import { loadSiteModule } from '../lib/load-site-module.mjs';
 
 const site = loadSiteModule('src/data/volleyball.ts');
 const rates = loadSiteModule('src/lib/volleyball/secret-event.ts');
-const { getStyleRollStatus } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
+const { getStyleRollStatus, rerollStyles } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
 const { readSpinBudgetParams, spinBudgetHref } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
 const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
 const { buildSearchIndex } = loadSiteModule('src/data/search-index.ts');
-const { comparisonStyles, styleGuideHref } = loadSiteModule('src/data/style-comparison.ts');
+const { comparisonStyles, styleGuideHref, comparisonPair, comparisonHref } = loadSiteModule('src/data/style-comparison.ts');
+
+test('every advisor target resolves to the same style in comparison without a duplicate opponent', () => {
+  for (const style of rerollStyles) {
+    const pair = comparisonPair(style.slug, undefined);
+    const url = new URL(comparisonHref(pair), 'https://example.com');
+    assert.equal(url.searchParams.get('a'), style.slug);
+    assert.notEqual(pair.a, pair.b);
+    assert.ok(comparisonStyles.some(entry => entry.slug === pair.b));
+    assert.deepEqual([...url.searchParams.keys()].sort(), ['a', 'b']);
+  }
+});
 
 test('Update 99 exposes the exact new rewards while retaining earlier announcement records', () => {
   assert.ok(site.updates.some(row => row.slug === 'update-99'));

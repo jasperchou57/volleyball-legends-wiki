@@ -3,10 +3,14 @@ import { abilities, activeCodes, availabilityEvents, featuredStyles, guideCards,
 import { comparisonStyles, styleGuideHref } from "./style-comparison";
 import { styleAliases } from "./style-catalog";
 import { season21Rewards, update99Sections } from "./update-99";
-import { update100CardBundles } from "./update-100";
+import { update100CardBundles, update100Clans, update100SnowyMessBundle, update100SectionIds, update100Sections } from "./update-100";
+
+const update100EventItems = update100Sections[update100SectionIds.indexOf("lucky-event")].items;
+const update100HintoItems = update100Sections[update100SectionIds.indexOf("timeskip-hinto-return")].items;
 
 export const seasonalResults: SearchResult[] = [
   ...update100CardBundles.map(bundle => ({ title: bundle.name, href: `/guides/player-cards#${bundle.id}`, type: "Bundle", source: "Official", summary: `${bundle.playerCard} player card with the ${bundle.extra}. Check the current shop listing.`, keywords: [bundle.name, bundle.playerCard, bundle.extra, "player card", "update 100"] })),
+  { title: update100SnowyMessBundle.name, href: "/updates/update-100#bundles", type: "Bundle", source: "Official", summary: `${update100SnowyMessBundle.scoreEffect} score effect, ${update100SnowyMessBundle.ball} ball and ${update100SnowyMessBundle.emote} emote. Check the shop for current availability.`, keywords: [update100SnowyMessBundle.name, update100SnowyMessBundle.scoreEffect, update100SnowyMessBundle.ball, update100SnowyMessBundle.emote, "snowy mess", "bundle", "update 100"] },
   { title: "Season 21 Christmas rewards", href: "/updates/update-99#season-21", type: "Update", source: "Official", summary: "Christmas cosmetics, the Advent Calendar announcement, Winter Forest and Arctic Shipwreck maps.", keywords: ["season 21", "christmas", "adventcalendar", ...update99Sections[0].items] },
   { title: "Season 21 player cards", href: "/guides/player-cards#season-21", type: "Guide", source: "Official", summary: season21Rewards.playerCards.join(", ")+". Check the in-game reward requirements.", keywords: ["player cards", "christmas", ...season21Rewards.playerCards] },
   { title: season21Rewards.snowday.name, href: "/guides/player-cards#buried", type: "Bundle", source: "Official", summary: "Includes the Buried player card and Snow Meteors score effect. Check the current shop listing.", keywords: ["snowday", "buried", "snow meteors", "player card"] },
@@ -15,9 +19,12 @@ export const seasonalResults: SearchResult[] = [
 ];
 
 export const staticResults: SearchResult[] = [
-  { title: "Timeskip Hinto", href: "/styles/timeskip-hinto", type: "Style", source: "Official", summary: "Update 100 brings TSH back with his own look and Masteries. Check the return window and prepare your Lucky Style Spins.", keywords: ["timeskip-hinto", ...styleAliases["timeskip-hinto"], "TSH", "masteries", "mastery", "return", "update 100"] },
+  { title: "Timeskip Hinto", href: "/styles/timeskip-hinto", type: "Style", source: "Official", summary: update100HintoItems[0], keywords: ["timeskip-hinto", ...styleAliases["timeskip-hinto"], "TSH", "masteries", "mastery", "return", "update 100"] },
   { title: "Clans", href: "/guides/clans", type: "Guide", source: "Official", summary: "Create or join at level 30+. Clans start with 12 members and can grow to 24. Earn Clan Points in ranked for Clan Track rewards.", keywords: ["clan", "clans", "guild", "guilds", "level 30", "clan points", "clan track", "tag", "emblem", "update 100"] },
-  { title: "AFK Mode", href: "/guides/afk-mode", type: "Guide", source: "Official", summary: "The AFK Place adds a 10-minute spin wheel with Lucky Spin rewards. Check the wheel in-game for its rewards and instructions.", keywords: ["afk", "afk place", "afk spin wheel", "10 minute", "lucky spins", "update 100"] },
+  { title: "First Clan Season rewards", href: "/guides/clans#season-rewards", type: "Guide", source: "Official", summary: `The Top ${update100Clans.rewardedClans.toLocaleString("en-US")} clans receive rewards when the first Clan Season ends, announced for ${update100Clans.firstSeasonEnd}. Check the in-game reward details.`, keywords: ["clan season", "clan leaderboard", "clan rewards", "top 1000 clans", "top 1,000 clans", "top1000", update100Clans.firstSeasonEnd, "update 100"] },
+  { title: "AFK Mode", href: "/guides/afk-mode", type: "Guide", source: "Official", summary: "The AFK Place has a 10-minute spin wheel. Check its Lucky Spin rewards in-game.", keywords: ["afk", "afk place", "afk spin wheel", "10 minute", "lucky spins", "update 100"] },
+  { title: "Update 100 2× Lucky event", href: "/updates/update-100#lucky-event", type: "Update", source: "Official", summary: update100EventItems[0], keywords: ["update 100", "2x luck", "2x lucky", "2× lucky", "secret pity", ...update100EventItems] },
+  { title: "Update 100 spin handout — ended", href: "/updates/update-100#spin-handout", type: "Update", source: "Official", summary: "The December 12 update-day handout has ended. It was separate from the AFK spin wheel and code rewards.", keywords: ["update 100", "lucky spin handout", "lucky style spins", "lucky ability spins", "handout", "ended"] },
   { title: "Koruto", href: "/styles/koruto", type: "Style", source: "Official", summary: "Ground defense, jump sets, spikes and serves load rounds. Use Special in midair to DRAW after loading 3. Three rounds fire slowly; a full six fire faster than a normal spike.", keywords: ["koruto", "draw", "rounds", "special", "update 98", "high noon"] },
   {
     title: "Riku",

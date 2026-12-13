@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { RerollAdvisor } from "@/components/volleyball/RerollAdvisor";
-import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Reroll Advisor",
@@ -32,29 +31,6 @@ export default function RerollAdvisorPage() {
       </section>
 
       <RerollAdvisor />
-
-      <NextStepPanel
-        eyebrow="Next steps"
-        title="Compare styles and plan your next roll"
-        description="Compare your options, collect free spins, and check the latest update before rolling."
-        actions={[
-          {
-            href: "/tools/style-compare",
-            title: "Compare your current style",
-            description: "Compare your current style with the one you want to roll.",
-          },
-          {
-            href: "/codes",
-            title: "Collect more spins first",
-            description: "Check the latest codes for Lucky Spins before planning your budget.",
-          },
-          {
-            href: "/updates",
-            title: "Check the latest update",
-            description: "Check for returning styles and changes to spin rates.",
-          },
-        ]}
-      />
     </div>
   );
 }

@@ -59,7 +59,7 @@ export function SearchPageContent({ query, results }: { query: string; results: 
             type="search"
             defaultValue={query}
             placeholder="Search codes, styles, abilities, pity, updates..."
-            className="min-h-12 flex-1 rounded-2xl border border-white/10 bg-surface/80 px-4 text-sm text-white outline-none transition placeholder:text-muted focus:border-accent-teal"
+            className="min-h-12 flex-1 rounded-2xl border border-white/10 bg-background px-4 text-sm text-white outline-none transition placeholder:text-muted focus:border-accent-teal"
           />
           <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-accent-orange to-accent-teal px-5 text-sm font-semibold text-white">
             <Search className="h-4 w-4" />

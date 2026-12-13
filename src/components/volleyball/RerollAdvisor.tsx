@@ -8,6 +8,8 @@ import { getSecretRatePeriod, usesSecretEventRates } from "@/lib/volleyball/secr
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
 import { MAX_SPIN_BUDGET, readRerollAdvisorParams, readToolPlanQuery, rerollAdvisorHref, spinBudgetHref } from "@/lib/volleyball/spin-budget-params";
 import { CopyPlanLink, usePlanUrl } from "./PlanLinkControls";
+import { NextStepPanel } from "./NextStepPanel";
+import { comparisonHref, comparisonPair } from "@/data/style-comparison";
 import { readSavedRerollPlans, resumeRerollPlan, REROLL_PLANS_STORAGE_KEY, REROLL_SLOT_CHOICES, REROLL_TARGET_RARITIES, type SavedRerollPlan } from "@/lib/volleyball/reroll-plans";
 
 type PoolCheck = { answer: SlotStatus; status?: StyleRollStatus["kind"] };
@@ -61,6 +63,7 @@ export function RerollAdvisor() {
   const adviceHref = advice.href === "/tools/spin-budget"
     ? spinBudgetHref(spins, rates.mode, style?.slug)
     : advice.href;
+  const compareHref = style ? comparisonHref(comparisonPair(style.slug, undefined)) : "/tools/style-compare";
   const planHref = rerollAdvisorHref(spins, rates.mode, style?.slug, { rarity, keep });
   usePlanUrl(planHref, { enabled: planReady });
 
@@ -165,7 +168,7 @@ export function RerollAdvisor() {
     }
   }
 
-  return (
+  return (<>
     <div className="rounded-3xl border border-border bg-surface/80 p-6">
       <h2 className="text-3xl font-heading font-bold text-white">Before you reroll</h2>
       <p className="mt-3 text-sm leading-7 text-muted">
@@ -313,5 +316,27 @@ export function RerollAdvisor() {
         </div>
       </section>
     </div>
-  );
+    <NextStepPanel
+      eyebrow="Next steps"
+      title="Compare styles and plan your next roll"
+      description="Compare your target, check spin codes and review the latest update."
+      actions={[
+        {
+          href: compareHref,
+          title: style ? `Compare ${style.name}` : "Compare styles",
+          description: style ? `Compare ${style.name} with another style.` : "Choose two styles to compare.",
+        },
+        {
+          href: "/codes",
+          title: "Check spin codes",
+          description: "See code rewards and redemption steps.",
+        },
+        {
+          href: "/updates",
+          title: "Check the latest update",
+          description: "Check for returning styles and changes to spin rates.",
+        },
+      ]}
+    />
+  </>);
 }
