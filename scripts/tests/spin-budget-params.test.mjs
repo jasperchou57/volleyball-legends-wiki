@@ -2,9 +2,35 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSiteModule } from '../lib/load-site-module.mjs';
 
-const { readSpinBudgetParams, readRerollAdvisorParams, readToolPlanQuery, spinBudgetPlanHref, spinBudgetHref, rerollAdvisorHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
+const { readSpinBudgetParams, readRerollAdvisorParams, readToolPlanQuery, spinBudgetPlanHref, spinBudgetHref, abilitySpinBudgetHref, rerollAdvisorHref, MAX_SPIN_BUDGET } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { usesSecretEventRates } = loadSiteModule('src/lib/volleyball/secret-event.ts');
 const readLink = href => readSpinBudgetParams(Object.fromEntries(new URL(href, 'https://example.com').searchParams));
+
+test('Ability entry links retain their pool and target through budgets and sharing', () => {
+  for (const [slug, name] of [['lead-feet', 'Lead Feet'], ['magnetic-pull', 'Magnetic Pull']]) {
+    const entered = readLink(abilitySpinBudgetHref(slug));
+    assert.deepEqual(entered, { spins: 50, mode: 'auto', pool: 'ability', ability: { slug, name } });
+    for (const mode of ['auto', 'baseline', 'event']) {
+      const plan = { ...entered, spins: 37, mode };
+      const href = spinBudgetPlanHref({ ...plan, pity: 30, available: 'yes', slots: 'yes' });
+      assert.deepEqual(readLink(href), plan);
+      assert.deepEqual([...new URL(href, 'https://example.com').searchParams.keys()].sort(), ['mode', 'pool', 'spins', 'target']);
+    }
+  }
+});
+
+test('Ability budgets reject conflicting Style targets, repeated targets and unsupported Evo inputs', () => {
+  const generic = { spins: 50, mode: 'auto', pool: 'ability' };
+  for (const target of ['timeskip-hinto', 'unknown', ['lead-feet', 'magnetic-pull']]) {
+    assert.deepEqual(readSpinBudgetParams({ pool: 'ability', target }), generic);
+  }
+  assert.deepEqual(readSpinBudgetParams({ pool: 'ability', target: 'lead-feet', rarity: 'evo' }), {
+    ...generic, ability: { slug: 'lead-feet', name: 'Lead Feet' },
+  });
+  assert.deepEqual(readLink(spinBudgetPlanHref({ ...generic, rarity: 'Evo', style: { slug: 'timeskip-hinto', name: 'Timeskip Hinto' } })), generic);
+  assert.deepEqual(readSpinBudgetParams(readToolPlanQuery(new URLSearchParams('pool=ability&pool=style&target=lead-feet'))), { spins: 50, mode: 'auto' });
+  assert.equal(readRerollAdvisorParams({ pool: 'ability', target: 'lead-feet' }).style, undefined);
+});
 
 test('shareable budgets preserve the selected rarity and pool without adding game confirmations', () => {
   for (const plan of [

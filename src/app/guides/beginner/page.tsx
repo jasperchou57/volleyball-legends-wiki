@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SecretEventSchedule } from "@/components/volleyball/SecretEventSchedule";
 import { season21Rewards } from "@/data/update-99";
+import { christmasStyleEndsAt, update101AbilityPoolChange, update101SourceUrl } from "@/data/update-101";
+import { abilitySpinBudgetHref } from "@/lib/volleyball/spin-budget-params";
+import { StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Beginner Guide",
@@ -51,6 +54,35 @@ export default function BeginnerGuidePage() {
         </p>
       </section>
 
+      <section id="christmas-returns" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 101</p>
+        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Christmas returns: where to start</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Find STYLOTRON in the lobby to see returning styles, the next-return countdown and hints.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-background/60 p-5">
+            <h3 className="text-lg font-heading font-bold text-white">Style returns: TSH and TSK</h3>
+            <p className="mt-3 text-sm leading-7 text-muted">Update 101 brings Timeskip Hinto and Timeskip Kyamo back with Christmas nametags.</p>
+            <p className="mt-2 text-sm leading-7 text-slate-200"><time dateTime={christmasStyleEndsAt}><StyleReturnStatus endsAt={christmasStyleEndsAt} recordedEnded={false} fallback="Announced end: December 23, 2026 at 11:30 AM ET." /></time></p>
+            <p className="mt-2 text-sm leading-7 text-muted">Check the Style pool before spending Lucky Style Spins.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+              <Link href="/styles/timeskip-hinto" className="text-accent-teal underline underline-offset-4">TSH guide</Link>
+              <Link href="/styles/timeskip-kyamo" className="text-accent-teal underline underline-offset-4">TSK guide</Link>
+              <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline underline-offset-4">Plan TSH rolls</Link>
+              <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline underline-offset-4">Plan TSK rolls</Link>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-background/60 p-5">
+            <h3 className="text-lg font-heading font-bold text-white">Ability return: Lead Feet</h3>
+            <p className="mt-3 text-sm leading-7 text-muted">{update101AbilityPoolChange} Check the in-game pool before spending Lucky Ability Spins.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+              <Link href="/abilities/lead-feet#ability-pool" className="text-accent-teal underline underline-offset-4">Lead Feet guide</Link>
+              <Link href={abilitySpinBudgetHref("lead-feet")} className="text-accent-teal underline underline-offset-4">Plan Lucky Ability Spins</Link>
+            </div>
+          </div>
+        </div>
+        <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 101 announcement</a>
+      </section>
+
       <section className="mt-8 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
         <h2 className="text-2xl font-heading font-bold text-white">Season 21: where to start</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Christmas rewards and an Advent Calendar are announced in Update 99. Open the in-game calendar for its current rewards and claim instructions.</p>
@@ -76,7 +108,7 @@ export default function BeginnerGuidePage() {
             <p className="mt-3 text-sm leading-7 text-muted">{step.body}</p>
             {step.spinPlanning && <div className="mt-5 rounded-2xl border border-accent-teal/20 bg-accent-teal/5 p-4">
               <SecretEventSchedule />
-              <p className="mt-3 text-sm leading-6 text-muted">During each window: 1% Secret Style/Ability chance and 100-spin Secret pity. Normal rates apply between windows.</p>
+              <p className="mt-3 text-sm leading-6 text-muted">During this event: 1% chance of any Secret Style or Ability and 100-spin Secret pity. Pity guarantees the rarity, not a particular Style or Ability.</p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
                 <Link href="/style-return-dates" className="text-accent-teal underline underline-offset-4">Check return dates</Link>
                 <Link href="/guides/pity-system" className="text-accent-teal underline underline-offset-4">Understand Secret pity</Link>

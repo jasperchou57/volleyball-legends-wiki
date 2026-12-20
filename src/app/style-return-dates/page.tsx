@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, CircleAlert } from "lucide-react";
 import { availabilityEvents, latestGameUpdate, featuredStyles, getLatestAvailability } from "@/data/volleyball";
+import { update101AbilityPoolChange } from "@/data/update-101";
 import { getStyleRollStatus, rerollStyles } from "@/lib/volleyball/style-roll-status";
 import { StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
 
@@ -124,7 +125,7 @@ export default function StyleReturnDatesPage() {
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Timeskip Kyamo’s return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">TSK shares TSH’s December 23, 2026 deadline at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline">Plan TSK rolls</Link> after checking the Style pool.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When is Lead Feet in the Ability pool?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 101 returns Lead Feet in place of Mag Pull until January 9. No exact closing time was announced. <Link href="/abilities/lead-feet" className="text-accent-teal underline">See the pool change and hotfix</Link> before rolling.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">{update101AbilityPoolChange} <Link href="/abilities/lead-feet#ability-pool" className="text-accent-teal underline">Lead Feet guide</Link></p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">Where can I check upcoming returns?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">More styles will return over Christmas. STYLOTRON in the lobby shows returning styles, the next-return countdown and hints. Check it for the latest rotation.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Feiko’s return end?</h2>

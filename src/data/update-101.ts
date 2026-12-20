@@ -43,11 +43,16 @@ export const update101SecretEvents = [
 ];
 
 // The announcement gives January 9, without an exact closing time.
+export const update101AbilityPoolChange = "Lead Feet replaces Mag Pull in the Ability pool until January 9.";
 export const update101AbilityNotices: Record<string, string> = {
-  "lead-feet": "Update 101: Lead Feet replaces Mag Pull in the Ability pool until January 9. Check the in-game pool before rolling.",
+  "lead-feet": `Update 101: ${update101AbilityPoolChange} Check the in-game pool before rolling.`,
   "magnetic-pull": "Update 101: Mag Pull is replaced in the Ability pool by Lead Feet until January 9.",
 };
-export const update101HotfixNotice = "Rolled Mag Pull after the Update 101 pool change? Hotfix 101.1.0 says affected rolls should grant Lead Feet. Check again in a new server.";
+export const update101MagPullFix = {
+  question: "Rolled Mag Pull after it left the pool?",
+  action: "Join a new server and check whether you received Lead Feet instead.",
+};
+export const update101HotfixNotice = `${update101MagPullFix.question} ${update101MagPullFix.action}`;
 
 export const update101GuideLinks: Record<string, { href: string; label: string }[]> = {
   "christmas-returns": [
@@ -70,9 +75,8 @@ export const update101Sections = [
   { title: "STYLOTRON return screen", items: [
     "The new STYLOTRON screen in the lobby shows returning styles, a countdown to the next return and hints about upcoming returns.",
   ] },
-  { title: "Lead Feet returns; Mag Pull hotfix", items: [
+  { title: "Lead Feet returns", items: [
     update101AbilityNotices["lead-feet"],
-    "The announcement gives no exact January 9 closing time.",
     update101HotfixNotice,
   ] },
   { title: "Three Christmas bundles", items: [

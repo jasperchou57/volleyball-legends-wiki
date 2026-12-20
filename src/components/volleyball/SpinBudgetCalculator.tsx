@@ -7,6 +7,7 @@ import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
 import { MAX_SPIN_BUDGET, rerollAdvisorHref, spinBudgetPlanHref, type SpinBudgetPlan } from "@/lib/volleyball/spin-budget-params";
 import { getStyleRollStatus } from "@/lib/volleyball/style-roll-status";
 import { CopyPlanLink, usePlanUrl } from "./PlanLinkControls";
+import { update101AbilityNotices } from "@/data/update-101";
 
 type Target = "Secret" | "Evo";
 type PityEntry = { remaining: string; period: string };
@@ -26,7 +27,8 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
   initialPlan: SpinBudgetPlan;
   onUrlChange?: (query: string) => void;
 }) {
-  const [target, setTarget] = useState<Target>(initialPlan.rarity ?? "Secret");
+  const abilityPlan = initialPlan.pool === "ability";
+  const [target, setTarget] = useState<Target>(abilityPlan ? "Secret" : initialPlan.rarity ?? "Secret");
   const [budget, setBudget] = useState(initialPlan.spins);
   const [sliderMax, setSliderMax] = useState(Math.max(1000, initialPlan.spins));
   const [pityEntry, setPityEntry] = useState<PityEntry | null>(null);
@@ -35,11 +37,14 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
   const isSecret = target === "Secret";
   const planHref = spinBudgetPlanHref({
     spins: budget, mode,
-    ...(isSecret ? { pool: initialPlan.pool, style: initialPlan.style } : { rarity: "Evo" as const }),
+    ...(isSecret ? { pool: initialPlan.pool, style: initialPlan.style, ability: initialPlan.ability } : { rarity: "Evo" as const }),
   });
   usePlanUrl(planHref, { enabled: !!onUrlChange, onWrite: onUrlChange });
   const stylePool = isSecret && initialPlan.pool === "style";
+  const abilityPool = isSecret && abilityPlan;
   const plannedStyle = stylePool ? initialPlan.style : undefined;
+  const plannedAbility = abilityPool ? initialPlan.ability : undefined;
+  const spinLabel = abilityPool ? "Lucky Ability Spins" : stylePool ? "Lucky Style Spins" : "Lucky Spins";
   const rollStatus = plannedStyle ? getStyleRollStatus(plannedStyle.slug, now) : undefined;
   const period = now === null ? null : getSecretRatePeriod(now);
   const { rate, pity } = isSecret ? SECRET_SPIN_RATES[eventActive ? "event" : "baseline"] : evoEstimate;
@@ -71,10 +76,14 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
             <p>{plannedStyle ? <>Your target: <strong className="text-white">{plannedStyle.name}</strong> · Style pool</> : "Style pool"}</p>
             {rollStatus && <p className="mt-2 leading-6 text-muted">{rollStatus.text}</p>}
           </div>}
+          {abilityPool && <div className="rounded-xl border border-accent-teal/25 bg-accent-teal/5 px-4 py-3 text-sm text-slate-200">
+            <p>{plannedAbility ? <>Selected ability: <strong className="text-white">{plannedAbility.name}</strong> · Ability pool</> : "Ability pool"}</p>
+            {plannedAbility && update101AbilityNotices[plannedAbility.slug] && <p className="mt-2 leading-6 text-muted">{update101AbilityNotices[plannedAbility.slug]}</p>}
+          </div>}
           <fieldset>
             <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Target rarity</legend>
             <div className="mt-2 flex gap-2">
-              {(["Secret", "Evo"] as const).map(rarity => (
+              {(abilityPlan ? ["Secret"] as const : ["Secret", "Evo"] as const).map(rarity => (
                 <button
                   key={rarity}
                   type="button"
@@ -94,7 +103,7 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
 
           <div>
             <label htmlFor="spin-stack" className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-              Your Lucky Spins
+              Your {spinLabel}
             </label>
             <input
               id="spin-stack"
@@ -111,7 +120,7 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
               className="mt-2 w-full rounded-2xl border border-white/10 bg-background px-4 py-3 text-lg font-semibold text-white outline-none focus:border-accent-teal/50"
             />
             <input
-              aria-label="Lucky Spin budget"
+              aria-label={abilityPool ? "Lucky Ability Spin budget" : "Lucky Spin budget"}
               type="range"
               min={0}
               max={sliderMax}
@@ -163,17 +172,17 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
             <>
               <div className={`rounded-2xl border p-5 ${chanceColor}`}>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em]">
-                  {isSecret ? stylePool ? "Any Secret Style chance" : "Any Secret chance" : "Historical Evo estimate"}
+                  {isSecret ? abilityPool ? "Any Secret Ability chance" : stylePool ? "Any Secret Style chance" : "Any Secret chance" : "Historical Evo estimate"}
                 </p>
                 {isSecret && <p className="mt-2 text-sm font-semibold">
                   {mode === "auto" ? "Automatic · Announced rates" : mode === "baseline" ? "Normal-rate comparison" : "Event-rate comparison"}
                 </p>}
                 <p className="mt-2 text-4xl font-heading font-black text-white">{(chance * 100).toFixed(1)}%</p>
                 <p className="mt-2 text-sm leading-6">
-                  At least one {stylePool ? "Secret Style" : target} from your pool in {budget} {budget === 1 ? "spin" : "spins"}.
+                  At least one {abilityPool ? "Secret Ability" : stylePool ? "Secret Style" : target} from your pool in {budget} {budget === 1 ? "spin" : "spins"}.
                 </p>
                 {isSecret && <p className="mt-2 text-sm leading-6">
-                  {plannedStyle
+                  {plannedAbility ? `This estimate is for any Secret Ability. Pity does not guarantee ${plannedAbility.name}.` : plannedStyle
                     ? `Secret pity does not guarantee ${plannedStyle.name}.`
                     : "Secret pity guarantees the rarity, not a specific style or ability."}
                 </p>}
@@ -214,12 +223,12 @@ export function SpinBudgetCalculator({ initialPlan, onUrlChange }: {
         </div>
       </div>
       <div className="mt-6 border-t border-white/10 pt-5">
-        <CopyPlanLink href={planHref} hint="Shares your target, spin budget, and rate mode." disabled={!onUrlChange}>
+        <CopyPlanLink href={planHref} hint={abilityPool ? "Shares the selected ability, budget and rate setting." : "Shares your target, spin budget, and rate mode."} disabled={!onUrlChange}>
           <Link
-            href={stylePool ? rerollAdvisorHref(budget, mode, plannedStyle?.slug) : "/tools/reroll-advisor"}
+            href={abilityPool ? plannedAbility ? `/abilities/${plannedAbility.slug}` : "/abilities" : stylePool ? rerollAdvisorHref(budget, mode, plannedStyle?.slug) : "/tools/reroll-advisor"}
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-accent-teal/30 bg-accent-teal/10 px-4 py-2 text-sm font-semibold text-accent-teal transition-colors hover:border-accent-teal/60 hover:bg-accent-teal/15"
           >
-            {stylePool ? "Continue in Reroll Advisor" : "Plan a Style reroll"}
+            {abilityPool ? plannedAbility ? `${plannedAbility.name} guide` : "Browse abilities" : stylePool ? "Continue in Reroll Advisor" : "Plan a Style reroll"}
           </Link>
         </CopyPlanLink>
       </div>
