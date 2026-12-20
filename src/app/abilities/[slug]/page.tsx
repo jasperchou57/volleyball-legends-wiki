@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { AbilityPoolNotice } from "@/components/volleyball/AbilityPoolNotice";
+import { update101AbilityNotices } from "@/data/update-101";
 import { abilities, currentGameState, featuredStyles, getAbility, getAvailabilityHistory, pageFreshness } from "@/data/volleyball";
 
 type PageProps = {
@@ -40,6 +42,7 @@ export default async function AbilityDetailPage({ params }: PageProps) {
   const alternates = abilities
     .filter((entry) => entry.slug !== ability.slug && entry.kind === ability.kind)
     .slice(0, 3);
+  const poolNotice = update101AbilityNotices[ability.slug];
   const availabilityHistory = getAvailabilityHistory("Ability", ability.slug);
 
   return (
@@ -65,11 +68,13 @@ export default async function AbilityDetailPage({ params }: PageProps) {
         <p className="mt-4 text-xs leading-5 text-muted">Source: {ability.sourceTier} · snapshot last reviewed {pageFreshness.tierListLastUpdated}</p>
       </section>
 
+      <AbilityPoolNotice slug={ability.slug} />
+
       <section className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="rounded-[2rem] border border-border bg-surface/80 p-6">
           <h2 className="text-2xl font-heading font-bold text-white">Why this ability matters</h2>
           <p className="mt-4 text-sm leading-7 text-muted">{ability.whyItMatters}</p>
-          {ability.availability && <p className="mt-4 rounded-3xl border border-white/10 bg-background/65 p-4 text-sm leading-6 text-slate-200"><strong className="text-white">Last verified availability (Update {currentGameState.updateNumber}):</strong> {ability.availability}</p>}
+          {ability.availability && !poolNotice && <p className="mt-4 rounded-3xl border border-white/10 bg-background/65 p-4 text-sm leading-6 text-slate-200"><strong className="text-white">Last verified availability (Update {currentGameState.updateNumber}):</strong> {ability.availability}</p>}
           {currentGameState.reviewNote && <p className="mt-4 text-sm leading-6 text-accent-gold">{currentGameState.reviewNote}</p>}
         </div>
 
@@ -123,15 +128,15 @@ export default async function AbilityDetailPage({ params }: PageProps) {
               </p>
             </details>
             {availabilityHistory.length > 0 && <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
-              <summary className="cursor-pointer list-none text-lg font-semibold text-white">What is the latest recorded return for {ability.name}?</summary>
-              <p className="mt-3 text-sm leading-6 text-muted">{availabilityHistory.length ? `The latest documented return was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : "This historical window does not confirm current availability."}</p>
+              <summary className="cursor-pointer list-none text-lg font-semibold text-white">{poolNotice ? `What changed in the Ability pool for ${ability.name}?` : `What is the latest recorded return for ${ability.name}?`}</summary>
+              <p className="mt-3 text-sm leading-6 text-muted">{poolNotice ?? (availabilityHistory.length ? `The latest documented return was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : "This historical window does not confirm current availability.")}</p>
             </details>}
             <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
               <summary className="cursor-pointer list-none text-lg font-semibold text-white">
                 Is {ability.name} official data on this site?
               </summary>
               <p className="mt-3 text-sm leading-6 text-muted">
-                No. This page is labeled <strong className="text-white">{ability.sourceTier}</strong>. Treat the ranking, pairings, and summary as community-maintained unless they are mirrored by an official in-game or developer source.
+                {poolNotice ? "The Update 101 availability and hotfix notices above are official. " : ""}This page’s gameplay notes are labeled <strong className="text-white">{ability.sourceTier}</strong>. Treat the ranking, pairings, and summary as community-maintained unless they are mirrored by an official in-game or developer source.
               </p>
             </details>
           </div>

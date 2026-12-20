@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { jinkoMasteryRewards, abilities, currentGameState, featuredStyles, getAvailabilityHistory, getStyle, pageFreshness } from "@/data/volleyball";
+import { update101AbilityNotices, update101SourceUrl } from "@/data/update-101";
 import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
 import { FocusedStyleGuide } from "@/components/volleyball/FocusedStyleGuide";
 import { TimeskipOkazuGuide } from "@/components/volleyball/TimeskipOkazuGuide";
@@ -139,8 +140,8 @@ export default async function StyleDetailPage({ params }: PageProps) {
         {getStyleReview(style.slug) && <p className="mt-4 text-sm leading-7 text-muted">Site rating reviewed November 8, 2026. See strengths and limitations below.</p>}
       </section>
 
-      {(style.slug === "twins" || style.slug === "yogan") && <section className="mt-8 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
-        {style.slug === "yogan" && <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-teal">Official · Update 97</p>}
+      {(style.slug === "twins" || style.slug === "yogan" || style.slug === "timeskip-kyamo") && <section className="mt-8 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
+        {(style.slug === "yogan" || style.slug === "timeskip-kyamo") && <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-teal">Official · Update {style.slug === "timeskip-kyamo" ? "101" : "97"}</p>}
         <h2 className="text-2xl font-heading font-bold text-white">{style.name} return status</h2>
         <p className="mt-3 text-sm leading-7 text-slate-100">
           {latestReturn?.sourceTier === "Official" && latestReturn.endsAt ? (
@@ -151,7 +152,15 @@ export default async function StyleDetailPage({ params }: PageProps) {
             />
           ) : style.availability}
         </p>
-        <Link href={style.slug === "yogan" ? "/updates/update-97" : "/updates/update-96"} className="mt-4 inline-block text-accent-teal underline">Read Update {style.slug === "yogan" ? "97" : "96"} notes</Link>
+        <Link href={style.slug === "timeskip-kyamo" ? "/updates/update-101" : style.slug === "yogan" ? "/updates/update-97" : "/updates/update-96"} className="mt-4 inline-block text-accent-teal underline">Read Update {style.slug === "timeskip-kyamo" ? "101" : style.slug === "yogan" ? "97" : "96"} notes</Link>
+        {style.slug === "timeskip-kyamo" && <>
+          <p className="mt-3 text-sm leading-7 text-muted">TSK returns with a Christmas nametag. The return announcement does not change the community stats or rating below.</p>
+          <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+            <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline underline-offset-4">Plan TSK rolls</Link>
+            <Link href="/tools/style-compare?a=timeskip-kyamo&b=timeskip-hinto" className="text-accent-teal underline underline-offset-4">Compare TSK and TSH</Link>
+            <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="text-accent-teal underline underline-offset-4">Official return announcement</a>
+          </div>
+        </>}
         {style.slug === "yogan" && <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
           <Link href="/tools/reroll-advisor?target=yogan" className="text-accent-teal underline underline-offset-4">Plan spins for Yogan</Link>
           <Link href="/tools/style-compare?a=yogan" className="text-accent-teal underline underline-offset-4">Compare Yogan</Link>
@@ -173,7 +182,7 @@ export default async function StyleDetailPage({ params }: PageProps) {
             <p className="mt-4 rounded-3xl border border-white/10 bg-background/65 p-4 text-sm leading-6 text-slate-200">
               <strong className="text-white">Signature mechanic:</strong> {style.signature}
             </p>
-            {style.slug !== "jinko" && style.slug !== "twins" && style.slug !== "yogan" && <p className="mt-4 text-sm leading-6 text-muted">
+            {style.slug !== "jinko" && style.slug !== "twins" && style.slug !== "yogan" && style.slug !== "timeskip-kyamo" && <p className="mt-4 text-sm leading-6 text-muted">
               <strong className="text-white">Last verified availability (Update {currentGameState.updateNumber}):</strong> {style.availability}
             </p>}
             {style.slug !== "jinko" && !getStyleReview(style.slug) && currentGameState.reviewNote && <p className="mt-4 rounded-3xl border border-accent-gold/20 bg-accent-gold/10 p-4 text-sm leading-6 text-slate-200">{currentGameState.reviewNote}</p>}
@@ -246,6 +255,7 @@ export default async function StyleDetailPage({ params }: PageProps) {
                 >
                   <p className="text-lg font-heading font-bold text-white">{ability!.name}</p>
                   <p className="mt-2 text-sm leading-6 text-muted">{ability!.summary}</p>
+                  {update101AbilityNotices[ability!.slug] && <p className="mt-3 text-sm leading-6 text-accent-teal">{update101AbilityNotices[ability!.slug]}</p>}
                 </Link>
               ))}
             </div>
@@ -307,7 +317,7 @@ export default async function StyleDetailPage({ params }: PageProps) {
                 {style.slug === "jinko" ? "When does the Jinko return end?" : `What is the latest recorded return for ${style.name}?`}
               </summary>
               <p className="mt-3 text-sm leading-6 text-muted">
-                {style.slug === "yogan" ? "Update 97 announces a two-week return ending December 5, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "twins" ? "The Twins returned on November 7 after the community poll. Update 96 extended the announced window by one week." : style.slug === "jinko" ? "Jinko’s Update 90 return ended on October 17, 2026." : availabilityHistory.length ? `The latest documented window was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : `No dated return is documented in this snapshot. This historical window does not confirm current availability.`}
+                {style.slug === "timeskip-kyamo" ? "Update 101 announces TSK’s Christmas return until December 23, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "yogan" ? "Update 97 announces a two-week return ending December 5, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "twins" ? "The Twins returned on November 7 after the community poll. Update 96 extended the announced window by one week." : style.slug === "jinko" ? "Jinko’s Update 90 return ended on October 17, 2026." : availabilityHistory.length ? `The latest documented window was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : `No dated return is documented in this snapshot. This historical window does not confirm current availability.`}
               </p>
             </details>}
             <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
@@ -323,7 +333,7 @@ export default async function StyleDetailPage({ params }: PageProps) {
                 Is {style.name} official data on this site?
               </summary>
               <p className="mt-3 text-sm leading-6 text-muted">
-                {style.slug === "yogan" ? "The return deadline comes from the official Update 97 announcement. Playstyle notes, stats, and the tier rating remain older community information." : style.slug === "twins" ? "The extension comes from the official Update 96 announcement. Stats and tier ratings are older community estimates, not new ratings from this update." : style.slug === "jinko" ? "The return dates and Mastery rewards come from the official Update 90 announcement. Stats and tier ratings are community estimates." : <>No. This page is openly labeled as <strong className="text-white">{style.sourceTier}</strong> data. Treat the summary, stat sheet, and ranking notes as community-maintained unless the game itself publishes the same details in an official place.</>}
+                {style.slug === "timeskip-kyamo" ? "The Christmas return deadline comes from the official Update 101 announcement. Mechanics, stats and ratings remain community information." : style.slug === "yogan" ? "The return deadline comes from the official Update 97 announcement. Playstyle notes, stats, and the tier rating remain older community information." : style.slug === "twins" ? "The extension comes from the official Update 96 announcement. Stats and tier ratings are older community estimates, not new ratings from this update." : style.slug === "jinko" ? "The return dates and Mastery rewards come from the official Update 90 announcement. Stats and tier ratings are community estimates." : <>No. This page is openly labeled as <strong className="text-white">{style.sourceTier}</strong> data. Treat the summary, stat sheet, and ranking notes as community-maintained unless the game itself publishes the same details in an official place.</>}
               </p>
             </details>
           </div>
@@ -352,9 +362,9 @@ export default async function StyleDetailPage({ params }: PageProps) {
         description={`Compare ${style.name} with your current style, explore ability pairings, and plan your spins.`}
         actions={[
           {
-            href: "/tools/style-compare",
+            href: style.slug === "timeskip-kyamo" ? "/tools/style-compare?a=timeskip-kyamo&b=timeskip-hinto" : "/tools/style-compare",
             title: "Compare with another style",
-            description: style.slug === "jinko" ? "Compare roles, strengths, and stats side by side." : `Put ${style.name} next to your current pick and see whether the upgrade is real or just hype.`,
+            description: style.slug === "timeskip-kyamo" ? "Compare TSK with another style’s role and community-reported mechanics." : style.slug === "jinko" ? "Compare roles, strengths, and stats side by side." : `Put ${style.name} next to your current pick and see whether the upgrade is real or just hype.`,
           },
           {
             href: linkedAbilities[0] ? `/abilities/${linkedAbilities[0]!.slug}` : "/abilities",
@@ -362,15 +372,15 @@ export default async function StyleDetailPage({ params }: PageProps) {
             description: style.slug === "jinko" ? "Explore how this ability works with Jinko." : "Check the ability pairing before you decide the style alone is enough.",
           },
           {
-            href: "/tools/reroll-advisor",
+            href: style.slug === "timeskip-kyamo" ? "/tools/reroll-advisor?target=timeskip-kyamo" : "/tools/reroll-advisor",
             title: "Decide whether to reroll now",
-            description: style.slug === "jinko" ? "Use your current style and spin budget to plan a reroll." : "Use your current tier, spin stack, and banner goal to make the next call.",
+            description: style.slug === "timeskip-kyamo" ? "Check TSK’s return window, your slots and spin budget." : style.slug === "jinko" ? "Use your current style and spin budget to plan a reroll." : "Use your current tier, spin stack, and banner goal to make the next call.",
           },
         ]}
       />
 
       {style.slug !== "jinko" && <p className="mt-8 text-xs leading-5 text-muted">
-        Source policy: the page layout and role scores are site-maintained. Most style names, stat sheets, and banner timing notes on this page should be treated as community-confirmed rather than official developer-posted data.
+        {style.slug === "timeskip-kyamo" ? "The Update 101 return deadline is official. Mechanics, stats and ratings are older community records." : "Source policy: the page layout and role scores are site-maintained. Most style names, stat sheets, and banner timing notes on this page should be treated as community-confirmed rather than official developer-posted data."}
       </p>}
     </div>
   );

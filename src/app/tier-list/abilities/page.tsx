@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { update101AbilityNotices } from "@/data/update-101";
 import { abilities } from "@/data/volleyball";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function AbilityTierListPage() {
             </div>
             <p className="mt-2 text-sm text-slate-200">{ability.rarity} · {ability.kind}</p>
             <p className="mt-4 text-sm leading-6 text-muted">{ability.summary}</p>
+            {update101AbilityNotices[ability.slug] && <p className="mt-3 text-sm leading-6 text-accent-teal">{update101AbilityNotices[ability.slug]}</p>}
           </Link>
         ))}
       </div>

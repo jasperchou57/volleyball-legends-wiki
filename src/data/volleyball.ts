@@ -3,6 +3,8 @@ import { update97 } from "./update-97";
 import { update98, korutoEndsAt } from "./update-98";
 import { update99, feikoEndsAt } from "./update-99";
 import { update100, timeskipHintoEndsAt } from "./update-100";
+import { update101, christmasStyleEndsAt, update101AbilityNotices } from "./update-101";
+export { update101, update101Sections } from "./update-101";
 export { update100, update100Sections } from "./update-100";
 export { update99, update99Sections } from "./update-99";
 export { update98, update98Sections } from "./update-98";
@@ -269,7 +271,7 @@ export const update96 = {
   lastVerified: "November 15, 2026",
   summary: "Riku’s REBOUND now needs charging and activates with Special. Update 96 also adds chat bubbles, extends the Twins’ return, and brings a 2× Lucky event and three new codes.",
 };
-export const latestGameUpdate = update100;
+export const latestGameUpdate = update101;
 export const update97Sections = [
   { title: "Yogan returns", items: ["Yogan returns for two weeks following the community vote. His announced return ends December 5, 2026 at 11:30 AM ET."] },
   { title: "Riku REBOUND buff", items: ["REBOUND now needs one fewer spike to charge. Use Special once charged to raise the hologram walls.", "Update 97 does not announce a Riku return."] },
@@ -421,14 +423,14 @@ export const update90Sections = [
 ];
 
 export const pageFreshness: PageFreshness = {
-  siteLastUpdated: update99.lastVerified,
-  siteLastUpdatedIso: "2026-12-06T03:01:28.423Z",
+  siteLastUpdated: update101.lastVerified,
+  siteLastUpdatedIso: "2026-12-20T10:06:38.363Z",
   officialDataLastSynced: currentGameState.officialActivity?.observedAt ?? currentGameState.lastVerified,
-  updateTrackerLastUpdated: update100.lastVerified,
+  updateTrackerLastUpdated: update101.lastVerified,
   codesLastChecked: automatedCheckedAt(update95.lastVerified),
   tierListLastUpdated: "July 27, 2026 community snapshot",
   tradingLastUpdated: "July 27, 2026 availability-history review",
-  pityLastUpdated: update100.lastVerified,
+  pityLastUpdated: update101.lastVerified,
 };
 
 // Codes-specific editorial dates, independent of game release dates and site-wide edits.
@@ -1003,7 +1005,7 @@ export const featuredStyles: StyleEntry[] = [
     summary: "Community-favorite secret setter with Super Set float control and some of the strongest playmaking in the entire game.",
     signature: "Directional sets instantly float to a fixed point before dropping, making offensive timing much harder to read.",
     whyPlayersSearch: "Timeskip Kyamo uses floating sets to change attacking timing and make plays harder to read.",
-    availability: "Legacy limited Secret style that community sources treat as no longer permanently obtainable.",
+    availability: "Update 101 returns Timeskip Kyamo until December 23, 2026 at 11:30 AM ET, with a Christmas nametag.",
     sourceTier: "Community",
     bestAbilities: ["zero-gravity-set", "magnetic-pull", "extra-touch"],
     bestRoles: ["Setter"],
@@ -1073,7 +1075,7 @@ export const abilities: AbilityEntry[] = [
     summary: "Momentum-cancel ability that lets you stop mid-air, drop early, and create nasty bait sequences.",
     whyItMatters: "Lead Feet lets you cancel momentum and drop early to bait a blocker or change your timing.",
     sourceTier: "Community",
-    availability: "Limited Secret ability. It launched in Update 56 and returned in Update 69 (May 9, 2026). No next return date is announced.",
+    availability: update101AbilityNotices["lead-feet"],
     bestWith: ["kijo", "jinko", "yogan"],
     searchTerms: ["lead feet volleyball legends", "how to increase secret pity in volleyball legends"],
   },
@@ -1134,6 +1136,7 @@ export const abilities: AbilityEntry[] = [
     summary: "Pulls the ball back into your hitting zone and opens up wild recovery or bait-and-switch plays.",
     whyItMatters: "Magnetic Pull is one of the best utility tools for coordinated teams and flexible setters who save ugly second touches.",
     sourceTier: "Community",
+    availability: update101AbilityNotices["magnetic-pull"],
     bestWith: ["kyamo", "feiko", "yokai"],
     searchTerms: ["magnetic pull volleyball legends", "best utility ability volleyball legends"],
   },
@@ -1236,6 +1239,9 @@ export const abilities: AbilityEntry[] = [
 ];
 
 export const availabilityEvents: AvailabilityEvent[] = [
+  { subjectType: "Style", subjectSlug: "timeskip-hinto", label: "Timeskip Hinto Christmas return", window: "December 19–23, 2026 (ends 11:30 AM ET)", updateNumber: 101, status: "Limited window", endsAt: christmasStyleEndsAt, sourceTier: "Official", note: "TSH returns in Update 101 with a Christmas nametag." },
+  { subjectType: "Style", subjectSlug: "timeskip-kyamo", label: "Timeskip Kyamo Christmas return", window: "December 19–23, 2026 (ends 11:30 AM ET)", updateNumber: 101, status: "Limited window", endsAt: christmasStyleEndsAt, sourceTier: "Official", note: "TSK returns in Update 101 with a Christmas nametag." },
+  { subjectType: "Ability", subjectSlug: "lead-feet", label: "Lead Feet return", window: "From December 19; announced until January 9", updateNumber: 101, status: "Limited window", sourceTier: "Official", note: "Lead Feet replaces Mag Pull in the Ability pool. No exact closing time is announced; check the pool in-game." },
   { subjectType: "Style", subjectSlug: "timeskip-hinto", label: "Timeskip Hinto return", window: "December 12–19, 2026 (ends 11:30 AM ET)", updateNumber: 100, status: "Limited window", endsAt: timeskipHintoEndsAt, sourceTier: "Official", note: "Timeskip Hinto returns in Update 100 with his own look and Masteries for extra rewards." },
   { subjectType: "Style", subjectSlug: "feiko", label: "Feiko return", window: "December 5–19, 2026 (ends 11:30 AM ET)", updateNumber: 99, status: "Limited window", endsAt: feikoEndsAt, sourceTier: "Official", note: "Feiko returns in Update 99 following the community vote." },
   { subjectType: "Style", subjectSlug: "koruto", label: "Koruto release window", window: "November 28 – December 12, 2026 (ends 11:30 AM ET)", updateNumber: 98, status: "Limited window", endsAt: korutoEndsAt, debut: true, sourceTier: "Official", note: "Koruto debuts as a Secret style in Update 98." },
@@ -1283,7 +1289,7 @@ export const availabilityEvents: AvailabilityEvent[] = [
     updateNumber: 72,
     status: "Not currently available",
     sourceTier: "Community",
-    note: "A known Feiko return; the next window has not been announced.",
+    note: "An earlier Feiko return documented in Update 72.",
   },
   {
     subjectType: "Ability",
@@ -1293,7 +1299,7 @@ export const availabilityEvents: AvailabilityEvent[] = [
     updateNumber: 69,
     status: "Not currently available",
     sourceTier: "Community",
-    note: "The Secret ability returned with the Ricochet 2v2 update. No future rotation is announced.",
+    note: "The Secret ability returned with the Ricochet 2v2 update.",
   },
   {
     subjectType: "Style",
@@ -1336,6 +1342,13 @@ export function getLatestAvailability(subjectType: AvailabilityEvent["subjectTyp
 }
 
 export const updates: UpdateEntry[] = [
+  {
+    slug: "update-101", title: "Volleyball Legends Update 101: Christmas Returns & Lead Feet",
+    published: update101.releasedAt, lastChecked: update101.lastVerified, sourceTier: "Official",
+    summary: update101.summary, bodySummary: update101.summary,
+    highlights: ["TSH and TSK return with Christmas nametags until December 23 at 11:30 AM ET.", "The lobby’s new STYLOTRON screen tracks returns.", "Lead Feet replaces Mag Pull in the Ability pool until January 9.", "A continuous 2× Lucky event runs until 12:00 AM ET on January 1, 2027.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins."],
+    codes: ["UPDATE_101", "MERRY_CHRISTMAS", "LEAD_FEET_IS_BACK"], focusStyles: ["timeskip-hinto", "timeskip-kyamo"],
+  },
   {
     slug: "update-100", title: "Volleyball Legends Update 100: Clans & Timeskip Hinto Return",
     published: update100.releasedAt, lastChecked: update100.lastVerified, sourceTier: "Official",
@@ -1623,12 +1636,12 @@ export const updates: UpdateEntry[] = [
 ];
 
 export const homepageRecentlyUpdatedPages: HomepageRecentlyUpdatedPage[] = [
-  { title: "Update 100", href: "/updates/update-100", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Clans, Timeskip Hinto’s return, an AFK spin wheel and three new bundles." },
-  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 100 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
-  { title: "Compare Timeskip Hinto", href: "/tools/style-compare?a=timeskip-hinto", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Check the announced return window, compare styles and plan spins." },
-  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Secret event rates for the December 12–14 window." },
-  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update100.lastVerified, reason: "Timeskip Hinto’s return and Feiko’s existing December 19 deadline." },
-  { title: "Feiko", href: "/styles/feiko", sourceLabel: "Official", updatedAt: update99.lastVerified, reason: "Announced return ending December 19 at 11:30 AM ET. Compare styles and plan spins." },
+  { title: "Update 101", href: "/updates/update-101", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Christmas style returns, Lead Feet’s pool change and the continuous 2× Lucky event." },
+  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 101 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
+  { title: "TSH and TSK", href: "/tools/style-compare?a=timeskip-hinto&b=timeskip-kyamo", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Both announced return windows end December 23 at 11:30 AM ET. Compare styles and plan spins." },
+  { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Continuous Christmas event rates until 12:00 AM ET on January 1, 2027." },
+  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "TSH, TSK and Lead Feet return details, plus the new STYLOTRON lobby screen." },
+  { title: "Lead Feet", href: "/abilities/lead-feet", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Ability pool change and Hotfix 101.1.0 guidance for affected Mag Pull rolls." },
 ];
 
 export const heroImages: HeroImage[] = [
@@ -1708,7 +1721,7 @@ export const homepageFaq = [
   },
   {
     question: "Are the odds and style stats on this site official?",
-    answer: "Update 100 announces a 1% chance of any Secret Style or Ability and 100-spin pity from December 12 at 11:30 AM ET to December 14, 2026 at 11:30 AM ET. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates. Secret pity guarantees the rarity, not a specific style or ability. Check the values shown in-game before spending spins.",
+    answer: "Update 101 announces a continuous 2× Lucky event from December 19, 2026 at 11:30 AM ET until 12:00 AM ET on January 1, 2027. During it, the chance of any Secret Style or Ability is 1%, with 100-spin Secret pity. Outside the announced event windows, the baseline is 0.5% and 200 spins. Other rarity odds and style stats may be community estimates. Secret pity guarantees the rarity, not a specific style or ability. Check the values shown in-game before spending spins.",
   },
   {
     question: "When will a limited style or ability return?",

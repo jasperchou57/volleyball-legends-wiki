@@ -280,6 +280,36 @@
       "eventTime": "2026-12-12T22:47:38.261000+00:00",
       "sourceId": "1328110081136398427/1328110082226913470/1581347730272428112",
       "evidenceHash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
+    },
+    {
+      "code": "UPDATE_101",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-19",
+      "sourceCheckedAt": "2026-12-20",
+      "eventTime": "2026-12-19T16:30:27.576Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1583884229991735349",
+      "evidenceHash": "7d2e5febbe8c01105d91723a61bcec886cab8921ea87464470ff0faf1dcb0f61"
+    },
+    {
+      "code": "MERRY_CHRISTMAS",
+      "reward": "5 Lucky Style Spins",
+      "status": "active",
+      "addedAt": "2026-12-19",
+      "sourceCheckedAt": "2026-12-20",
+      "eventTime": "2026-12-19T16:30:27.576Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1583884229991735349",
+      "evidenceHash": "7d2e5febbe8c01105d91723a61bcec886cab8921ea87464470ff0faf1dcb0f61"
+    },
+    {
+      "code": "LEAD_FEET_IS_BACK",
+      "reward": "5 Lucky Ability Spins",
+      "status": "active",
+      "addedAt": "2026-12-19",
+      "sourceCheckedAt": "2026-12-20",
+      "eventTime": "2026-12-19T16:30:27.576Z",
+      "sourceId": "1328110081136398427/1328110082226913470/1583884229991735349",
+      "evidenceHash": "7d2e5febbe8c01105d91723a61bcec886cab8921ea87464470ff0faf1dcb0f61"
     }
   ],
   "announcements": [
@@ -774,15 +804,61 @@
         "quote": "UPDATE 100 IS NOW!"
       },
       "hash": "63e265aeb154bb2ad300f96cd85c78717a7e26382d66abc4f83cb7ae902c0b7e"
+    },
+    {
+      "gameId": "volleyball-legends",
+      "guildId": "1328110081136398427",
+      "channelId": "1328110082226913470",
+      "messageId": "1583884229991735349",
+      "receivedChannelId": "1328110082226913470",
+      "receivedMessageId": "1583884229991735349",
+      "timestamp": "2026-12-19T16:30:27.576Z",
+      "editedTimestamp": null,
+      "capturedAt": "2026-12-20T09:52:16.665Z",
+      "segments": [
+        {
+          "id": "browser-text",
+          "text": "UPDATE 101 IS NOW! @everyone\n\nCHRISTMAS STYLE RETURNS\nSTYLE RETURNS SCREEN\nLEAD FEET RETURNS\n3 NEW CHRISTMAS BUNDLES\n2x Lucky ALL CHRISTMAS\nLucky Spin Handout\nCodes\n\nCHRISTMAS STYLE RETURNS\nStyles are returning all Christmas long, and each one comes back with the Christmas nametag!\nTIMESKIP KYAMO and TIMESKIP HINTO are here now until 2026年12月23日星期三 17:30. Get them while you can!\n\nSTYLE RETURNS SCREEN\nCheck the new STYLOTRON screen in the lobby! It shows who's back, counts down to the next return, and drops hints about who's coming...\n\nLEAD FEET RETURNS\nLEAD FEET is back in the ability pool, replacing Mag Pull until January 9th!\n\n3 NEW CHRISTMAS BUNDLES\nCandy Cane Bundle: Swirly Candy ball and Candy Cane player card\nChristmas Delivery Bundle: Delivery score effect, Present Box ball and Presents for Everyone player card\nKrampus Bundle: Krampus Bag score effect, Evil Ornament ball, Secret Developer Coal Ball, and He's Watchin' profile art\nAvailable until 2026年12月26日星期六 17:30\n\n2X LUCKY ALL CHRISTMAS\nThe 2X Lucky event runs non-stop so y'all can get the styles & abilities you want!\nFROM 2026年12月19日星期六 17:30 to 2027年1月1日星期五 06:00\nSECRET PITY IS HALVED: 200 -> 100 + SECRET STYLE/ABILITY CHANCES ARE DOUBLED: 0.5% -> 1%\n\nLUCKY STYLE/ABILITY SPIN HANDOUT\nLUCKY STYLE/ABILITY SPINS ARE BEING HANDED OUT from 2026年12月19日星期六 16:30 to 18:30 every 10 mins!\n13 lucky spins total... ❤️\n\nNEW CODES\nUPDATE_101 = 5 Lucky Style Spins\nMERRY_CHRISTMAS = 5 Lucky Style Spins\nLEAD_FEET_IS_BACK = 5 Lucky Ability Spins\n\n... has anyone checked on Jinko lately?"
+        }
+      ],
+      "observations": [
+        {
+          "code": "UPDATE_101",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "browser-text",
+          "quote": "UPDATE_101 = 5 Lucky Style Spins"
+        },
+        {
+          "code": "MERRY_CHRISTMAS",
+          "status": "active",
+          "reward": "5 Lucky Style Spins",
+          "segment": "browser-text",
+          "quote": "MERRY_CHRISTMAS = 5 Lucky Style Spins"
+        },
+        {
+          "code": "LEAD_FEET_IS_BACK",
+          "status": "active",
+          "reward": "5 Lucky Ability Spins",
+          "segment": "browser-text",
+          "quote": "LEAD_FEET_IS_BACK = 5 Lucky Ability Spins"
+        }
+      ],
+      "update": {
+        "number": 101,
+        "segment": "browser-text",
+        "quote": "UPDATE 101 IS NOW!"
+      },
+      "hash": "7d2e5febbe8c01105d91723a61bcec886cab8921ea87464470ff0faf1dcb0f61"
     }
   ],
   "update": {
-    "number": 100,
-    "segment": "body",
-    "quote": "UPDATE 100 IS NOW!",
-    "announcedAt": "2026-12-12",
-    "checkedAt": "2026-12-13"
+    "number": 101,
+    "segment": "browser-text",
+    "quote": "UPDATE 101 IS NOW!",
+    "announcedAt": "2026-12-19",
+    "checkedAt": "2026-12-20"
   },
-  "contentUpdatedAt": "2026-12-13T08:13:56.433Z",
-  "revision": "957e7f294826dd1af08a35d54a3a7e03a9a274445e7c69f9a2fc3d390d4097c9"
+  "contentUpdatedAt": "2026-12-20T10:05:20.800Z",
+  "revision": "2742e99e04539714e68b551eec92b887a3775a8a5b44023b1cd034142d38cddb"
 }

@@ -46,7 +46,7 @@ export function SecretRateSelector({ mode, setMode, now }: {
         <span className="font-semibold text-slate-200">{event.label}: </span>
         <time dateTime={event.startsAt}>{formatEventTime(event.startsAt)}</time>{" – "}
         <time dateTime={event.endsAt}>{formatEventTime(event.endsAt)}</time>
-        {` (${(Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3600000} hours)`}
+        {Date.parse(event.endsAt) - Date.parse(event.startsAt) <= 72 * 3600000 && ` (${(Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3600000} hours)`}
       </li>)}
     </ul>
     <p className="mt-2 text-xs leading-5 text-muted">{mode === "auto" ? "Check rates in-game before rolling." : "Comparison only. Automatic follows the schedule."}</p>

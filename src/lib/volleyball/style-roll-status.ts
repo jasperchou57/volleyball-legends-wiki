@@ -4,6 +4,7 @@ import { getReturnWindowStatus, type ReturnWindowStatus } from "./return-window"
 
 export const rerollStyles = [
   { slug: "timeskip-hinto", name: "Timeskip Hinto" },
+  { slug: "timeskip-kyamo", name: "Timeskip Kyamo" },
   { slug: "feiko", name: "Feiko" },
   { slug: "koruto", name: "Koruto" },
   { slug: "yogan", name: "Yogan" },

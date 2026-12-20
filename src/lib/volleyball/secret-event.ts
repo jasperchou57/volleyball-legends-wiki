@@ -1,12 +1,13 @@
 import { update97SecretEvents } from "../../data/update-97";
 import { update98SecretEvents } from "../../data/update-98";
 import { update99SecretEvents } from "../../data/update-99";
-import { update100, update100SecretEvents } from "../../data/update-100";
+import { update100SecretEvents } from "../../data/update-100";
+import { update101, update101SecretEvents } from "../../data/update-101";
 
 // These are separate windows. The gap between them uses baseline rates.
-export const SECRET_EVENT_WINDOWS = [...update97SecretEvents, ...update98SecretEvents, ...update99SecretEvents, ...update100SecretEvents];
-export const LATEST_SECRET_EVENT_WINDOWS = update100SecretEvents;
-export const SECRET_EVENT_UPDATE = update100.updateNumber;
+export const SECRET_EVENT_WINDOWS = [...update97SecretEvents, ...update98SecretEvents, ...update99SecretEvents, ...update100SecretEvents, ...update101SecretEvents];
+export const LATEST_SECRET_EVENT_WINDOWS = update101SecretEvents;
+export const SECRET_EVENT_UPDATE = update101.updateNumber;
 export const SECRET_SPIN_RATES = {
   baseline: { rate: 0.005, pity: 200 },
   event: { rate: 0.01, pity: 100 },

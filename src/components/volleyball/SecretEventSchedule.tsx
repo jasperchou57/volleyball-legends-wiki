@@ -26,7 +26,7 @@ export function SecretEventSchedule() {
           <p className="mt-1">
             <time dateTime={event.startsAt}>{formatEventTime(event.startsAt)}</time>{" – "}
             <time dateTime={event.endsAt}>{formatEventTime(event.endsAt)}</time>
-            {` (${(Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3600000} hours)`}
+            {Date.parse(event.endsAt) - Date.parse(event.startsAt) <= 72 * 3600000 && ` (${(Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3600000} hours)`}
           </p>
         </li>;
       })}

@@ -120,9 +120,15 @@ export default function StyleReturnDatesPage() {
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
         <h2 className="text-2xl font-heading font-bold text-white">When does Timeskip Hinto’s return end?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 100 sets TSH’s return deadline at December 19, 2026 at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline">Plan Lucky Spins</Link> after checking the in-game Style pool.</p>
-        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Feiko’s return end?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 99 announces Feiko’s return until December 19, 2026 at 11:30 AM ET. <Link href="/styles/feiko" className="text-accent-teal underline">Read the Feiko guide</Link> and check the current Style pool before rolling.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 101 sets TSH’s Christmas return deadline at December 23, 2026 at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline">Plan Lucky Spins</Link> after checking the in-game Style pool.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Timeskip Kyamo’s return end?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">TSK shares TSH’s December 23, 2026 deadline at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline">Plan TSK rolls</Link> after checking the Style pool.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When is Lead Feet in the Ability pool?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Update 101 returns Lead Feet in place of Mag Pull until January 9. No exact closing time was announced. <Link href="/abilities/lead-feet" className="text-accent-teal underline">See the pool change and hotfix</Link> before rolling.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">Where can I check upcoming returns?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">More styles will return over Christmas. STYLOTRON in the lobby shows returning styles, the next-return countdown and hints. Check it for the latest rotation.</p>
+        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Feiko’s return end?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Feiko’s announced Update 99 return ended December 19, 2026 at 11:30 AM ET. <Link href="/styles/feiko" className="text-accent-teal underline">Read the Feiko guide</Link> and check the current Style pool before rolling.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Koruto’s announced window end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Koruto’s announced Update 98 window ended December 12, 2026 at 11:30 AM ET. <Link href="/styles/koruto" className="text-accent-teal underline">Read the Koruto guide</Link> for his DRAW mechanics.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Yogan’s return end?</h2>

@@ -30,8 +30,8 @@ test('the corrected Thanksgiving schedule and new 48-hour event use exact start/
     ['2026-11-30T16:29:59Z', true],
     ['2026-11-30T16:30:00Z', false],
   ]) assert.equal(rates.usesSecretEventRates('auto', Date.parse(time)), event, time);
-  assert.equal(rates.LATEST_SECRET_EVENT_WINDOWS.length, 1);
-  const current = rates.LATEST_SECRET_EVENT_WINDOWS[0];
+  const current = rates.SECRET_EVENT_WINDOWS.find(event => event.id === "update-98-weekend");
+  assert.ok(current);
   assert.equal(Date.parse(current.endsAt) - Date.parse(current.startsAt), 48 * 3600000);
   assert.notEqual(rates.getSecretRatePeriod(Date.parse('2026-11-26T13:00:00Z')), rates.getSecretRatePeriod(Date.parse('2026-11-28T17:00:00Z')));
 });
