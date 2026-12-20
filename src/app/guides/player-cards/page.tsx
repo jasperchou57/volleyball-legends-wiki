@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { season21Rewards, update99SourceUrl } from "@/data/update-99";
 import { update100CardBundles, update100SourceUrl } from "@/data/update-100";
+import { christmasBundlesDeadline, christmasBundlesEndAt, update101Bundles, update101SourceUrl } from "@/data/update-101";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Player Cards Guide",
   description:
-    "Find the Making Smores and Campfire player cards from Update 100, Season 21 cards, the Buried bundle card and Wintery Eve profile art.",
+    "Find the Candy Cane and Presents for Everyone player cards, He’s Watchin’ profile art, Christmas bundle contents and the December 26 deadline.",
   alternates: { canonical: "/guides/player-cards" },
 };
 
@@ -43,8 +44,29 @@ export default function PlayerCardsGuidePage() {
           Volleyball Legends Player Cards
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
-          Find the Making Smores and Campfire bundle cards, Season 21 rewards, and earlier card announcements.
+          Find Christmas bundle cards, profile art, Season 21 rewards and earlier cards.
         </p>
+        <Link href="#update-101" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">See Update 101 Christmas bundles</Link>
+      </section>
+
+      <section id="update-101" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6 md:p-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 101 · Christmas bundles</p>
+        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Christmas player cards and profile art</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">For player cards, choose Candy Cane or Christmas Delivery. He’s Watchin’ in the Krampus Bundle is profile art.</p>
+        <p className="mt-3 text-sm leading-7 text-white">Bundle window ends <time dateTime={christmasBundlesEndAt}>{christmasBundlesDeadline}</time>.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {update101Bundles.map(bundle => <article id={bundle.id} key={bundle.id} className="scroll-mt-40 rounded-2xl border border-white/10 bg-background/60 p-5">
+            <h3 className="text-xl font-heading font-bold text-white">{bundle.name}</h3>
+            <ul className="mt-4 space-y-4">
+              {bundle.items.map(item => <li key={item.name}>
+                <span className="block text-xs capitalize tracking-wide text-accent-teal">{item.kind}</span>
+                <span className="mt-1 block text-sm leading-6 text-white">{item.name}</span>
+              </li>)}
+            </ul>
+          </article>)}
+        </div>
+        <p className="mt-4 text-sm leading-7 text-muted">Check the in-game shop for prices and availability before buying.</p>
+        <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 101 bundle announcement</a>
       </section>
 
       <section id="update-100" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">

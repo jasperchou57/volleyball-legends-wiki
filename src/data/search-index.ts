@@ -3,13 +3,30 @@ import { abilities, activeCodes, availabilityEvents, featuredStyles, guideCards,
 import { comparisonStyles, styleGuideHref } from "./style-comparison";
 import { styleAliases } from "./style-catalog";
 import { season21Rewards, update99Sections } from "./update-99";
-import { update101, update101Sections, update101SectionIds } from "./update-101";
+import { christmasBundleContents, christmasBundlesDeadline, update101, update101Bundles, update101HotfixNotice, update101Sections, update101SectionIds } from "./update-101";
 import { update100CardBundles, update100Clans, update100SnowyMessBundle } from "./update-100";
 
 const currentEventItems = update101Sections[update101SectionIds.indexOf("lucky-event")].items;
 const latestHintoReturn = availabilityEvents.find(event => event.subjectType === "Style" && event.subjectSlug === "timeskip-hinto");
+const latestKyamoReturn = availabilityEvents.find(event => event.subjectType === "Style" && event.subjectSlug === "timeskip-kyamo");
 
 export const seasonalResults: SearchResult[] = [
+  ...update101Bundles.map(bundle => ({
+    title: bundle.name,
+    href: `/guides/player-cards#${bundle.id}`,
+    type: "Bundle",
+    source: "Official",
+    summary: `${christmasBundleContents(bundle)}. Bundle window ends ${christmasBundlesDeadline}. Check the in-game shop before buying.`,
+    keywords: [bundle.name, "christmas", "bundle", "update 101", ...bundle.items.flatMap(item => [item.name, item.kind, item.name.replace(/’/g, "'"), item.name.replace(/[’']/g, "")])],
+  })),
+  ...update101Bundles.flatMap(bundle => bundle.items.filter(item => item.kind === "player card" || item.kind === "profile art").map(item => ({
+    title: `${item.name} ${item.kind}`,
+    href: `/guides/player-cards#${bundle.id}`,
+    type: item.kind === "player card" ? "Player Card" : "Profile Art",
+    source: "Official",
+    summary: `Included in the ${bundle.name}. Bundle window ends ${christmasBundlesDeadline}. Check the in-game shop before buying.`,
+    keywords: [item.name, item.kind, item.name.replace(/’/g, "'"), item.name.replace(/[’']/g, ""), bundle.name, "christmas", "update 101"],
+  }))),
   ...update100CardBundles.map(bundle => ({ title: bundle.name, href: `/guides/player-cards#${bundle.id}`, type: "Bundle", source: "Official", summary: `${bundle.playerCard} player card with the ${bundle.extra}. Check the current shop listing.`, keywords: [bundle.name, bundle.playerCard, bundle.extra, "player card", "update 100"] })),
   { title: update100SnowyMessBundle.name, href: "/updates/update-100#bundles", type: "Bundle", source: "Official", summary: `${update100SnowyMessBundle.scoreEffect} score effect, ${update100SnowyMessBundle.ball} ball and ${update100SnowyMessBundle.emote} emote. Check the shop for current availability.`, keywords: [update100SnowyMessBundle.name, update100SnowyMessBundle.scoreEffect, update100SnowyMessBundle.ball, update100SnowyMessBundle.emote, "snowy mess", "bundle", "update 100"] },
   { title: "Season 21 Christmas rewards", href: "/updates/update-99#season-21", type: "Update", source: "Official", summary: "Christmas cosmetics, the Advent Calendar announcement, Winter Forest and Arctic Shipwreck maps.", keywords: ["season 21", "christmas", "adventcalendar", ...update99Sections[0].items] },
@@ -21,6 +38,9 @@ export const seasonalResults: SearchResult[] = [
 
 export const staticResults: SearchResult[] = [
   { title: "Timeskip Hinto", href: "/styles/timeskip-hinto", type: "Style", source: "Official", summary: latestHintoReturn ? `${latestHintoReturn.note} Announced window: ${latestHintoReturn.window}.` : "Check TSH’s return status and current Mastery requirements in-game.", keywords: ["timeskip-hinto", ...styleAliases["timeskip-hinto"], "TSH", "masteries", "mastery", "return", `update ${latestHintoReturn?.updateNumber ?? 100}`] },
+  { title: "Timeskip Kyamo", href: "/styles/timeskip-kyamo", type: "Style", source: "Official", summary: latestKyamoReturn ? `${latestKyamoReturn.note} Announced window: ${latestKyamoReturn.window}.` : "Check TSK’s return status in the Style pool before rolling.", keywords: ["timeskip-kyamo", ...styleAliases["timeskip-kyamo"], ...(featuredStyles.find(style => style.slug === "timeskip-kyamo")?.searchTerms ?? []), "return", "christmas", "update 101"] },
+  { title: "STYLOTRON style returns screen", href: "/updates/update-101#stylotron", type: "Update", source: "Official", summary: "Find STYLOTRON in the lobby to see returning styles, the next-return countdown and hints.", keywords: ["stylotron", "style returns", "return screen", "countdown", "christmas", "nametag", "update 101"] },
+  { title: "Lead Feet and Mag Pull hotfix", href: "/updates/update-101#lead-feet-return", type: "Ability", source: "Official", summary: update101HotfixNotice, keywords: ["lead feet", "mag pull", "magnetic pull", "hotfix", "101.1.0", "pool", "new server", "update 101"] },
   { title: "Clans", href: "/guides/clans", type: "Guide", source: "Official", summary: "Create or join at level 30+. Clans start with 12 members and can grow to 24. Earn Clan Points in ranked for Clan Track rewards.", keywords: ["clan", "clans", "guild", "guilds", "level 30", "clan points", "clan track", "tag", "emblem", "update 100"] },
   { title: "First Clan Season rewards", href: "/guides/clans#season-rewards", type: "Guide", source: "Official", summary: `The Top ${update100Clans.rewardedClans.toLocaleString("en-US")} clans receive rewards when the first Clan Season ends, announced for ${update100Clans.firstSeasonEnd}. Check the in-game reward details.`, keywords: ["clan season", "clan leaderboard", "clan rewards", "top 1000 clans", "top 1,000 clans", "top1000", update100Clans.firstSeasonEnd, "update 100"] },
   { title: "AFK Mode", href: "/guides/afk-mode", type: "Guide", source: "Official", summary: "The AFK Place has a 10-minute spin wheel. Check its Lucky Spin rewards in-game.", keywords: ["afk", "afk place", "afk spin wheel", "10 minute", "lucky spins", "update 100"] },

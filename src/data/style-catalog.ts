@@ -34,7 +34,7 @@ export const additionalStyles: CatalogEntry[] = [
 
 export const styleAliases: Record<string, string[]> = {
   kyoshin: ["Kosumi"], sagafura: ["Sagafura"], "timeskip-okazu": ["TSO", "Timeskip Oigawa"],
-  "timeskip-kyamo": ["Timeskip Kagayomo"], kyamo: ["Kagayomo"], okazu: ["Oigawa"],
+  "timeskip-kyamo": ["Timeskip Kagayomo", "TSK"], kyamo: ["Kagayomo"], okazu: ["Oigawa"],
   sanju: ["Sanu"], kisuki: ["Kimiro"], bakuri: ["Butoku"], uchikai: ["Uchisima"],
   yokai: ["Yabu"], kozei: ["Kuzee"], azmei: ["Azamena"], sagumi: ["Saguwuru"],
   yachikusai: ["Yamegushi"],

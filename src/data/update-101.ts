@@ -10,6 +10,33 @@ export const update101 = {
 export const update101SourceUrl = "https://discord.com/channels/1328110081136398427/1328110082226913470/1583884229991735349";
 export const update101HotfixSourceUrl = "https://discord.com/channels/1328110081136398427/1358889836098093180/1583952229944004650";
 export const christmasStyleEndsAt = "2026-12-23T11:30:00-05:00";
+export const christmasBundlesEndAt = "2026-12-26T11:30:00-05:00";
+export const christmasBundlesDeadline = "December 26, 2026 at 11:30 AM ET";
+export const update101Bundles: {
+  id: string;
+  name: string;
+  items: { name: string; kind: string }[];
+}[] = [
+  { id: "candy-cane", name: "Candy Cane Bundle", items: [
+    { name: "Swirly Candy", kind: "ball" },
+    { name: "Candy Cane", kind: "player card" },
+  ] },
+  { id: "christmas-delivery", name: "Christmas Delivery Bundle", items: [
+    { name: "Delivery", kind: "score effect" },
+    { name: "Present Box", kind: "ball" },
+    { name: "Presents for Everyone", kind: "player card" },
+  ] },
+  { id: "krampus", name: "Krampus Bundle", items: [
+    { name: "Krampus Bag", kind: "score effect" },
+    { name: "Evil Ornament", kind: "ball" },
+    { name: "Secret Developer Coal Ball", kind: "ball" },
+    { name: "He’s Watchin’", kind: "profile art" },
+  ] },
+];
+
+export function christmasBundleContents(bundle: (typeof update101Bundles)[number]): string {
+  return bundle.items.map(item => item.name.endsWith(" Ball") ? item.name : `${item.name} ${item.kind}`).join(", ");
+}
 
 export const update101SecretEvents = [
   { id: "update-101-christmas", label: "2× Lucky Christmas", startsAt: "2026-12-19T11:30:00-05:00", endsAt: "2027-01-01T00:00:00-05:00" },
@@ -30,6 +57,7 @@ export const update101GuideLinks: Record<string, { href: string; label: string }
   ],
   stylotron: [{ href: "/style-return-dates", label: "Announced return dates" }],
   "lead-feet-return": [{ href: "/abilities/lead-feet", label: "Lead Feet availability" }, { href: "/abilities/magnetic-pull", label: "Mag Pull pool change" }],
+  bundles: [{ href: "/guides/player-cards#update-101", label: "Compare Christmas bundle contents" }],
   "lucky-event": [{ href: "/tools/spin-budget", label: "Estimate Secret-rarity odds" }, { href: "/guides/pity-system", label: "Secret pity guide" }],
 };
 export const update101SectionIds = ["christmas-returns", "stylotron", "lead-feet-return", "bundles", "lucky-event", "spin-handout", "new-codes"];
@@ -48,10 +76,8 @@ export const update101Sections = [
     update101HotfixNotice,
   ] },
   { title: "Three Christmas bundles", items: [
-    "Candy Cane Bundle: Swirly Candy ball and Candy Cane player card.",
-    "Christmas Delivery Bundle: Delivery score effect, Present Box ball and Presents for Everyone player card.",
-    "Krampus Bundle: Krampus Bag score effect, Evil Ornament ball, Secret Developer Coal Ball and He’s Watchin’ profile art.",
-    "The announced bundle window ends December 26, 2026 at 11:30 AM ET. Check the shop for availability and prices.",
+    ...update101Bundles.map(bundle => `${bundle.name}: ${christmasBundleContents(bundle)}.`),
+    `The announced bundle window ends ${christmasBundlesDeadline}. Check the shop for availability and prices.`,
   ] },
   { title: "Continuous 2× Lucky Christmas event", items: [
     "Runs non-stop from December 19, 2026 at 11:30 AM ET to 12:00 AM ET on January 1, 2027 (the start of January 1).",

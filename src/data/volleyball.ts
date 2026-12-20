@@ -1752,7 +1752,7 @@ export const guideCards = [
   {
     title: "Player Cards",
     href: "/guides/player-cards",
-    description: "Find Making Smores and Campfire bundle cards, Season 21 cards, and earlier rewards.",
+    description: "Find Christmas bundle cards, He’s Watchin’ profile art and the December 26 bundle deadline.",
   },
   {
     title: "Style & Ability Slots",
