@@ -3,6 +3,7 @@ import { rikuRotationNotice } from "../../data/update-97";
 import { getReturnWindowStatus, type ReturnWindowStatus } from "./return-window";
 
 export const rerollStyles = [
+  { slug: "kazana", name: "Kazana" },
   { slug: "timeskip-hinto", name: "Timeskip Hinto" },
   { slug: "timeskip-kyamo", name: "Timeskip Kyamo" },
   { slug: "feiko", name: "Feiko" },

@@ -8,7 +8,7 @@ import { christmasStyleEndsAt, update101SourceUrl } from "@/data/update-101";
 
 export const metadata: Metadata = {
   title: "Timeskip Hinto (TSH) Guide: Return & Masteries",
-  description: "Check Timeskip Hinto’s Update 101 Christmas return in Volleyball Legends, plan Lucky Style Spins and find his Mastery requirements in-game.",
+  description: "Check when Timeskip Hinto’s Christmas return ended in Volleyball Legends, compare his role and find his Mastery requirements in-game.",
   alternates: { canonical: "/styles/timeskip-hinto" },
 };
 
@@ -22,20 +22,19 @@ export default function TimeskipHintoGuidePage() {
     <section className="mt-6 rounded-[2rem] border border-border bg-surface/80 p-6 md:p-8">
       <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 101</p>
       <h1 className="mt-3 text-4xl font-heading font-black text-white md:text-5xl">Timeskip Hinto (TSH) Guide</h1>
-      <p className="mt-4 max-w-3xl leading-7 text-muted md:text-lg">TSH returns alongside Timeskip Kyamo with a Christmas nametag until December 23, 2026 at 11:30 AM ET. Check the Style pool before spending Lucky Style Spins.</p>
+      <p className="mt-4 max-w-3xl leading-7 text-muted md:text-lg">TSH’s Christmas return with Timeskip Kyamo ended December 23. Check STYLOTRON in the lobby for the next returning Style.</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="inline-flex min-h-11 items-center rounded-full bg-accent-teal px-5 py-3 text-sm font-bold text-background">Plan TSH rolls</Link>
+        <Link href="/style-return-dates#christmas-returns" className="inline-flex min-h-11 items-center rounded-full bg-accent-teal px-5 py-3 text-sm font-bold text-background">Check return dates</Link>
         <Link href="/tools/style-compare?a=timeskip-hinto" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white">Compare TSH</Link>
       </div>
     </section>
     <section id="return" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
       <h2 className="text-2xl font-heading font-bold text-white">TSH return window</h2>
-      <p className="mt-3 text-sm leading-7 text-slate-200"><StyleReturnStatus endsAt={christmasStyleEndsAt} recordedEnded={false} fallback="Check the in-game Style pool for TSH." /></p>
-      <p className="mt-3 text-sm leading-7 text-muted">More styles will return over Christmas; check STYLOTRON in the lobby for the next return. This deadline is for TSH; follow the Mastery requirements shown in-game.</p>
-      <Link href="/style-return-dates" className="mt-4 inline-block text-sm font-semibold text-accent-teal underline underline-offset-4">See all return dates</Link>
+      <p className="mt-3 text-sm leading-7 text-slate-200"><StyleReturnStatus endsAt={christmasStyleEndsAt} recordedEnded fallback="Check the in-game Style pool for TSH." /></p>
+      <p className="mt-3 text-sm leading-7 text-muted">This window was for rolling TSH. Check his Mastery tasks in-game.</p>
     </section>
     <section id="rolling" className="mt-5 scroll-mt-40 rounded-[2rem] border border-border bg-surface/80 p-6">
-      <h2 className="text-2xl font-heading font-bold text-white">Before rolling for TSH</h2>
+      <h2 className="text-2xl font-heading font-bold text-white">Planning for a future TSH return</h2>
       <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-muted">
         <li>Confirm TSH is in the current Style pool.</li>
         <li>Check your selected slot and protect any style you want to keep.</li>

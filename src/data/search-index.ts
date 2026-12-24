@@ -3,7 +3,7 @@ import { abilities, activeCodes, availabilityEvents, featuredStyles, guideCards,
 import { comparisonStyles, styleGuideHref } from "./style-comparison";
 import { styleAliases } from "./style-catalog";
 import { season21Rewards, update99Sections } from "./update-99";
-import { christmasBundleContents, christmasBundlesDeadline, update101, update101Bundles, update101HotfixNotice, update101Sections, update101SectionIds } from "./update-101";
+import { christmasReturns, christmasBundleContents, christmasBundlesDeadline, update101, update101Bundles, update101HotfixNotice, update101Sections, update101SectionIds } from "./update-101";
 import { update100CardBundles, update100Clans, update100SnowyMessBundle } from "./update-100";
 
 const currentEventItems = update101Sections[update101SectionIds.indexOf("lucky-event")].items;
@@ -37,6 +37,9 @@ export const seasonalResults: SearchResult[] = [
 ];
 
 export const staticResults: SearchResult[] = [
+  { title: "Kazana Christmas return", href: "/style-return-dates#christmas-returns", type: "Style", source: "Official", summary: `48-hour return · ${christmasReturns.kazanaWindow}. Check the Style pool before rolling.`, keywords: ["kazana", "return dates", "48 hours", "christmas", "update 101", "lucky style spins"] },
+  { title: "Christmas Day Style return", href: "/updates/update-101#christmas-returns", type: "Update", source: "Official", summary: christmasReturns.nextWindow, keywords: ["xmas", "mystery style", "24 hours", "next return", "stylotron", "update 101"] },
+  { title: "Christmas morning surprise", href: "/guides/beginner#christmas-presents", type: "Update", source: "Official", summary: christmasReturns.surprise, keywords: ["xmas presents", "christmas surprise", "under the tree", "christmas gifts", "update 101"] },
   { title: "Timeskip Hinto", href: "/styles/timeskip-hinto", type: "Style", source: "Official", summary: latestHintoReturn ? `${latestHintoReturn.note} Announced window: ${latestHintoReturn.window}.` : "Check TSH’s return status and current Mastery requirements in-game.", keywords: ["timeskip-hinto", ...styleAliases["timeskip-hinto"], "TSH", "masteries", "mastery", "return", `update ${latestHintoReturn?.updateNumber ?? 100}`] },
   { title: "Timeskip Kyamo", href: "/styles/timeskip-kyamo", type: "Style", source: "Official", summary: latestKyamoReturn ? `${latestKyamoReturn.note} Announced window: ${latestKyamoReturn.window}.` : "Check TSK’s return status in the Style pool before rolling.", keywords: ["timeskip-kyamo", ...styleAliases["timeskip-kyamo"], ...(featuredStyles.find(style => style.slug === "timeskip-kyamo")?.searchTerms ?? []), "return", "christmas", "update 101"] },
   { title: "STYLOTRON style returns screen", href: "/updates/update-101#stylotron", type: "Update", source: "Official", summary: "Find STYLOTRON in the lobby to see returning styles, the next-return countdown and hints.", keywords: ["stylotron", "style returns", "return screen", "countdown", "christmas", "nametag", "update 101"] },

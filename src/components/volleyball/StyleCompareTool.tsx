@@ -78,7 +78,7 @@ export function StyleCompareTool() {
       {[left, right].map((style, index) => {
         const rollStatus = getStyleRollStatus(style.slug, now);
         const canPlan = rerollStyles.some(entry => entry.slug === style.slug);
-        const outOfRotation = rollStatus?.kind === "out-of-rotation";
+        const checkDates = rollStatus?.kind === "out-of-rotation" || rollStatus?.kind === "window-ended";
         return (
           <section key={`${index}-${style.slug}`} aria-label={`${style.name} comparison`} className="min-w-0 rounded-2xl border border-white/10 bg-background/70 p-5">
             <p className={`text-xs font-semibold uppercase tracking-widest ${index === 0 ? "text-accent-orange" : "text-accent-teal"}`}>Style {index === 0 ? "A" : "B"}</p>
@@ -91,10 +91,10 @@ export function StyleCompareTool() {
                   <p>{rollStatus?.text ?? "Check the in-game Style pool."}</p>
                   {canPlan && (
                     <Link
-                      href={outOfRotation ? "/style-return-dates" : `/tools/reroll-advisor?target=${style.slug}`}
+                      href={checkDates ? "/style-return-dates" : `/tools/reroll-advisor?target=${style.slug}`}
                       className="mt-1 inline-block font-semibold text-accent-teal underline underline-offset-4"
                     >
-                      {outOfRotation ? "Check return dates" : `Check reroll advice for ${style.name}`}
+                      {checkDates ? "Check return dates" : `Check reroll advice for ${style.name}`}
                     </Link>
                   )}
                 </dd>

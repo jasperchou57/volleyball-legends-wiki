@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SecretEventSchedule } from "@/components/volleyball/SecretEventSchedule";
 import { season21Rewards } from "@/data/update-99";
-import { christmasStyleEndsAt, update101AbilityPoolChange, update101SourceUrl } from "@/data/update-101";
+import { christmasReturns, update101AbilityPoolChange, update101SourceUrl } from "@/data/update-101";
 import { abilitySpinBudgetHref } from "@/lib/volleyball/spin-budget-params";
-import { StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
+import { ChristmasStyleRotation } from "@/components/volleyball/StyleReturnStatus";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Beginner Guide",
@@ -56,20 +56,11 @@ export default function BeginnerGuidePage() {
 
       <section id="christmas-returns" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 101</p>
-        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Christmas returns: where to start</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Find STYLOTRON in the lobby to see returning styles, the next-return countdown and hints.</p>
+        <h2 className="mt-3 text-2xl font-heading font-bold text-white">Christmas Style returns</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">Find STYLOTRON in the lobby to see who’s back. Check the Style pool before spending Lucky Style Spins.</p>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-background/60 p-5">
-            <h3 className="text-lg font-heading font-bold text-white">Style returns: TSH and TSK</h3>
-            <p className="mt-3 text-sm leading-7 text-muted">Update 101 brings Timeskip Hinto and Timeskip Kyamo back with Christmas nametags.</p>
-            <p className="mt-2 text-sm leading-7 text-slate-200"><time dateTime={christmasStyleEndsAt}><StyleReturnStatus endsAt={christmasStyleEndsAt} recordedEnded={false} fallback="Announced end: December 23, 2026 at 11:30 AM ET." /></time></p>
-            <p className="mt-2 text-sm leading-7 text-muted">Check the Style pool before spending Lucky Style Spins.</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
-              <Link href="/styles/timeskip-hinto" className="text-accent-teal underline underline-offset-4">TSH guide</Link>
-              <Link href="/styles/timeskip-kyamo" className="text-accent-teal underline underline-offset-4">TSK guide</Link>
-              <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline underline-offset-4">Plan TSH rolls</Link>
-              <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline underline-offset-4">Plan TSK rolls</Link>
-            </div>
+            <ChristmasStyleRotation />
           </div>
           <div className="rounded-2xl border border-white/10 bg-background/60 p-5">
             <h3 className="text-lg font-heading font-bold text-white">Ability return: Lead Feet</h3>
@@ -79,6 +70,11 @@ export default function BeginnerGuidePage() {
               <Link href={abilitySpinBudgetHref("lead-feet")} className="text-accent-teal underline underline-offset-4">Plan Lucky Ability Spins</Link>
             </div>
           </div>
+        </div>
+        <div id="christmas-presents" className="mt-4 scroll-mt-40 rounded-2xl border border-white/10 bg-background/60 p-5">
+          <h3 className="text-lg font-heading font-bold text-white">Christmas morning surprise</h3>
+          <p className="mt-2 text-sm leading-7 text-slate-200">{christmasReturns.surprise}</p>
+          <a href={christmasReturns.christmasDaySource} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">Official Christmas announcement</a>
         </div>
         <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 101 announcement</a>
       </section>

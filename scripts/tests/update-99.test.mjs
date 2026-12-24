@@ -205,3 +205,61 @@ test('TSK survives both directions of the budget handoff, saved plans and compar
   assert.equal(pair.a, slug);
   assert.notEqual(pair.a, pair.b);
 });
+
+test('Kazana hands off to a separate 24-hour return with no invented roll target', () => {
+  const { christmasReturnPhase, christmasReturns } = loadSiteModule('src/data/update-101.ts');
+  const start = Date.parse('2026-12-23T16:30:00Z');
+  const change = Date.parse('2026-12-25T16:30:00Z');
+  const end = Date.parse('2026-12-26T16:30:00Z');
+  assert.equal(christmasReturnPhase(null), 'schedule');
+  assert.equal(christmasReturnPhase(start - 1), 'schedule');
+  assert.equal(christmasReturnPhase(start), 'kazana');
+  assert.equal(christmasReturnPhase(change - 1), 'kazana');
+  assert.equal(getStyleRollStatus('kazana', change - 1).kind, 'return-window');
+  assert.equal(getStyleRollStatus('kazana', change).kind, 'window-ended');
+  assert.equal(christmasReturnPhase(change), 'christmas-day');
+  assert.equal(christmasReturnPhase(end - 1), 'christmas-day');
+  assert.equal(christmasReturnPhase(end), 'ended');
+  assert.equal(Date.parse(christmasReturns.christmasDayEndsAt) - Date.parse(christmasReturns.kazanaEndsAt), 86400000);
+  assert.equal(rates.getSecretRatePeriod(end), 'update-101-christmas');
+  assert.equal(readRerollAdvisorParams({target:'mystery'}).style, undefined);
+});
+
+test('Kazana stays selected across the advisor, Secret Style budget, saved plans and comparison', () => {
+  const query = href => Object.fromEntries(new URL(href, 'https://example.com').searchParams);
+  const initial = readRerollAdvisorParams({target:'kazana',spins:'37',mode:'auto'});
+  const budget = readSpinBudgetParams(query(spinBudgetHref(initial.spins, initial.mode, initial.style.slug)));
+  assert.equal(budget.pool, 'style');
+  assert.equal(budget.style.name, 'Kazana');
+  const returned = readRerollAdvisorParams(query(rerollAdvisorHref(budget.spins, budget.mode, budget.style.slug)));
+  assert.equal(returned.style.slug, 'kazana');
+  assert.equal(returned.spins, 37);
+  assert.equal(comparisonPair(returned.style.slug).a, 'kazana');
+  const saved = {id:'1798142400000',keep:true,slots:'yes',available:'yes',spins:37,target:'Secret',event:true,styleSlug:'kazana',ratePeriod:'update-101-christmas'};
+  const resumed = resumeRerollPlan(readSavedRerollPlans([saved])[0]);
+  assert.equal(resumed.styleSlug, 'kazana');
+  assert.equal(resumed.available, 'unsure');
+});
+
+test('Christmas search links keep the surprise, return times and shop bundles separate', () => {
+  const { update101SectionIds, update101Sections } = loadSiteModule('src/data/update-101.ts');
+  assert.equal(update101Sections.length, update101SectionIds.length);
+  assert.match(update101Sections[update101SectionIds.indexOf('lucky-event')].title, /2× Lucky/);
+  const index = buildSearchIndex();
+  assert.ok(index.some(row => row.title.includes('Kazana') && row.href === '/style-return-dates#christmas-returns'));
+  const gifts = index.find(row => row.keywords.includes('xmas presents'));
+  assert.equal(gifts.href, '/guides/beginner#christmas-presents');
+  assert.match(gifts.summary, /under the tree.*Christmas morning/);
+  assert.doesNotMatch(gifts.summary, /11:30|bundle|code|quest|daily|December 31/i);
+});
+
+test('Christmas posters pair the correct Style, time and official announcement', () => {
+  const { christmasReturnPosters: posters, christmasReturns: returns } = loadSiteModule('src/data/update-101.ts');
+  assert.deepEqual(posters.map(p => p.source), [returns.kazanaSource, returns.christmasDaySource]);
+  assert.match(posters[0].dates, /Dec 23–25.*11:30 AM ET/);
+  assert.match(posters[1].dates, /Dec 25–26.*11:30 AM ET/);
+  assert.match(posters[0].alt, /Kazana/);
+  assert.match(posters[1].alt, /question marks/);
+  assert.equal(new Set(posters.map(p => p.src)).size, 2);
+  for (const {src} of posters) assert.match(src, /^\/images\/updates\/update-101\/[a-z-]+-[a-f0-9]{12}\.webp$/);
+});

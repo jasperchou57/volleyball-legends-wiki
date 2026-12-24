@@ -154,9 +154,9 @@ export default async function StyleDetailPage({ params }: PageProps) {
         </p>
         <Link href={style.slug === "timeskip-kyamo" ? "/updates/update-101" : style.slug === "yogan" ? "/updates/update-97" : "/updates/update-96"} className="mt-4 inline-block text-accent-teal underline">Read Update {style.slug === "timeskip-kyamo" ? "101" : style.slug === "yogan" ? "97" : "96"} notes</Link>
         {style.slug === "timeskip-kyamo" && <>
-          <p className="mt-3 text-sm leading-7 text-muted">TSK returns with a Christmas nametag. The return announcement does not change the community stats or rating below.</p>
+          <p className="mt-3 text-sm leading-7 text-muted">Check STYLOTRON in the lobby for upcoming returns.</p>
           <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
-            <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline underline-offset-4">Plan TSK rolls</Link>
+            <Link href="/style-return-dates#christmas-returns" className="text-accent-teal underline underline-offset-4">Check return dates</Link>
             <Link href="/tools/style-compare?a=timeskip-kyamo&b=timeskip-hinto" className="text-accent-teal underline underline-offset-4">Compare TSK and TSH</Link>
             <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="text-accent-teal underline underline-offset-4">Official return announcement</a>
           </div>
@@ -317,7 +317,7 @@ export default async function StyleDetailPage({ params }: PageProps) {
                 {style.slug === "jinko" ? "When does the Jinko return end?" : `What is the latest recorded return for ${style.name}?`}
               </summary>
               <p className="mt-3 text-sm leading-6 text-muted">
-                {style.slug === "timeskip-kyamo" ? "Update 101 announces TSK’s Christmas return until December 23, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "yogan" ? "Update 97 announces a two-week return ending December 5, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "twins" ? "The Twins returned on November 7 after the community poll. Update 96 extended the announced window by one week." : style.slug === "jinko" ? "Jinko’s Update 90 return ended on October 17, 2026." : availabilityHistory.length ? `The latest documented window was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : `No dated return is documented in this snapshot. This historical window does not confirm current availability.`}
+                {style.slug === "timeskip-kyamo" ? "TSK’s Christmas return ended December 23, 2026 at 11:30 AM ET." : style.slug === "yogan" ? "Update 97 announces a two-week return ending December 5, 2026 at 11:30 AM ET. Check the return status above and confirm the Style pool in-game before rolling." : style.slug === "twins" ? "The Twins returned on November 7 after the community poll. Update 96 extended the announced window by one week." : style.slug === "jinko" ? "Jinko’s Update 90 return ended on October 17, 2026." : availabilityHistory.length ? `The latest documented window was ${availabilityHistory[0]?.window} in Update ${availabilityHistory[0]?.updateNumber}. This historical window does not confirm current availability.` : `No dated return is documented in this snapshot. This historical window does not confirm current availability.`}
               </p>
             </details>}
             <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
@@ -372,9 +372,9 @@ export default async function StyleDetailPage({ params }: PageProps) {
             description: style.slug === "jinko" ? "Explore how this ability works with Jinko." : "Check the ability pairing before you decide the style alone is enough.",
           },
           {
-            href: style.slug === "timeskip-kyamo" ? "/tools/reroll-advisor?target=timeskip-kyamo" : "/tools/reroll-advisor",
-            title: "Decide whether to reroll now",
-            description: style.slug === "timeskip-kyamo" ? "Check TSK’s return window, your slots and spin budget." : style.slug === "jinko" ? "Use your current style and spin budget to plan a reroll." : "Use your current tier, spin stack, and banner goal to make the next call.",
+            href: style.slug === "timeskip-kyamo" ? "/style-return-dates" : "/tools/reroll-advisor",
+            title: style.slug === "timeskip-kyamo" ? "See return dates" : "Decide whether to reroll now",
+            description: style.slug === "timeskip-kyamo" ? "Find the latest returning Styles and their deadlines." : style.slug === "jinko" ? "Use your current style and spin budget to plan a reroll." : "Use your current tier, spin stack, and banner goal to make the next call.",
           },
         ]}
       />

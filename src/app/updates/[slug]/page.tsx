@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { update100Sections, update99Sections, update98Sections, update97Sections, update96Sections, update95Sections, update94Sections, update93Sections, update92Sections, update91Sections, update90Sections, featuredStyles, getUpdate, latestGameUpdate, siteConfig, updates } from "@/data/volleyball";
-import { update101Sections, update101SourceUrl, update101HotfixSourceUrl, update101SectionIds, update101GuideLinks } from "@/data/update-101";
+import { christmasReturnPosters, update101Sections, update101SourceUrl, update101HotfixSourceUrl, update101SectionIds, update101GuideLinks } from "@/data/update-101";
 import { update99SourceUrl, update99SectionIds } from "@/data/update-99";
 import { update100SourceUrl, update100HandoutSourceUrl, update100SectionIds, update100GuideLinks } from "@/data/update-100";
 import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
@@ -11,6 +12,36 @@ import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
+
+function ChristmasReturnPosters() {
+  return (
+    <div className="mt-5 grid gap-5 sm:grid-cols-2">
+      {christmasReturnPosters.map((poster) => (
+        <figure key={poster.src} className="min-w-0">
+          <a
+            href={poster.src}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open full-size ${poster.name} poster`}
+            className="block cursor-zoom-in overflow-hidden rounded-xl ring-1 ring-white/15 transition hover:ring-accent-teal"
+          >
+            <Image src={poster.src} alt={poster.alt} width={1921} height={1081} className="block h-auto w-full" />
+          </a>
+          <figcaption className="mt-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+              <h3 className="text-lg font-heading font-bold text-white">{poster.name}</h3>
+              <span className="text-xs font-semibold text-accent-gold">{poster.duration}</span>
+            </div>
+            <p className="mt-1 text-sm leading-6 text-slate-200">{poster.dates}</p>
+            <a href={poster.source} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">
+              {poster.name} announcement
+            </a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return updates.map((update) => ({ slug: update.slug }));
@@ -89,7 +120,32 @@ export default async function UpdateDetailPage({ params }: PageProps) {
         </div>
 
         </>}
-        {officialSections && officialSections.map((section, index) => <section id={sectionIds[index]} key={section.title} className={`mt-8 ${["update-100", "update-101"].includes(update.slug) ? "scroll-mt-40 " : ""}rounded-3xl border border-white/10 bg-background/65 p-6`}><h2 className="text-2xl font-heading font-bold text-white">{section.title}</h2><ul className="mt-4 space-y-3 text-sm leading-7 text-muted">{section.items.map((item) => <li key={item}>{item}</li>)}</ul>{update.slug === "update-101" && update101GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}{update.slug === "update-101" && sectionIds[index] === "lead-feet-return" && <a href={update101HotfixSourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Hotfix 101.1.0</a>}{update.slug === "update-100" && update100GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}{update.slug === "update-100" && sectionIds[index] === "timeskip-hinto-return" && <div className="mt-4 flex flex-wrap gap-4"><Link href="/tools/style-compare?a=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Compare Timeskip Hinto</Link><Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Plan Lucky Spins</Link></div>}{update.slug === "update-100" && sectionIds[index] === "spin-handout" && <a href={update100HandoutSourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official handout extension</a>}{update.slug === "update-99" && (section.title === "Season 21: Christmas" || section.title === "Two new bundles") && <Link href="/guides/player-cards#season-21" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Season 21 cards and bundle rewards</Link>}{section.title === "Feiko returns" && <Link href="/styles/feiko" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Feiko return and guide</Link>}{section.title === "New Secret style: Koruto" && <Link href="/styles/koruto" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Koruto DRAW guide</Link>}{section.title === "Yogan returns" && <Link href="/styles/yogan" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Yogan return and guide</Link>}{(section.title === "Riku rework: REBOUND" || section.title === "Riku REBOUND buff") && <Link href="/styles/riku" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Riku REBOUND guide</Link>}{section.title === "Timeskip Okazu rework and return" && <Link href="/styles/timeskip-okazu" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Timeskip Okazu guide</Link>}{section.title === "Cursed Tournament rewards and shop deadline" && <Link href="/guides/cursed-tournament" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Tournament rewards and shop prices</Link>}{section.title === "Cursed 1v1 Tournament" && <Link href="/guides/cursed-tournament" className="mt-4 inline-block text-accent-teal underline underline-offset-4">See tournament times, rules, and rewards</Link>}{section.title === "Kijo return" && <Link href="/styles/kijo" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Kijo skills and return window</Link>}{section.title === "Mamori adjustments" && <Link href="/styles/mamori" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Mamori skills and Mastery</Link>}{section.title === "New style: Mamori" && <Link href="/styles/mamori" className="mt-4 inline-block text-accent-teal underline underline-offset-4 hover:text-white">Explore Mamori skills and Mastery</Link>}{section.title === "Style and Ability slot rework" && <Link href="/guides/style-ability-slots" className="mt-4 inline-block text-accent-teal underline underline-offset-4 hover:text-white">View slot prices and buying guide</Link>}</section>)}
+        {officialSections && officialSections.map((section, index) => (
+          <section id={sectionIds[index]} key={section.title} className={`mt-8 ${["update-100", "update-101"].includes(update.slug) ? "scroll-mt-40 " : ""}rounded-3xl border border-white/10 bg-background/65 p-6`}>
+            <h2 className="text-2xl font-heading font-bold text-white">{section.title}</h2>
+            {update.slug === "update-101" && sectionIds[index] === "christmas-returns" && <ChristmasReturnPosters />}
+            <ul className="mt-4 space-y-3 text-sm leading-7 text-muted">
+              {section.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            {update.slug === "update-101" && update101GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}
+            {update.slug === "update-101" && sectionIds[index] === "lead-feet-return" && <a href={update101HotfixSourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Hotfix 101.1.0</a>}
+            {update.slug === "update-100" && update100GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}
+            {update.slug === "update-100" && sectionIds[index] === "timeskip-hinto-return" && <div className="mt-4 flex flex-wrap gap-4"><Link href="/tools/style-compare?a=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Compare Timeskip Hinto</Link><Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Plan Lucky Spins</Link></div>}
+            {update.slug === "update-100" && sectionIds[index] === "spin-handout" && <a href={update100HandoutSourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official handout extension</a>}
+            {update.slug === "update-99" && (section.title === "Season 21: Christmas" || section.title === "Two new bundles") && <Link href="/guides/player-cards#season-21" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Season 21 cards and bundle rewards</Link>}
+            {section.title === "Feiko returns" && <Link href="/styles/feiko" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Feiko return and guide</Link>}
+            {section.title === "New Secret style: Koruto" && <Link href="/styles/koruto" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Koruto DRAW guide</Link>}
+            {section.title === "Yogan returns" && <Link href="/styles/yogan" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Yogan return and guide</Link>}
+            {(section.title === "Riku rework: REBOUND" || section.title === "Riku REBOUND buff") && <Link href="/styles/riku" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Riku REBOUND guide</Link>}
+            {section.title === "Timeskip Okazu rework and return" && <Link href="/styles/timeskip-okazu" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Timeskip Okazu guide</Link>}
+            {section.title === "Cursed Tournament rewards and shop deadline" && <Link href="/guides/cursed-tournament" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Tournament rewards and shop prices</Link>}
+            {section.title === "Cursed 1v1 Tournament" && <Link href="/guides/cursed-tournament" className="mt-4 inline-block text-accent-teal underline underline-offset-4">See tournament times, rules, and rewards</Link>}
+            {section.title === "Kijo return" && <Link href="/styles/kijo" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Kijo skills and return window</Link>}
+            {section.title === "Mamori adjustments" && <Link href="/styles/mamori" className="mt-4 inline-block text-accent-teal underline underline-offset-4">Mamori skills and Mastery</Link>}
+            {section.title === "New style: Mamori" && <Link href="/styles/mamori" className="mt-4 inline-block text-accent-teal underline underline-offset-4 hover:text-white">Explore Mamori skills and Mastery</Link>}
+            {section.title === "Style and Ability slot rework" && <Link href="/guides/style-ability-slots" className="mt-4 inline-block text-accent-teal underline underline-offset-4 hover:text-white">View slot prices and buying guide</Link>}
+          </section>
+        ))}
 
         {!["update-91", "update-92", "update-93", "update-94", "update-95", "update-96", "update-97", "update-98", "update-99", "update-100", "update-101"].includes(update.slug) && <div className="mt-8 rounded-[2rem] border border-white/10 bg-background/65 p-6">
           <h2 className="text-2xl font-heading font-bold text-white">Key patch takeaways</h2>

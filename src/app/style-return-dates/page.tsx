@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, CircleAlert } from "lucide-react";
 import { availabilityEvents, latestGameUpdate, featuredStyles, getLatestAvailability } from "@/data/volleyball";
-import { update101AbilityPoolChange } from "@/data/update-101";
+import { christmasReturns, update101AbilityPoolChange } from "@/data/update-101";
 import { getStyleRollStatus, rerollStyles } from "@/lib/volleyball/style-roll-status";
-import { StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
+import { ChristmasStyleRotation, StyleReturnStatus } from "@/components/volleyball/StyleReturnStatus";
 
 export const metadata: Metadata = {
   title: "Volleyball Legends Style Return Dates",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 function subjectLink(subjectType: "Style" | "Ability", slug: string) {
+  if (subjectType === "Style" && slug === "kazana") return "/tools/style-compare?a=kazana";
   return `/${subjectType === "Style" ? "styles" : "abilities"}/${slug}`;
 }
 
@@ -39,7 +40,7 @@ function returnNote(updateNumber: number, fallback: string) {
 export default function StyleReturnDatesPage() {
   const newestFirst = [...availabilityEvents].sort((a, b) => b.updateNumber - a.updateNumber);
   const latestReports = newestFirst.filter(event =>
-    event.sourceTier === "Official" &&
+    event.sourceTier === "Official" && event.subjectSlug !== "kazana" &&
     getLatestAvailability(event.subjectType, event.subjectSlug) === event &&
     (event.endsAt || event.updateNumber === latestGameUpdate.updateNumber)
   );
@@ -62,14 +63,21 @@ export default function StyleReturnDatesPage() {
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted md:text-lg">
           Check announced release and return windows. Confirm the current Style pool in-game before spending spins.
         </p>
-        <p className="mt-3 text-sm text-muted">Last updated: {latestGameUpdate.lastVerified}</p>
+        <p className="mt-3 text-sm text-muted">Last updated: {christmasReturns.updated}</p>
       </section>
 
-      <section className="mt-8 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
+      <section id="christmas-returns" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/20 bg-accent-teal/10 p-6">
         <div className="flex items-start gap-3">
           <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-accent-teal" />
           <div>
             <h2 className="text-2xl font-heading font-bold text-white">Latest availability</h2>
+            <div className="my-4 border-b border-white/10 pb-4">
+              <ChristmasStyleRotation showDatesLink={false} />
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href={christmasReturns.kazanaSource} target="_blank" rel="noreferrer" className="underline underline-offset-4">Kazana announcement</a>
+                <a href={christmasReturns.christmasDaySource} target="_blank" rel="noreferrer" className="underline underline-offset-4">Christmas Day announcement</a>
+              </div>
+            </div>
             {latestReports.length ? latestReports.map((event) => (
               <p key={`${event.subjectType}-${event.subjectSlug}`} className="mt-2 text-sm leading-6 text-slate-100">
                 <Link href={subjectLink(event.subjectType, event.subjectSlug)} className="font-semibold underline decoration-accent-teal/50 underline-offset-4">
@@ -120,14 +128,12 @@ export default function StyleReturnDatesPage() {
       </section>
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
-        <h2 className="text-2xl font-heading font-bold text-white">When does Timeskip Hinto’s return end?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">Update 101 sets TSH’s Christmas return deadline at December 23, 2026 at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-accent-teal underline">Plan Lucky Spins</Link> after checking the in-game Style pool.</p>
-        <h2 className="mt-6 text-2xl font-heading font-bold text-white">When does Timeskip Kyamo’s return end?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">TSK shares TSH’s December 23, 2026 deadline at 11:30 AM ET. <Link href="/tools/reroll-advisor?target=timeskip-kyamo" className="text-accent-teal underline">Plan TSK rolls</Link> after checking the Style pool.</p>
+        <h2 className="text-2xl font-heading font-bold text-white">When did TSH and TSK leave?</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">The Christmas returns for <Link href="/styles/timeskip-hinto" className="text-accent-teal underline">Timeskip Hinto</Link> and <Link href="/styles/timeskip-kyamo" className="text-accent-teal underline">Timeskip Kyamo</Link> ended December 23, 2026 at 11:30 AM ET.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When is Lead Feet in the Ability pool?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">{update101AbilityPoolChange} <Link href="/abilities/lead-feet#ability-pool" className="text-accent-teal underline">Lead Feet guide</Link></p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">Where can I check upcoming returns?</h2>
-        <p className="mt-3 text-sm leading-7 text-muted">More styles will return over Christmas. STYLOTRON in the lobby shows returning styles, the next-return countdown and hints. Check it for the latest rotation.</p>
+        <p className="mt-3 text-sm leading-7 text-muted">STYLOTRON in the lobby shows returning styles, the next-return countdown and hints. Check it for the latest rotation.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Feiko’s return end?</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Feiko’s announced Update 99 return ended December 19, 2026 at 11:30 AM ET. <Link href="/styles/feiko" className="text-accent-teal underline">Read the Feiko guide</Link> and check the current Style pool before rolling.</p>
         <h2 className="mt-6 text-2xl font-heading font-bold text-white">When did Koruto’s announced window end?</h2>
