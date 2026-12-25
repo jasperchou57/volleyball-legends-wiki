@@ -1,8 +1,10 @@
-import { getLatestAvailability } from "../../data/volleyball";
+import { getLatestAvailability, getStyle } from "../../data/volleyball";
 import { rikuRotationNotice } from "../../data/update-97";
 import { getReturnWindowStatus, type ReturnWindowStatus } from "./return-window";
 
 export const rerollStyles = [
+  { slug: "akari", name: "Akari" },
+  { slug: "jinko", name: "Jinko" },
   { slug: "kazana", name: "Kazana" },
   { slug: "timeskip-hinto", name: "Timeskip Hinto" },
   { slug: "timeskip-kyamo", name: "Timeskip Kyamo" },
@@ -13,6 +15,10 @@ export const rerollStyles = [
   { slug: "timeskip-okazu", name: "Timeskip Okazu" },
   { slug: "twins", name: "Twins" },
 ];
+
+export function rollTargetRarity(slug: string) {
+  return getStyle(slug)?.rarity === "Ultra" ? "Ultra" : "Secret";
+}
 
 export type StyleRollStatus = ReturnWindowStatus | { kind: "out-of-rotation"; text: string };
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getRerollAdvice, type SlotStatus, type ChaseTarget } from "@/lib/volleyball/reroll-advice";
-import { getStyleRollStatus, rerollStyles, type StyleRollStatus } from "@/lib/volleyball/style-roll-status";
+import { getStyleRollStatus, rerollStyles, rollTargetRarity, type StyleRollStatus } from "@/lib/volleyball/style-roll-status";
 import { getSecretRatePeriod, usesSecretEventRates } from "@/lib/volleyball/secret-event";
 import { SecretRateSelector, useSecretRates } from "./SecretRateSelector";
 import { MAX_SPIN_BUDGET, readRerollAdvisorParams, readToolPlanQuery, rerollAdvisorHref, spinBudgetHref } from "@/lib/volleyball/spin-budget-params";
@@ -55,7 +55,7 @@ export function RerollAdvisor() {
   const outOfRotation = rollStatus?.kind === "out-of-rotation";
   const poolAnswer = poolCheck.status === rollStatus?.kind ? poolCheck.answer : "unsure";
   const available = outOfRotation ? "no" : poolAnswer;
-  const target = style ? "Secret" : rarity;
+  const target = style ? rollTargetRarity(style.slug) : rarity;
   const advice = getRerollAdvice(
     keep, slots, available, spins, target,
     style ? { name: style.name, rollStatus: rollStatus?.kind } : undefined,
@@ -237,7 +237,7 @@ export function RerollAdvisor() {
         <div className="mt-6">
           {target === "Ultra" ? (
             <p className="rounded-2xl border border-white/10 bg-background/65 p-4 text-sm leading-6 text-slate-200">
-              Check your Ultra odds in-game. The announced luck boost applies to Secret rolls.
+              {style ? `${style.name} is Ultra. ` : ""}Check Ultra odds in-game. The 2× Lucky bonus applies to Secret rolls.
             </p>
           ) : (
             <SecretRateSelector {...rates} />

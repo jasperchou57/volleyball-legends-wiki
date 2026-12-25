@@ -4,7 +4,7 @@ import { loadSiteModule } from '../lib/load-site-module.mjs';
 
 const site = loadSiteModule('src/data/volleyball.ts');
 const rates = loadSiteModule('src/lib/volleyball/secret-event.ts');
-const { getStyleRollStatus, rerollStyles } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
+const { getStyleRollStatus, rerollStyles, rollTargetRarity } = loadSiteModule('src/lib/volleyball/style-roll-status.ts');
 const { readSpinBudgetParams, spinBudgetHref, readRerollAdvisorParams, rerollAdvisorHref } = loadSiteModule('src/lib/volleyball/spin-budget-params.ts');
 const { readSavedRerollPlans, resumeRerollPlan } = loadSiteModule('src/lib/volleyball/reroll-plans.ts');
 const { newestCodeBatch, codeRewardTotals } = loadSiteModule('src/data/codes-automation.ts');
@@ -206,7 +206,7 @@ test('TSK survives both directions of the budget handoff, saved plans and compar
   assert.notEqual(pair.a, pair.b);
 });
 
-test('Kazana hands off to a separate 24-hour return with no invented roll target', () => {
+test('Kazana hands off to Akari and Jinko for 24 hours', () => {
   const { christmasReturnPhase, christmasReturns } = loadSiteModule('src/data/update-101.ts');
   const start = Date.parse('2026-12-23T16:30:00Z');
   const change = Date.parse('2026-12-25T16:30:00Z');
@@ -220,6 +220,20 @@ test('Kazana hands off to a separate 24-hour return with no invented roll target
   assert.equal(christmasReturnPhase(change), 'christmas-day');
   assert.equal(christmasReturnPhase(end - 1), 'christmas-day');
   assert.equal(christmasReturnPhase(end), 'ended');
+  for (const slug of ['akari', 'jinko']) {
+    assert.equal(getStyleRollStatus(slug, change).kind, 'return-window');
+    assert.equal(getStyleRollStatus(slug, end - 1).kind, 'return-window');
+    assert.equal(getStyleRollStatus(slug, end).kind, 'window-ended');
+    assert.equal(site.getLatestAvailability('Style', slug).updateNumber, 101);
+    const plan = readRerollAdvisorParams({target: slug, spins: '37'});
+    assert.equal(plan.style.slug, slug);
+    const saved = {id:'1798200000000',keep:true,slots:'yes',available:'yes',spins:37,target:rollTargetRarity(slug),event:true,styleSlug:slug};
+    const resumed = resumeRerollPlan(readSavedRerollPlans([saved])[0]);
+    assert.equal(resumed.styleSlug, slug);
+    assert.equal(resumed.rarity, slug === 'akari' ? 'Ultra' : 'Secret');
+  }
+  assert.deepEqual(comparisonPair('akari', 'jinko'), {a:'akari', b:'jinko'});
+  assert.equal(readSpinBudgetParams({target:'jinko'}).style.name, 'Jinko');
   assert.equal(Date.parse(christmasReturns.christmasDayEndsAt) - Date.parse(christmasReturns.kazanaEndsAt), 86400000);
   assert.equal(rates.getSecretRatePeriod(end), 'update-101-christmas');
   assert.equal(readRerollAdvisorParams({target:'mystery'}).style, undefined);
@@ -241,7 +255,7 @@ test('Kazana stays selected across the advisor, Secret Style budget, saved plans
   assert.equal(resumed.available, 'unsure');
 });
 
-test('Christmas search links keep the surprise, return times and shop bundles separate', () => {
+test('Christmas search separates the first gift, match rewards, returns and bundles', () => {
   const { update101SectionIds, update101Sections } = loadSiteModule('src/data/update-101.ts');
   assert.equal(update101Sections.length, update101SectionIds.length);
   assert.match(update101Sections[update101SectionIds.indexOf('lucky-event')].title, /2× Lucky/);
@@ -249,7 +263,12 @@ test('Christmas search links keep the surprise, return times and shop bundles se
   assert.ok(index.some(row => row.title.includes('Kazana') && row.href === '/style-return-dates#christmas-returns'));
   const gifts = index.find(row => row.keywords.includes('xmas presents'));
   assert.equal(gifts.href, '/guides/beginner#christmas-presents');
-  assert.match(gifts.summary, /under the tree.*Christmas morning/);
+  assert.match(gifts.summary, /December 25.*5 Lucky Style Spins.*60 minutes.*15 more.*AFK/);
+  const match = index.find(row => row.href === '/updates/update-101#match-gifts');
+  assert.match(match.summary, /Ranked or Ice Fishing.*small chance.*everyone/);
+  const rewards = update101Sections[update101SectionIds.indexOf('match-gifts')].items.join(' ');
+  assert.match(rewards, /100 Lucky Style Spins and a keepsake.*up to 5 Lucky Style Spins.*January 1, 2027/);
+  assert.ok(index.some(row => /Akari and Jinko/.test(row.title) && row.href === '/updates/update-101#christmas-returns'));
   assert.doesNotMatch(gifts.summary, /11:30|bundle|code|quest|daily|December 31/i);
 });
 
@@ -259,7 +278,25 @@ test('Christmas posters pair the correct Style, time and official announcement',
   assert.match(posters[0].dates, /Dec 23–25.*11:30 AM ET/);
   assert.match(posters[1].dates, /Dec 25–26.*11:30 AM ET/);
   assert.match(posters[0].alt, /Kazana/);
+  assert.equal(posters[1].name, "Akari & Jinko");
   assert.match(posters[1].alt, /question marks/);
   assert.equal(new Set(posters.map(p => p.src)).size, 2);
   for (const {src} of posters) assert.match(src, /^\/images\/updates\/update-101\/[a-z-]+-[a-f0-9]{12}\.webp$/);
+});
+
+test('Christmas flash codes expire independently and stay out of Update 101 launch totals', () => {
+  const { christmasCodes, christmasCodeStatus } = loadSiteModule('src/data/codes-automation.ts');
+  assert.deepEqual(christmasCodes.map(row => [row.code, row.reward, Date.parse(row.endsAt)]), [
+    ['GOOD_LUCK_SPINNING', '5 Lucky Style Spins', 1798246886000],
+    ['SPINS_TEST_CODE', '5 Style Spins', 1798261200000],
+  ]);
+  for (const {code, endsAt} of christmasCodes) {
+    assert.equal(christmasCodeStatus(endsAt, null), 'scheduled');
+    assert.equal(christmasCodeStatus(endsAt, Date.parse(endsAt) - 1), 'available');
+    assert.equal(christmasCodeStatus(endsAt, Date.parse(endsAt)), 'expired');
+    assert.ok(!site.activeCodes.some(row => row.code === code));
+    const result = buildSearchIndex().find(row => row.title === code);
+    assert.equal(result.href, '/codes#christmas-codes');
+    assert.deepEqual(result.expiry, { at: endsAt, href: '/codes/expired#christmas-codes' });
+  }
 });

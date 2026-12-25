@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { christmasReturns } from "@/data/update-101";
 import { update100SourceUrl } from "@/data/update-100";
 import { season21Rewards, update99SourceUrl } from "@/data/update-99";
 
@@ -20,6 +21,14 @@ export default function AfkModeGuidePage() {
     <section className="mt-6 rounded-[2rem] border border-border bg-surface/80 p-6 md:p-8">
       <h1 className="text-4xl font-heading font-black text-white md:text-5xl">Volleyball Legends AFK Guide</h1>
       <p className="mt-4 max-w-3xl leading-7 text-muted md:text-lg">Check the AFK Place’s spin wheel and the Moon Cloud Ball reward before deciding what to wait for.</p>
+    </section>
+    <section id="christmas-presents" className="mt-8 scroll-mt-40 rounded-[2rem] border border-border bg-surface/80 p-6">
+      <h2 className="text-2xl font-heading font-bold text-white">Christmas present #1</h2>
+      <p className="mt-3 leading-7 text-slate-200">{christmasReturns.present}</p>
+      <div className="mt-3 flex flex-wrap gap-4 text-sm">
+        <a href={christmasReturns.giftSource} target="_blank" rel="noreferrer" className="text-accent-teal underline">Gift announcement</a>
+        <Link href="/updates/update-101#match-gifts" className="text-accent-teal underline">Ranked and Ice Fishing gifts</Link>
+      </div>
     </section>
     <section id="spin-wheel" className="mt-8 scroll-mt-40 rounded-[2rem] border border-accent-teal/25 bg-surface/80 p-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-accent-teal">Update 100</p>

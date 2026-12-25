@@ -72,9 +72,11 @@ export default function BeginnerGuidePage() {
           </div>
         </div>
         <div id="christmas-presents" className="mt-4 scroll-mt-40 rounded-2xl border border-white/10 bg-background/60 p-5">
-          <h3 className="text-lg font-heading font-bold text-white">Christmas morning surprise</h3>
-          <p className="mt-2 text-sm leading-7 text-slate-200">{christmasReturns.surprise}</p>
-          <a href={christmasReturns.christmasDaySource} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">Official Christmas announcement</a>
+          <h3 className="text-lg font-heading font-bold text-white">Christmas present #1</h3>
+          <p className="mt-2 text-sm leading-7 text-slate-200">{christmasReturns.present}</p>
+          <a href={christmasReturns.giftSource} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">Official gift announcement</a>
+          <p className="mt-4 text-sm leading-7 text-slate-200">{christmasReturns.matchGifts}</p>
+          <Link href="/updates/update-101#match-gifts" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">Santa and elf rewards and deadline</Link>
         </div>
         <a href={update101SourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Update 101 announcement</a>
       </section>

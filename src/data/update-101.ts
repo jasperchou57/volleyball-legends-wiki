@@ -12,30 +12,36 @@ export const update101HotfixSourceUrl = "https://discord.com/channels/1328110081
 export const christmasStyleEndsAt = "2026-12-23T11:30:00-05:00";
 // Christmas follow-ups use Eastern time. The 24-hour return starts as Kazana leaves.
 export const christmasReturns = {
-  updated: "December 24, 2026",
+  updated: "December 25, 2026",
+  giftSource: "https://discord.com/channels/1328110081136398427/1328110082226913470/1586006913248788530",
+  revealSource: "https://discord.com/channels/1328110081136398427/1328110082226913470/1586055870372905163",
   kazanaSource: "https://discord.com/channels/1328110081136398427/1328110082226913470/1585347783139921950",
   christmasDaySource: "https://discord.com/channels/1328110081136398427/1358889836098093180/1585752284560621668",
   kazanaEndsAt: "2026-12-25T11:30:00-05:00",
   christmasDayEndsAt: "2026-12-26T11:30:00-05:00",
-  kazanaWindow: "December 23–25, 2026 (ends at 11:30 AM ET)",
-  nextWindow: "A 24-hour Style return runs from December 25 at 11:30 AM ET to December 26 at 11:30 AM ET.",
-  surprise: "Look under the tree on Christmas morning, December 25, for a surprise.",
-  summary: "Kazana returns for 48 hours, followed by a mystery Style for 24 hours on Christmas Day. Check STYLOTRON in the lobby for the countdown and hints.",
+  kazanaWindow: "December 23–25, 2026 (ended at 11:30 AM ET)",
+  pairWindow: "December 25–26, 2026 (11:30 AM ET to 11:30 AM ET)",
+  nextWindow: "Akari and Jinko return for 24 hours from December 25 at 11:30 AM ET to December 26 at 11:30 AM ET.",
+  present: "December 25 · 5 Lucky Style Spins for logging in. Play for 60 minutes to earn 15 more. AFK time counts.",
+  matchGifts: "At the end of a Ranked or Ice Fishing match, there’s a small chance Santa or the elves will bring gifts for everyone in the match.",
+  santa: "Santa gives each player 100 Lucky Style Spins and a keepsake. The elves give each player up to 5 Lucky Style Spins.",
+  matchDeadline: "The event ends at midnight ET as January 1, 2027 begins.",
+  summary: "Akari and Jinko return for 24 hours on December 25. Santa or the elves may bring gifts for everyone after a Ranked or Ice Fishing match.",
 };
 
 export const christmasReturnPosters = [
   {
     name: "Kazana",
     duration: "48 hours",
-    dates: "Dec 23–25 · Ends at 11:30 AM ET",
+    dates: "Dec 23–25 · Ended at 11:30 AM ET",
     src: "/images/updates/update-101/kazana-57a06b58d253.webp",
     alt: "Kazana with white wings on the Holiday Hype return poster",
     source: christmasReturns.kazanaSource,
   },
   {
-    name: "Mystery Style",
+    name: "Akari & Jinko",
     duration: "24 hours",
-    dates: "Dec 25–26 · Starts at 11:30 AM ET",
+    dates: "Dec 25–26 · Until 11:30 AM ET",
     src: "/images/updates/update-101/christmas-mystery-ee607e4337b4.webp",
     alt: "Three question marks teasing the Christmas Day Style return",
     source: christmasReturns.christmasDaySource,
@@ -96,19 +102,27 @@ export const update101HotfixNotice = `${update101MagPullFix.question} ${update10
 export const update101GuideLinks: Record<string, { href: string; label: string }[]> = {
   "christmas-returns": [
     { href: "/style-return-dates#christmas-returns", label: "Check return dates" },
-    { href: "/tools/style-compare?a=kazana", label: "Compare Kazana" },
+    { href: "/tools/style-compare?a=akari&b=jinko", label: "Compare Akari and Jinko" },
   ],
+  "christmas-presents": [
+    { href: "/guides/afk-mode#christmas-presents", label: "How AFK time counts" },
+  ],
+  "new-codes": [{ href: "/codes#christmas-codes", label: "Christmas codes and deadlines" }],
   stylotron: [{ href: "/style-return-dates", label: "Announced return dates" }],
   "lead-feet-return": [{ href: "/abilities/lead-feet", label: "Lead Feet availability" }, { href: "/abilities/magnetic-pull", label: "Mag Pull pool change" }],
   bundles: [{ href: "/guides/player-cards#update-101", label: "Compare Christmas bundle contents" }],
   "lucky-event": [{ href: "/tools/spin-budget", label: "Estimate Secret-rarity odds" }, { href: "/guides/pity-system", label: "Secret pity guide" }],
 };
-export const update101SectionIds = ["christmas-returns", "christmas-presents", "stylotron", "lead-feet-return", "bundles", "lucky-event", "spin-handout", "new-codes"];
+export const update101SectionIds = ["christmas-returns", "christmas-presents", "match-gifts", "stylotron", "lead-feet-return", "bundles", "lucky-event", "spin-handout", "new-codes"];
 export const update101Sections = [
   { title: "Christmas Style returns", items: [
+    christmasReturns.nextWindow,
     "Timeskip Hinto and Timeskip Kyamo finished their return on December 23. Each returning Style comes with a Christmas nametag.",
   ] },
-  { title: "Christmas morning surprise", items: [christmasReturns.surprise] },
+  { title: "Christmas present #1", items: [christmasReturns.present] },
+  { title: "Santa and the elves in Ranked and Ice Fishing", items: [
+    christmasReturns.matchGifts, christmasReturns.santa, christmasReturns.matchDeadline,
+  ] },
   { title: "STYLOTRON return screen", items: [
     "The new STYLOTRON screen in the lobby shows returning styles, a countdown to the next return and hints about upcoming returns.",
   ] },
@@ -127,7 +141,7 @@ export const update101Sections = [
   { title: "Update-day spin handout — ended", items: [
     "The December 19 handout ran from 10:30 AM to 12:30 PM ET, every 10 minutes, with 13 Lucky Spins announced in total. It has ended.",
   ] },
-  { title: "Three new codes", items: [
+  { title: "Update 101 launch codes", items: [
     "UPDATE_101: 5 Lucky Style Spins.",
     "MERRY_CHRISTMAS: 5 Lucky Style Spins.",
     "LEAD_FEET_IS_BACK: 5 Lucky Ability Spins.",

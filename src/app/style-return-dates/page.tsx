@@ -75,7 +75,7 @@ export default function StyleReturnDatesPage() {
               <ChristmasStyleRotation showDatesLink={false} />
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <a href={christmasReturns.kazanaSource} target="_blank" rel="noreferrer" className="underline underline-offset-4">Kazana announcement</a>
-                <a href={christmasReturns.christmasDaySource} target="_blank" rel="noreferrer" className="underline underline-offset-4">Christmas Day announcement</a>
+                <a href={christmasReturns.revealSource} target="_blank" rel="noreferrer" className="underline underline-offset-4">Akari and Jinko announcement</a>
               </div>
             </div>
             {latestReports.length ? latestReports.map((event) => (

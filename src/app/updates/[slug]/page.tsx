@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { update100Sections, update99Sections, update98Sections, update97Sections, update96Sections, update95Sections, update94Sections, update93Sections, update92Sections, update91Sections, update90Sections, featuredStyles, getUpdate, latestGameUpdate, siteConfig, updates } from "@/data/volleyball";
-import { christmasReturnPosters, update101Sections, update101SourceUrl, update101HotfixSourceUrl, update101SectionIds, update101GuideLinks } from "@/data/update-101";
+import { christmasReturns, christmasReturnPosters, update101Sections, update101SourceUrl, update101HotfixSourceUrl, update101SectionIds, update101GuideLinks } from "@/data/update-101";
 import { update99SourceUrl, update99SectionIds } from "@/data/update-99";
 import { update100SourceUrl, update100HandoutSourceUrl, update100SectionIds, update100GuideLinks } from "@/data/update-100";
 import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
@@ -34,7 +34,7 @@ function ChristmasReturnPosters() {
             </div>
             <p className="mt-1 text-sm leading-6 text-slate-200">{poster.dates}</p>
             <a href={poster.source} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent-teal underline underline-offset-4">
-              {poster.name} announcement
+              {poster.source === christmasReturns.christmasDaySource ? "Original Christmas teaser" : "Kazana announcement"}
             </a>
           </figcaption>
         </figure>
@@ -128,6 +128,12 @@ export default async function UpdateDetailPage({ params }: PageProps) {
               {section.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
             {update.slug === "update-101" && update101GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}
+            {update.slug === "update-101" && ["christmas-returns", "christmas-presents", "match-gifts"].includes(sectionIds[index]) && (
+              <a href={sectionIds[index] === "christmas-presents" ? christmasReturns.giftSource : christmasReturns.revealSource}
+                target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">
+                {sectionIds[index] === "christmas-presents" ? "Christmas gift announcement" : "Akari, Jinko and match gifts announcement"}
+              </a>
+            )}
             {update.slug === "update-101" && sectionIds[index] === "lead-feet-return" && <a href={update101HotfixSourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent-teal underline underline-offset-4">Official Hotfix 101.1.0</a>}
             {update.slug === "update-100" && update100GuideLinks[sectionIds[index]]?.map(link => <Link key={link.href} href={link.href} className="mt-4 mr-5 inline-block text-sm text-accent-teal underline underline-offset-4">{link.label}</Link>)}
             {update.slug === "update-100" && sectionIds[index] === "timeskip-hinto-return" && <div className="mt-4 flex flex-wrap gap-4"><Link href="/tools/style-compare?a=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Compare Timeskip Hinto</Link><Link href="/tools/reroll-advisor?target=timeskip-hinto" className="text-sm text-accent-teal underline underline-offset-4">Plan Lucky Spins</Link></div>}

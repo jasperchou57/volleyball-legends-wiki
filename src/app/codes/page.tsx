@@ -7,6 +7,7 @@ import { ChevronRight, Clock3, Gift, ShieldCheck } from "lucide-react";
 import { activeCodes, codesPageFreshness, latestGameUpdate, previousCodes, expiredCodes, pageFreshness, siteConfig, updates, type CodeEntry } from "@/data/volleyball";
 import { NextStepPanel } from "@/components/volleyball/NextStepPanel";
 import { CodeCheckStatus } from "./CodeCheckStatus";
+import { ChristmasCodes } from "@/components/volleyball/ChristmasCodes";
 import { CodeCopyButton } from "./CodeCopyButton";
 import styles from "./CodesTable.module.css";
 
@@ -84,7 +85,7 @@ export default function CodesPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-accent-orange">
               <Gift className="h-4 w-4" />
-              New codes added: {newestCodes[0]?.releaseDate ?? formatCheckDate(pageFreshness.codesLastChecked)}
+              Update codes added: {newestCodes[0]?.releaseDate ?? formatCheckDate(pageFreshness.codesLastChecked)}
             </div>
             <h1 className="mt-4 text-4xl font-heading font-black text-white md:text-5xl">
               Volleyball Legends Codes
@@ -93,12 +94,11 @@ export default function CodesPage() {
               Last verified: <time dateTime={verifiedAt}>{formatCodesDate(verifiedAt, false, "UTC")}</time> (UTC)
             </p>
             <p className="mt-1 text-xs leading-5 text-muted">
-              Latest code announcement checked.
-              {" "}Content updated: <time dateTime={contentUpdatedAt}>{formatCodesDate(contentUpdatedAt, false, "UTC")}</time> (UTC).
+              Content updated: <time dateTime={contentUpdatedAt}>{formatCodesDate(contentUpdatedAt, false, "UTC")}</time> (UTC).
             </p>
-            <p className="mt-4 text-lg font-semibold text-accent-teal">Update {latestCodeUpdateNumber(latestGameUpdate.updateNumber)} · {newestCodes.length} new {newestCodes.length === 1 ? "code" : "codes"}</p>
-            <p className="mt-2 text-sm leading-6 text-slate-200">New-code rewards — {totals.styleSpins} Lucky Style Spins &amp; {totals.abilitySpins} Lucky Ability Spins.</p>
-            <p className="mt-2 text-sm leading-6 text-muted">{newestCodes.length === 1 ? "New code" : "New codes"}: {newestCodes.map((entry) => entry.code).join(", ")}. Rewards are listed below.</p>
+            <p className="mt-4 text-lg font-semibold text-accent-teal">Update {latestCodeUpdateNumber(latestGameUpdate.updateNumber)} · {newestCodes.length} launch {newestCodes.length === 1 ? "code" : "codes"}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-200">Launch rewards · {totals.styleSpins} Lucky Style Spins &amp; {totals.abilitySpins} Lucky Ability Spins.</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{newestCodes.length === 1 ? "Launch code" : "Launch codes"}: {newestCodes.map((entry) => entry.code).join(", ")}. Rewards are listed below.</p>
             <p className="mt-3 text-sm leading-6 text-muted">Copy a code below, then redeem it in-game at level 15.</p>
           </div>
         </div>
@@ -110,6 +110,7 @@ export default function CodesPage() {
             <ShieldCheck className="h-5 w-5 text-accent-teal" />
             <h2 className="text-2xl font-heading font-bold text-white">Code status</h2>
           </div>
+          <ChristmasCodes />
           <h3 className="mt-6 text-lg font-heading font-bold text-accent-teal">Active codes</h3>
           <CodeTable entries={activeCodes} />
           <details className="mt-6">
@@ -244,7 +245,7 @@ export default function CodesPage() {
           </details>
           <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
             <summary className="cursor-pointer list-none text-lg font-semibold text-white">Are all codes on this page official?</summary>
-            <p className="mt-3 text-sm leading-6 text-muted">The current active codes come from the official Volleyball Legends Discord announcement. We’ve checked the code names and rewards against the announcement.</p>
+            <p className="mt-3 text-sm leading-6 text-muted">The codes come from the official Volleyball Legends Discord. Check the deadline on each limited-time code.</p>
           </details>
           <details className="rounded-2xl border border-white/10 bg-background/65 p-4">
             <summary className="cursor-pointer list-none text-lg font-semibold text-white">What rewards do codes usually give?</summary>

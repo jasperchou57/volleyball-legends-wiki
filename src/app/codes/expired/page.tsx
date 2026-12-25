@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { Archive, ChevronRight } from "lucide-react";
+import { ChristmasCodes } from "@/components/volleyball/ChristmasCodes";
 import { expiredCodes } from "@/data/volleyball";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function ExpiredCodesPage() {
           page.
         </p>
       </section>
+      <ChristmasCodes archive />
 
       <section className="mt-8 rounded-[2rem] border border-border bg-surface/80 p-6">
         <h2 className="text-2xl font-heading font-bold text-white">Older codes and rewards</h2>

@@ -415,7 +415,7 @@ export const jinkoMasteryRewards = [
 ];
 
 export const update90Sections = [
-  { title: "Jinko return and Mastery", items: ["Jinko returned on October 3 and is available until October 17, 2026. Complete quests with Jinko to unlock Mastery rewards.", ...jinkoMasteryRewards.map((reward, index) => `Level ${index + 1}: ${reward}`)] },
+  { title: "Jinko return and Mastery", items: ["Jinko’s Update 90 return ran from October 3 to October 17, 2026. Complete quests with Jinko to unlock Mastery rewards.", ...jinkoMasteryRewards.map((reward, index) => `Level ${index + 1}: ${reward}`)] },
   { title: "Skeleton Bundle", items: ["1,299 Robux; available until October 17, 2026.", "Includes the Rattling Jaw Ball, Skeleton Grab Score Effect, Shield Bash Emote, and Skeleton Player Card.", "The Skeleton Grab Score Effect makes a skeleton hand grab the player closest to the ball."] },
   { title: "Style and Ability slot rework", items: ["Buy slots with Gems from the slot menu. The cap is now 100 Style slots and 100 Ability slots (previously 20 and 6).", "Slot prices: 3rd — 20 Gems; 4th — 100; 5th — 250; 6th — 370; 7th — 750; 8th — 1,000; 9th and later — 1,250 each.", "Your styles, abilities, slot locks, and owned slot gamepasses carry over. Empty gaps between slots have been closed.", "Gift a Style or Ability slot to a friend for 199 Robux. Old slot gamepasses are no longer sold."] },
   { title: "2× Lucky event: October 3–5", items: ["Runs from October 3 at 11:30 AM ET to October 5, 2026 at 11:30 AM ET.", "During this event, Secret pity drops from 200 to 100 and Secret Style/Ability chances increase from 0.5% to 1%."] },
@@ -424,10 +424,10 @@ export const update90Sections = [
 
 export const pageFreshness: PageFreshness = {
   siteLastUpdated: christmasReturns.updated,
-  siteLastUpdatedIso: "2026-12-24T20:48:20.120Z",
+  siteLastUpdatedIso: "2026-12-25T21:38:51.094Z",
   officialDataLastSynced: currentGameState.officialActivity?.observedAt ?? currentGameState.lastVerified,
   updateTrackerLastUpdated: christmasReturns.updated,
-  codesLastChecked: automatedCheckedAt(update95.lastVerified),
+  codesLastChecked: automatedCheckedAt(christmasReturns.updated),
   tierListLastUpdated: "July 27, 2026 community snapshot",
   tradingLastUpdated: "July 27, 2026 availability-history review",
   pityLastUpdated: update101.lastVerified,
@@ -438,7 +438,7 @@ export const pageFreshness: PageFreshness = {
 // Update only after a substantive Codes edit, never on builds or metadata-only changes.
 // Verification records currently have day precision; do not invent a midnight review time.
 export const codesPageFreshness = {
-  contentUpdatedAt: automatedContentUpdatedAt("2026-11-08T05:12:33Z"),
+  contentUpdatedAt: automatedContentUpdatedAt("2026-12-25T21:38:51.094Z"),
   verifiedAt: pageFreshness.codesLastChecked,
 };
 
@@ -682,7 +682,7 @@ export const featuredStyles: StyleEntry[] = [
     summary: "Curve-focused Secret spiker that bends serves and spikes into angled lanes.",
     signature: "Tilt in different directions to add curve, backspin, or float behavior to serves and spikes.",
     whyPlayersSearch: "Jinko adds curve to serves and spikes, helping you send the ball into angled lanes.",
-    availability: "The Update 90 return window ended on October 17, 2026.",
+    availability: christmasReturns.nextWindow,
     sourceTier: "Community",
     bestAbilities: ["curve-spike", "lead-feet", "redirection-jump"],
     bestRoles: ["Spiker", "All-Rounder"],
@@ -1056,7 +1056,7 @@ export const featuredStyles: StyleEntry[] = [
     summary: "Ultra style built around dash-based air movement, combo extensions, and unique mid-air repositioning.",
     signature: "Akari's dash system allows extra airborne actions before and after the dash, opening up much richer movement than standard styles.",
     whyPlayersSearch: "Akari uses air dashes to reposition and extend airborne plays. It suits players willing to practice movement timing.",
-    availability: "Community pages list Akari as an Ultra style with mastery progression and special air-dash tech.",
+    availability: christmasReturns.nextWindow,
     sourceTier: "Community",
     bestAbilities: ["redirection-jump", "extra-touch", "lead-feet"],
     bestRoles: ["All-Rounder", "Spiker"],
@@ -1239,7 +1239,9 @@ export const abilities: AbilityEntry[] = [
 ];
 
 export const availabilityEvents: AvailabilityEvent[] = [
-  { subjectType: "Style", subjectSlug: "kazana", label: "Kazana Christmas return", window: christmasReturns.kazanaWindow, updateNumber: 101, status: "Limited window", endsAt: christmasReturns.kazanaEndsAt, sourceTier: "Official", note: "Kazana’s 48-hour return is followed by a 24-hour Style return on Christmas Day." },
+  { subjectType: "Style", subjectSlug: "akari", label: "Akari Christmas return", window: christmasReturns.pairWindow, updateNumber: 101, status: "Limited window", endsAt: christmasReturns.christmasDayEndsAt, sourceTier: "Official", note: "Akari returned alongside Jinko for 24 hours." },
+  { subjectType: "Style", subjectSlug: "jinko", label: "Jinko Christmas return", window: christmasReturns.pairWindow, updateNumber: 101, status: "Limited window", endsAt: christmasReturns.christmasDayEndsAt, sourceTier: "Official", note: "Jinko returned alongside Akari for 24 hours." },
+  { subjectType: "Style", subjectSlug: "kazana", label: "Kazana Christmas return", window: christmasReturns.kazanaWindow, updateNumber: 101, status: "Not currently available", endsAt: christmasReturns.kazanaEndsAt, sourceTier: "Official", note: "Kazana’s 48-hour return ended when Akari and Jinko returned." },
   { subjectType: "Style", subjectSlug: "timeskip-hinto", label: "Timeskip Hinto Christmas return", window: "December 19–23, 2026 (ended at 11:30 AM ET)", updateNumber: 101, status: "Not currently available", endsAt: christmasStyleEndsAt, sourceTier: "Official", note: "TSH returned with a Christmas nametag." },
   { subjectType: "Style", subjectSlug: "timeskip-kyamo", label: "Timeskip Kyamo Christmas return", window: "December 19–23, 2026 (ended at 11:30 AM ET)", updateNumber: 101, status: "Not currently available", endsAt: christmasStyleEndsAt, sourceTier: "Official", note: "TSK returned with a Christmas nametag." },
   { subjectType: "Ability", subjectSlug: "lead-feet", label: "Lead Feet return", window: "December 19 to January 9", updateNumber: 101, status: "Limited window", sourceTier: "Official", note: "Lead Feet replaces Mag Pull in the Ability pool." },
@@ -1347,8 +1349,8 @@ export const updates: UpdateEntry[] = [
     slug: "update-101", title: "Volleyball Legends Update 101: Christmas Returns & Lead Feet",
     published: update101.releasedAt, lastChecked: christmasReturns.updated, sourceTier: "Official",
     summary: update101.summary, bodySummary: christmasReturns.summary,
-    highlights: ["Kazana’s 48-hour return ends December 25 at 11:30 AM ET.", christmasReturns.nextWindow, christmasReturns.surprise, "The lobby’s new STYLOTRON screen tracks returns.", "Lead Feet replaces Mag Pull in the Ability pool until January 9.", "A continuous 2× Lucky event runs until 12:00 AM ET on January 1, 2027.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins."],
-    codes: ["UPDATE_101", "MERRY_CHRISTMAS", "LEAD_FEET_IS_BACK"], focusStyles: ["kazana", "timeskip-hinto", "timeskip-kyamo"],
+    highlights: [christmasReturns.nextWindow, christmasReturns.present, christmasReturns.matchGifts, "The lobby’s new STYLOTRON screen tracks returns.", "Lead Feet replaces Mag Pull in the Ability pool until January 9.", "A continuous 2× Lucky event runs until 12:00 AM ET on January 1, 2027.", "Three new codes offer 10 Lucky Style Spins and 5 Lucky Ability Spins."],
+    codes: ["UPDATE_101", "MERRY_CHRISTMAS", "LEAD_FEET_IS_BACK"], focusStyles: ["akari", "jinko", "kazana", "timeskip-hinto", "timeskip-kyamo"],
   },
   {
     slug: "update-100", title: "Volleyball Legends Update 100: Clans & Timeskip Hinto Return",
@@ -1638,10 +1640,10 @@ export const updates: UpdateEntry[] = [
 
 export const homepageRecentlyUpdatedPages: HomepageRecentlyUpdatedPage[] = [
   { title: "Update 101", href: "/updates/update-101", sourceLabel: "Official", updatedAt: christmasReturns.updated, reason: "Christmas Style returns, Lead Feet and 2× Lucky." },
-  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "Three Update 101 codes give 10 Lucky Style Spins and 5 Lucky Ability Spins in total." },
-  { title: "Christmas morning surprise", href: "/updates/update-101#christmas-presents", sourceLabel: "Official", updatedAt: christmasReturns.updated, reason: christmasReturns.surprise },
+  { title: "Codes", href: "/codes", sourceLabel: "Official", updatedAt: pageFreshness.codesLastChecked, reason: "See Christmas code deadlines and the three Update 101 launch codes." },
+  { title: "Christmas present #1", href: "/updates/update-101#christmas-presents", sourceLabel: "Official", updatedAt: christmasReturns.updated, reason: christmasReturns.present },
   { title: "Spin Budget", href: "/tools/spin-budget", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Continuous Christmas event rates until 12:00 AM ET on January 1, 2027." },
-  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: christmasReturns.updated, reason: "Check Kazana’s deadline and the 24-hour Christmas Day return." },
+  { title: "Return Dates", href: "/style-return-dates", sourceLabel: "Official", updatedAt: christmasReturns.updated, reason: "See when Akari and Jinko leave the Style pool." },
   { title: "Lead Feet", href: "/abilities/lead-feet", sourceLabel: "Official", updatedAt: update101.lastVerified, reason: "Ability pool change and Hotfix 101.1.0 guidance for affected Mag Pull rolls." },
 ];
 

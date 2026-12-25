@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useCurrentTime } from "./useCurrentTime";
 
 export type SearchResult = {
   title: string;
@@ -11,6 +12,7 @@ export type SearchResult = {
   source: string;
   summary: string;
   keywords: string[];
+  expiry?: { at: string; href: string };
 };
 
 function matches(result: SearchResult, query: string) {
@@ -27,7 +29,12 @@ function matches(result: SearchResult, query: string) {
 export function SearchResults({ index, suggested }: { index: SearchResult[]; suggested: SearchResult[] }) {
   const params = useSearchParams();
   const query = (params.get("q") ?? "").trim().toLowerCase();
-  const results = query ? index.filter((result) => matches(result, query)).slice(0, 30) : suggested;
+  const now = useCurrentTime();
+  const results = query ? index.filter((result) => matches(result, query)).slice(0, 30).map(result =>
+    result.expiry && now !== null && now >= Date.parse(result.expiry.at)
+      ? { ...result, type: "Expired code", href: result.expiry.href }
+      : result
+  ) : suggested;
   return <SearchPageContent query={query} results={results} />;
 }
 
@@ -77,7 +84,7 @@ export function SearchPageContent({ query, results }: { query: string; results: 
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
               {query ? "Search results" : "Suggested starting points"}
             </p>
-            <h2 className="mt-2 text-2xl font-heading font-bold text-white">
+            <h2 className="mt-2 break-words text-2xl font-heading font-bold text-white">
               {query ? `${results.length} result${results.length === 1 ? "" : "s"} for "${query}"` : "Popular pages"}
             </h2>
           </div>
@@ -87,7 +94,7 @@ export function SearchPageContent({ query, results }: { query: string; results: 
           {results.map((result) => (
             <Link key={`${result.type}-${result.href}-${result.title}`} href={result.href} className="block rounded-3xl border border-border bg-surface/80 p-5 transition hover:border-white/25">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-heading font-bold text-white">{result.title}</h3>
+                <h3 className="min-w-0 break-words text-xl font-heading font-bold text-white">{result.title}</h3>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <span className="rounded-full border border-white/10 px-3 py-1 uppercase tracking-[0.16em] text-muted">{result.type}</span>
                   <span className="rounded-full border border-white/10 px-3 py-1 uppercase tracking-[0.16em] text-muted">{result.source}</span>
